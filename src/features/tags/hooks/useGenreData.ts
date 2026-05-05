@@ -1,3 +1,4 @@
+import { useMemo } from 'react'
 import { type GenreData } from '@/shared/types/tags'
 import { useGenreManagerStore } from '@/features/genre-manager/store/genreManagerStore'
 import { getMergedGenres, isGenreCustom } from '@/features/genre-manager/lib/mergeGenreData'
@@ -51,9 +52,8 @@ const GENRE_LIST: GenreData[] = [
 export function useGenreData() {
   const customGenres = useGenreManagerStore(s => s.customGenres)
   const deletedIds = useGenreManagerStore(s => s.deletedStaticGenreIds)
-  const merged = getMergedGenres(GENRE_LIST, customGenres, deletedIds)
-  return {
-    genres: merged,
+  return useMemo(() => ({
+    genres: getMergedGenres(GENRE_LIST, customGenres, deletedIds),
     isCustom: (id: string) => isGenreCustom(id, customGenres)
-  }
+  }), [customGenres, deletedIds])
 }

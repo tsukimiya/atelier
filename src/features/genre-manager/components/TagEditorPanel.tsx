@@ -85,7 +85,6 @@ export function TagEditorPanel({ genreId }: TagEditorPanelProps) {
 
   return (
     <div className="h-full flex flex-col bg-zinc-950 text-zinc-100">
-      {/* Header */}
       <div className="p-3 border-b border-zinc-800 flex items-center gap-3">
         <div className="w-3 h-3 rounded-full" style={{ backgroundColor: genre.accent }} />
         <h3 className="text-sm font-medium">{genre.name}</h3>
@@ -97,7 +96,6 @@ export function TagEditorPanel({ genreId }: TagEditorPanelProps) {
         )}
       </div>
 
-      {/* Category Tabs */}
       <Tabs value={activeCategory} onValueChange={setActiveCategory} className="flex-1 flex flex-col">
         <div className="px-3 pt-2">
           <ScrollArea className="w-full">
@@ -115,8 +113,7 @@ export function TagEditorPanel({ genreId }: TagEditorPanelProps) {
           </ScrollArea>
         </div>
 
-        {/* Tag grid per category */}
-        <div className="flex-1 overflow-auto p-3">
+          <div className="flex-1 overflow-auto p-3">
           {OUTFIT_CATEGORIES.map(cat => (
             <TabsContent key={cat.key} value={cat.key} className="mt-0">
               <div className="flex flex-wrap gap-2">
@@ -154,7 +151,6 @@ export function TagEditorPanel({ genreId }: TagEditorPanelProps) {
         </div>
       </Tabs>
 
-      {/* Footer — Add Tag input */}
       <div className="p-3 border-t border-zinc-800 flex gap-2">
         <Input
           placeholder={`${t('mgmt.tagText')}...`}
@@ -171,7 +167,6 @@ export function TagEditorPanel({ genreId }: TagEditorPanelProps) {
         </Button>
       </div>
 
-      {/* Edit Tag Dialog */}
       <Dialog open={editDialogOpen} onOpenChange={setEditDialogOpen}>
         <DialogContent>
           <form onSubmit={handleSaveTagEdit} className="space-y-4">
@@ -225,7 +220,6 @@ export function TagEditorPanel({ genreId }: TagEditorPanelProps) {
         </DialogContent>
       </Dialog>
 
-      {/* Delete confirmation */}
       <AlertDialog open={deleteDialogOpen} onOpenChange={setDeleteDialogOpen}>
         <AlertDialogContent>
           <AlertDialogHeader>
@@ -240,7 +234,6 @@ export function TagEditorPanel({ genreId }: TagEditorPanelProps) {
         </AlertDialogContent>
       </AlertDialog>
 
-      {/* Reset confirmation */}
       <AlertDialog open={resetDialogOpen} onOpenChange={setResetDialogOpen}>
         <AlertDialogContent>
           <AlertDialogHeader>

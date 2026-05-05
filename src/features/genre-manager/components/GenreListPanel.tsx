@@ -1,9 +1,9 @@
-import { useState, useMemo } from 'react'
+import { useState } from 'react'
 import { useTranslation } from 'react-i18next'
 import { cn } from '@/shared/lib/cn'
 import { useGenreData } from '@/features/tags/hooks/useGenreData'
 import { useGenreManagerStore } from '@/features/genre-manager/store/genreManagerStore'
-import { getMergedGenres } from '@/features/genre-manager/lib/mergeGenreData'
+import { OUTFIT_CATEGORIES } from '@/features/genre-manager/schemas'
 import { Button } from '@/shared/ui/components/button'
 import { Badge } from '@/shared/ui/components/badge'
 import { ScrollArea } from '@/shared/ui/components/scroll-area'
@@ -27,10 +27,9 @@ import type { GenreData } from '@/shared/types/tags'
 
 export function GenreListPanel() {
   const { t } = useTranslation()
-  const { genres: staticGenres } = useGenreData()
+  const { genres, isCustom } = useGenreData()
   const {
     customGenres,
-    deletedStaticGenreIds,
     addGenre,
     updateGenre,
     deleteGenre,
@@ -40,7 +39,6 @@ export function GenreListPanel() {
     setManageTab,
   } = useGenreManagerStore()
 
-  // Dialog state
   const [dialogMode, setDialogMode] = useState<'add' | 'edit' | null>(null)
   const [formId, setFormId] = useState('')
   const [formName, setFormName] = useState('')
@@ -48,27 +46,14 @@ export function GenreListPanel() {
   const [formAccent, setFormAccent] = useState('#CCCCCC')
   const [formError, setFormError] = useState('')
 
-  // AlertDialog state
   const [alertDialogOpen, setAlertDialogOpen] = useState(false)
   const [alertAction, setAlertAction] = useState<'delete' | 'reset' | null>(null)
   const [alertTargetId, setAlertTargetId] = useState<string | null>(null)
 
-  // Merge static and custom genres, excluding deleted static genres
-  const mergedGenres = useMemo(() => {
-    return getMergedGenres(staticGenres, customGenres, deletedStaticGenreIds)
-  }, [staticGenres, customGenres, deletedStaticGenreIds])
-
-  // Check if a genre is custom (has custom version or is purely custom)
-  const isCustom = (id: string): boolean => {
-    return id in customGenres
-  }
-
-  // Check if a genre is a customized static genre (has custom version and exists in static)
   const isCustomizedStatic = (id: string): boolean => {
-    return id in customGenres && staticGenres.some(g => g.id === id)
+    return id in customGenres && genres.some(g => g.id === id)
   }
 
-  // Open add dialog
   const handleOpenAdd = () => {
     setDialogMode('add')
     setFormId('')
@@ -78,7 +63,6 @@ export function GenreListPanel() {
     setFormError('')
   }
 
-  // Open edit dialog
   const handleOpenEdit = (genre: GenreData) => {
     setDialogMode('edit')
     setFormId(genre.id)
@@ -88,7 +72,6 @@ export function GenreListPanel() {
     setFormError('')
   }
 
-  // Validate form
   const validateForm = (): boolean => {
     if (!formId.trim()) {
       setFormError(t('mgmt.genreId') + ' is required')
@@ -113,7 +96,6 @@ export function GenreListPanel() {
     return true
   }
 
-  // Save genre (add or edit)
   const handleSave = () => {
     if (!validateForm()) return
 
@@ -122,17 +104,7 @@ export function GenreListPanel() {
       name: formName,
       nameJa: formNameJa,
       accent: formAccent,
-      tags: {
-        tops: [],
-        inners: [],
-        outers: [],
-        bottoms: [],
-        socks: [],
-        shoes: [],
-        acc: [],
-        bra: [],
-        pants: [],
-      },
+      tags: Object.fromEntries(OUTFIT_CATEGORIES.map(c => [c.key, []])) as unknown as GenreData['tags'],
     }
 
     if (dialogMode === 'add') {
@@ -148,21 +120,18 @@ export function GenreListPanel() {
     setDialogMode(null)
   }
 
-  // Open delete alert dialog
   const handleDeleteClick = (id: string) => {
     setAlertAction('delete')
     setAlertTargetId(id)
     setAlertDialogOpen(true)
   }
 
-  // Open reset alert dialog
   const handleResetClick = (id: string) => {
     setAlertAction('reset')
     setAlertTargetId(id)
     setAlertDialogOpen(true)
   }
 
-  // Confirm alert action
   const handleConfirmAlert = () => {
     if (!alertTargetId) return
 
@@ -182,15 +151,13 @@ export function GenreListPanel() {
 
   return (
     <div className="h-full flex flex-col">
-      {/* Header */}
       <div className="p-3 border-b border-zinc-800">
         <h3 className="text-sm font-medium text-zinc-400">{t('mgmt.genres')}</h3>
       </div>
 
-      {/* Genre List */}
       <ScrollArea className="flex-1">
         <div className="p-2 space-y-1">
-          {mergedGenres.map(genre => {
+          {genres.map(genre => {
             const customized = isCustom(genre.id)
             const customizedStatic = isCustomizedStatic(genre.id)
             const isSelected = selectedManageGenreId === genre.id
@@ -218,7 +185,6 @@ export function GenreListPanel() {
                   </Badge>
                 )}
 
-                {/* Action buttons */}
                 <div className="flex items-center gap-1">
                   <Button
                     variant="ghost"
@@ -306,7 +272,6 @@ export function GenreListPanel() {
         </div>
       </ScrollArea>
 
-      {/* Footer */}
       <div className="p-3 border-t border-zinc-800 space-y-2">
         <Button onClick={handleOpenAdd} className="w-full" size="sm">
           {t('mgmt.addGenre')}
@@ -324,7 +289,6 @@ export function GenreListPanel() {
         </Button>
       </div>
 
-      {/* Add/Edit Dialog */}
       <Dialog open={dialogMode !== null} onOpenChange={() => setDialogMode(null)}>
         <DialogContent>
           <DialogHeader>
@@ -394,7 +358,6 @@ export function GenreListPanel() {
         </DialogContent>
       </Dialog>
 
-      {/* Delete/Reset AlertDialog */}
       <AlertDialog open={alertDialogOpen} onOpenChange={setAlertDialogOpen}>
         <AlertDialogContent>
           <AlertDialogHeader>

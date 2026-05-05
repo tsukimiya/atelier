@@ -8,9 +8,8 @@ export function getMergedGenres(
   const result: GenreData[] = []
   const addedCustomIds = new Set<string>()
 
-  // 1. Process static genres
   for (const genre of staticGenres) {
-    if (deletedIds.includes(genre.id)) continue  // skipped (deleted)
+    if (deletedIds.includes(genre.id)) continue
     if (customGenres[genre.id]) {
       // Merge: use static as base, overlay custom tags category by category
       const custom = customGenres[genre.id]
@@ -32,11 +31,10 @@ export function getMergedGenres(
       result.push(merged)
       addedCustomIds.add(genre.id)
     } else {
-      result.push(genre)  // static as-is
+      result.push(genre)
     }
   }
 
-  // 2. Append new custom genres (not in static list)
   for (const [id, genre] of Object.entries(customGenres)) {
     if (!addedCustomIds.has(id)) {
       result.push(genre)
@@ -53,14 +51,12 @@ export function getMergedCommonTags(
 ): Record<string, TagItem[]> {
   const result: Record<string, TagItem[]> = {}
 
-  // Process static categories
   for (const [key, tags] of Object.entries(staticCommon)) {
     if (!deletedCategories.includes(key)) {
       result[key] = customCommon[key] ?? tags
     }
   }
 
-  // Append new custom categories
   for (const [key, tags] of Object.entries(customCommon)) {
     if (!(key in result) && !deletedCategories.includes(key)) {
       result[key] = tags

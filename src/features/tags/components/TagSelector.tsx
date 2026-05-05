@@ -1,4 +1,4 @@
-import { useState, useEffect } from 'react'
+import { useState, useEffect, useMemo } from 'react'
 import { useTranslation } from 'react-i18next'
 import { Tabs, TabsContent, TabsList, TabsTrigger } from '@/shared/ui/components/tabs'
 import { Input } from '@/shared/ui/components/input'
@@ -10,6 +10,7 @@ import { TagChip } from './TagChip'
 import { useGenreManagerStore } from '@/features/genre-manager/store/genreManagerStore'
 import { getMergedCommonTags } from '@/features/genre-manager/lib/mergeGenreData'
 import type { GenreData, OutfitCategories, TagItem } from '@/shared/types/tags'
+import staticCommonData from '@/data/common/character.json'
 
 export function TagSelector() {
   const {
@@ -47,8 +48,6 @@ export function TagSelector() {
   ]
 
   const [genreData, setGenreData] = useState<GenreData | null>(null)
-  const [commonData, setCommonData] = useState<Record<string, TagItem[]>>({})
-  const [staticCommonData, setStaticCommonData] = useState<Record<string, TagItem[]>>({})
   const [activeTab, setActiveTab] = useState('tops')
 
   const customCommonTags = useGenreManagerStore(s => s.customCommonTags)
@@ -73,26 +72,12 @@ export function TagSelector() {
     loadGenreData()
   }, [selectedGenre])
 
-  // Load common data
-  useEffect(() => {
-    const loadCommonData = async () => {
-      try {
-        const characterModule = await import(`@/data/common/character.json`)
-        setStaticCommonData(characterModule.default)
-      } catch (error) {
-        console.error('Failed to load common data:', error)
-      }
-    }
-
-    loadCommonData()
-  }, [])
-
-  // Re-merge common data when custom data or deleted categories change
-  useEffect(() => {
-    if (Object.keys(staticCommonData).length === 0) return
-    const merged = getMergedCommonTags(staticCommonData, customCommonTags, deletedCommonCategories)
-    setCommonData(merged)
-  }, [staticCommonData, customCommonTags, deletedCommonCategories])
+  const commonData = useMemo(() =>
+    Object.keys(staticCommonData).length > 0
+      ? getMergedCommonTags(staticCommonData as Record<string, TagItem[]>, customCommonTags, deletedCommonCategories)
+      : {} as Record<string, TagItem[]>,
+    [customCommonTags, deletedCommonCategories]
+  )
 
   // Filter tags based on search and showSelectedOnly
   const filterTags = (tags: TagItem[], category: string) => {

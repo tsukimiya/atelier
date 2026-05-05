@@ -1,7 +1,8 @@
-import { useState, useEffect } from 'react'
+import { useState, useMemo } from 'react'
 import { useTranslation } from 'react-i18next'
 import { useGenreManagerStore } from '@/features/genre-manager/store/genreManagerStore'
 import { COMMON_CATEGORIES } from '@/features/genre-manager/schemas'
+import { getMergedCommonTags } from '@/features/genre-manager/lib/mergeGenreData'
 import { Button } from '@/shared/ui/components/button'
 import { Badge } from '@/shared/ui/components/badge'
 import { Input } from '@/shared/ui/components/input'
@@ -10,6 +11,7 @@ import { Tabs, TabsContent, TabsList, TabsTrigger } from '@/shared/ui/components
 import { Dialog, DialogContent } from '@/shared/ui/components/dialog'
 import { AlertDialog, AlertDialogAction, AlertDialogCancel, AlertDialogContent, AlertDialogFooter, AlertDialogHeader, AlertDialogTitle } from '@/shared/ui/alert-dialog'
 import type { TagItem } from '@/shared/types/tags'
+import commonDataStatic from '@/data/common/character.json'
 
 export function CommonTagEditorPanel() {
   const { t } = useTranslation()
@@ -17,7 +19,6 @@ export function CommonTagEditorPanel() {
   const deletedCommonCategories = useGenreManagerStore(s => s.deletedCommonCategories)
   const { addCommonTag, updateCommonTag, deleteCommonTag, resetCommonCategory } = useGenreManagerStore()
 
-  const [commonData, setCommonData] = useState<Record<string, TagItem[]>>({})
   const [activeCategory, setActiveCategory] = useState<string>(COMMON_CATEGORIES[0].key)
   const [newTagText, setNewTagText] = useState('')
   const [editDialogOpen, setEditDialogOpen] = useState(false)
@@ -26,36 +27,11 @@ export function CommonTagEditorPanel() {
   const [deleteDialogOpen, setDeleteDialogOpen] = useState(false)
   const [deleteTarget, setDeleteTarget] = useState<number | null>(null)
 
-  // Load and merge common data
-  useEffect(() => {
-    const loadCommonData = async () => {
-      try {
-        const characterModule = await import('@/data/common/character.json')
-        const staticData = characterModule.default as Record<string, TagItem[]>
-        const merged: Record<string, TagItem[]> = {}
-        
-        // Merge static data with custom tags
-        for (const [key, tags] of Object.entries(staticData)) {
-          if (!deletedCommonCategories.includes(key)) {
-            merged[key] = customCommonTags[key] ?? tags
-          }
-        }
-        
-        // Add custom categories that are not in static data
-        for (const [key, tags] of Object.entries(customCommonTags)) {
-          if (!(key in merged) && !deletedCommonCategories.includes(key)) {
-            merged[key] = tags
-          }
-        }
-        
-        setCommonData(merged)
-      } catch (error) {
-        console.error('Failed to load common data:', error)
-      }
-    }
-
-    loadCommonData()
-  }, [customCommonTags, deletedCommonCategories])
+  const commonData = useMemo(() =>
+    getMergedCommonTags(commonDataStatic as Record<string, TagItem[]>,
+      customCommonTags, deletedCommonCategories),
+    [customCommonTags, deletedCommonCategories]
+  )
 
   const currentTags = commonData[activeCategory] || []
 
@@ -168,7 +144,6 @@ export function CommonTagEditorPanel() {
         ))}
       </Tabs>
 
-      {/* Edit Dialog */}
       <Dialog open={editDialogOpen} onOpenChange={setEditDialogOpen}>
         <DialogContent>
           <div className="space-y-4">
@@ -187,7 +162,6 @@ export function CommonTagEditorPanel() {
         </DialogContent>
       </Dialog>
 
-      {/* Delete Confirmation */}
       <AlertDialog open={deleteDialogOpen} onOpenChange={setDeleteDialogOpen}>
         <AlertDialogContent>
           <AlertDialogHeader>

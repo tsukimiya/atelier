@@ -8,17 +8,9 @@ import { useTagStore } from '@/features/tags/store/tagStore'
 const STORAGE_KEY = 'atelier-genre-manager'
 const STORAGE_WARN_BYTES = 4 * 1024 * 1024
 
-const EMPTY_TAGS: GenreData['tags'] = {
-  tops: [],
-  inners: [],
-  outers: [],
-  bottoms: [],
-  socks: [],
-  shoes: [],
-  acc: [],
-  bra: [],
-  pants: [],
-}
+const EMPTY_TAGS: GenreData['tags'] = Object.fromEntries(
+  OUTFIT_CATEGORIES.map(c => [c.key, []])
+) as unknown as GenreData['tags']
 
 function warnIfLarge(state: unknown): void {
   try {
