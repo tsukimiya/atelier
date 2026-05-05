@@ -19,6 +19,7 @@ export function AppLayout() {
   const [currentImage, setCurrentImage] = useState<string | null>(null)
   const [isGenerating, setIsGenerating] = useState(false)
   const [currentSeed, setCurrentSeed] = useState<number | undefined>(undefined)
+  const [showPreview, setShowPreview] = useState(false)
 
   const handleSelectImage = (entry: HistoryEntry) => {
     setCurrentImage(entry.imageBase64)
@@ -47,6 +48,7 @@ export function AppLayout() {
   const handleImageGenerated = (imageBase64: string, seed: number) => {
     setCurrentImage(imageBase64)
     setCurrentSeed(seed)
+    setShowPreview(true)
   }
 
   return (
@@ -99,13 +101,44 @@ export function AppLayout() {
           <div className="flex-1 overflow-hidden">
             {viewMode === 'manage' ? <ManagementPage /> : viewMode === 'builder' ? <PromptBuilder /> : <TagSelector />}
           </div>
-          <div className="border-t border-zinc-800 p-4">
-            <ImagePreview 
-              imageBase64={currentImage} 
-              onDownload={handleDownload}
-              isGenerating={isGenerating}
-              seed={currentSeed}
-            />
+          {/* Image Preview — collapsible */}
+          <div className="shrink-0 border-t border-zinc-800">
+            <div className="flex items-center justify-between px-4 py-2">
+              <span className="text-xs text-zinc-400">
+                {currentImage ? 'Preview' : ''}
+              </span>
+              {currentImage && (
+                <button
+                  onClick={() => setShowPreview(!showPreview)}
+                  className="text-xs text-zinc-400 hover:text-zinc-200"
+                >
+                  {showPreview ? '✕ Close' : 'Show'}
+                </button>
+              )}
+            </div>
+            {showPreview && (
+              <div className="p-4 pt-0">
+                <ImagePreview
+                  imageBase64={currentImage}
+                  onDownload={handleDownload}
+                  isGenerating={isGenerating}
+                  seed={currentSeed}
+                />
+              </div>
+            )}
+            {!showPreview && isGenerating && (
+              <div className="p-4 pt-0">
+                <div className="flex items-center gap-3 border border-zinc-700 rounded-lg bg-zinc-900 p-4">
+                  <div className="animate-spin rounded-full h-5 w-5 border-b-2 border-zinc-100"></div>
+                  <p className="text-sm text-zinc-400">Generating...</p>
+                </div>
+              </div>
+            )}
+            {!showPreview && !isGenerating && !currentImage && (
+              <div className="p-4 pt-0">
+                <ImagePreview imageBase64={null} onDownload={handleDownload} isGenerating={false} />
+              </div>
+            )}
           </div>
         </div>
       </main>
