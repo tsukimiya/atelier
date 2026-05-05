@@ -12,7 +12,24 @@ export function getMergedGenres(
   for (const genre of staticGenres) {
     if (deletedIds.includes(genre.id)) continue  // skipped (deleted)
     if (customGenres[genre.id]) {
-      result.push(customGenres[genre.id])  // custom override
+      // Merge: use static as base, overlay custom tags category by category
+      const custom = customGenres[genre.id]
+      const merged: GenreData = {
+        ...genre,
+        ...custom,
+        name: custom.name || genre.name,
+        nameJa: custom.nameJa || genre.nameJa,
+        accent: custom.accent || genre.accent,
+        tags: { ...genre.tags },
+      }
+      // Override each category that has custom tags
+      for (const cat of Object.keys(genre.tags)) {
+        const customCat = custom.tags[cat as keyof GenreData['tags']]
+        if (customCat && customCat.length > 0) {
+          merged.tags[cat as keyof GenreData['tags']] = customCat
+        }
+      }
+      result.push(merged)
       addedCustomIds.add(genre.id)
     } else {
       result.push(genre)  // static as-is

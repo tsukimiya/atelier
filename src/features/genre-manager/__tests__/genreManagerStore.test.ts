@@ -556,7 +556,6 @@ describe('genreManagerStore', () => {
         deletedCommonCategories: [],
       })
       useGenreManagerStore.getState().addGenre(makeGenre('keep'))
-      const before = useGenreManagerStore.getState().customGenres
 
       useGenreManagerStore.getState().importCustomData(badSchema)
       // 以前の state が維持されていること

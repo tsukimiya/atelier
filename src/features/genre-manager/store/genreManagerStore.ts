@@ -106,6 +106,7 @@ export const useGenreManagerStore = create<GenreManagerState>()(
 
           if (isCustom) {
             const { [id]: _removed, ...rest } = s.customGenres
+            void _removed
             newState = { ...s, customGenres: rest }
           } else if (!s.deletedStaticGenreIds.includes(id)) {
             newState = {
@@ -130,6 +131,7 @@ export const useGenreManagerStore = create<GenreManagerState>()(
       resetGenre: (id) => {
         set((s) => {
           const { [id]: _removed, ...rest } = s.customGenres
+          void _removed
           return {
             ...s,
             customGenres: rest,
@@ -299,6 +301,7 @@ export const useGenreManagerStore = create<GenreManagerState>()(
       resetCommonCategory: (category) => {
         set((s) => {
           const { [category]: _removed, ...rest } = s.customCommonTags
+          void _removed
           return {
             ...s,
             customCommonTags: rest,

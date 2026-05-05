@@ -123,7 +123,7 @@ export function TagEditorPanel({ genreId }: TagEditorPanelProps) {
                 {genre.tags[cat.key as keyof typeof genre.tags]?.length === 0 && (
                   <p className="text-sm text-zinc-500">{t('mgmt.noTags')}</p>
                 )}
-                {genre.tags[cat.key as keyof typeof genre.tags]?.map((tag: any, i: number) => (
+                {genre.tags[cat.key as keyof typeof genre.tags]?.map((tag: TagItem, i: number) => (
                   <div key={i} className="flex items-center gap-1 group">
                     <Badge variant="outline" className="pr-1">
                       {tag.c && (

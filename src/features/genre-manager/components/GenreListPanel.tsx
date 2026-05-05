@@ -3,6 +3,7 @@ import { useTranslation } from 'react-i18next'
 import { cn } from '@/shared/lib/cn'
 import { useGenreData } from '@/features/tags/hooks/useGenreData'
 import { useGenreManagerStore } from '@/features/genre-manager/store/genreManagerStore'
+import { getMergedGenres } from '@/features/genre-manager/lib/mergeGenreData'
 import { Button } from '@/shared/ui/components/button'
 import { Badge } from '@/shared/ui/components/badge'
 import { ScrollArea } from '@/shared/ui/components/scroll-area'
@@ -54,27 +55,7 @@ export function GenreListPanel() {
 
   // Merge static and custom genres, excluding deleted static genres
   const mergedGenres = useMemo(() => {
-    const result: GenreData[] = []
-    const addedIds = new Set<string>()
-
-    // Add static genres (excluding deleted)
-    for (const genre of staticGenres) {
-      if (!deletedStaticGenreIds.includes(genre.id)) {
-        // Use custom version if exists
-        const custom = customGenres[genre.id]
-        result.push(custom || genre)
-        addedIds.add(genre.id)
-      }
-    }
-
-    // Add custom genres that are not in static list
-    for (const [id, genre] of Object.entries(customGenres)) {
-      if (!addedIds.has(id)) {
-        result.push(genre)
-      }
-    }
-
-    return result
+    return getMergedGenres(staticGenres, customGenres, deletedStaticGenreIds)
   }, [staticGenres, customGenres, deletedStaticGenreIds])
 
   // Check if a genre is custom (has custom version or is purely custom)
@@ -221,7 +202,10 @@ export function GenreListPanel() {
                   'flex items-center gap-2 px-3 py-2 rounded-md cursor-pointer',
                   isSelected ? 'bg-accent/10' : 'hover:bg-muted/50'
                 )}
-                onClick={() => selectManageGenre(genre.id)}
+                onClick={() => {
+                  selectManageGenre(genre.id)
+                  setManageTab('genre')
+                }}
               >
                 <div
                   className="w-3 h-3 rounded-full flex-shrink-0"
