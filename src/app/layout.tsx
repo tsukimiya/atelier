@@ -3,6 +3,7 @@ import { cn } from '@/shared/lib/cn'
 import { GenreSidebar } from '@/features/tags/components/GenreSidebar'
 import { TagSelector } from '@/features/tags/components/TagSelector'
 import { PromptBuilder } from '@/features/prompt/components/PromptBuilder'
+import { ManagementPage } from '@/features/genre-manager/components/ManagementPage'
 import { GachaPanel } from '@/features/gacha/components/GachaPanel'
 import { SettingsPanel } from '@/features/generation/components/SettingsPanel'
 import { ConnectionSetup } from '@/features/connection/components/ConnectionSetup'
@@ -13,7 +14,7 @@ import type { HistoryEntry } from '@/features/gallery/store/historyStore'
 export function AppLayout() {
   const [sidebarOpen, setSidebarOpen] = useState(true)
   const [settingsOpen, setSettingsOpen] = useState(true)
-  const [showBuilder, setShowBuilder] = useState(false)
+  const [viewMode, setViewMode] = useState<'tags' | 'builder' | 'manage'>('tags')
   const [showConnection, setShowConnection] = useState(false)
   const [currentImage, setCurrentImage] = useState<string | null>(null)
   const [isGenerating, setIsGenerating] = useState(false)
@@ -68,10 +69,21 @@ export function AppLayout() {
             🔌
           </button>
           <button
-            onClick={() => setShowBuilder(!showBuilder)}
+            onClick={() => setViewMode(viewMode === 'tags' ? 'builder' : 'tags')}
             className="text-xs text-zinc-400 hover:text-zinc-200 px-2 py-1 rounded border border-zinc-700"
           >
-            {showBuilder ? 'Tags' : 'Builder'}
+            {viewMode === 'builder' ? 'Tags' : 'Builder'}
+          </button>
+          <button
+            onClick={() => setViewMode('manage')}
+            className={cn(
+              'text-xs px-2 py-1 rounded border',
+              viewMode === 'manage' 
+                ? 'text-zinc-200 border-zinc-400 bg-zinc-800' 
+                : 'text-zinc-400 hover:text-zinc-200 border-zinc-700'
+            )}
+          >
+            🛠 Manage
           </button>
           <button onClick={() => setSettingsOpen(!settingsOpen)} className="text-zinc-400 hover:text-zinc-200">⚙</button>
         </header>
@@ -85,7 +97,7 @@ export function AppLayout() {
             </div>
           )}
           <div className="flex-1 overflow-hidden">
-            {showBuilder ? <PromptBuilder /> : <TagSelector />}
+            {viewMode === 'manage' ? <ManagementPage /> : viewMode === 'builder' ? <PromptBuilder /> : <TagSelector />}
           </div>
           <div className="border-t border-zinc-800 p-4">
             <ImagePreview 
