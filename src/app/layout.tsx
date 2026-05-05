@@ -75,7 +75,7 @@ export function AppLayout() {
             {viewMode === 'builder' ? 'Tags' : 'Builder'}
           </button>
           <button
-            onClick={() => setViewMode('manage')}
+            onClick={() => setViewMode(viewMode === 'manage' ? 'tags' : 'manage')}
             className={cn(
               'text-xs px-2 py-1 rounded border',
               viewMode === 'manage' 
