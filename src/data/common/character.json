@@ -1,0 +1,76 @@
+{
+  "hairstyles": [
+    {"t": "long hair"}, {"t": "short hair"}, {"t": "bob cut"}, {"t": "ponytail"},
+    {"t": "side ponytail"}, {"t": "twintails"}, {"t": "half updo"},
+    {"t": "hime cut"}, {"t": "bun hair"}, {"t": "braided hair"}, {"t": "drill hair"},
+    {"t": "pixie cut"}, {"t": "undercut"}, {"t": "twin braids"},
+    {"t": "straight hair"}, {"t": "wavy hair"}, {"t": "very short hair"}, {"t": "braided buns"},
+    {"t": "high ponytail"}, {"t": "two side up"}, {"t": "low ponytail"},
+    {"t": "side up"}, {"t": "french braid"}, {"t": "crown braid"},
+    {"t": "asymmetrical hair"}, {"t": "messy hair, curly hair"}, {"t": "shaggy hair"},
+    {"t": "mushroom cut"}, {"t": "long bob"}, {"t": "side part"},
+    {"t": "blunt bangs"}, {"t": "swept bangs"}, {"t": "hair over one eye"},
+    {"t": "center parted hair"}, {"t": "flipped hair"}, {"t": "inward curls"},
+    {"t": "loose curls"}, {"t": "ringlets"}, {"t": "side tail"},
+    {"t": "half twintails"}, {"t": "braided ponytail"}, {"t": "fishtail braid"},
+    {"t": "braided bangs"}, {"t": "face-framing hair"}, {"t": "hime cut, long hair"},
+    {"t": "hime cut, bob cut"}, {"t": "wolf cut"}, {"t": "layered hair"},
+    {"t": "fluffy hair"}, {"t": "voluminous hair"}, {"t": "silky hair"},
+    {"t": "wet hair"}, {"t": "bed hair"}, {"t": "windblown hair"},
+    {"t": "streaked hair"}, {"t": "streaked bangs"}, {"t": "colored inner hair"},
+    {"t": "inner colored hair"}, {"t": "gradient hair"}, {"t": "two-tone hair"},
+    {"t": "colored tips"}, {"t": "hair highlights"}, {"t": "hair lowlights"}
+  ],
+  "hair_lengths": [
+    {"t": ""}, {"t": "very short hair"}, {"t": "short hair"}, {"t": "medium hair"},
+    {"t": "long hair"}, {"t": "very long hair"}, {"t": "knee-length hair"},
+    {"t": "floor-length hair"}, {"t": "asymmetrical hair length"}, {"t": "shoulder-length hair"},
+    {"t": "chest-length hair"}, {"t": "waist-length hair"}, {"t": "thigh-length hair"}
+  ],
+  "hair_colors": [
+    {"t": "black hair"}, {"t": "white hair"}, {"t": "blonde hair"}, {"t": "silver hair"}, {"t": "brown hair"},
+    {"t": "red hair"}, {"t": "blue hair"}, {"t": "pink hair"}, {"t": "purple hair"}, {"t": "multicolored hair"},
+    {"t": "orange hair"}, {"t": "green hair"}, {"t": "aqua hair"}, {"t": "navy hair"},
+    {"t": "grey hair"}, {"t": "beige hair"}, {"t": "milk tea hair"},
+    {"t": "pink blonde hair"}, {"t": "black hair, streaked hair"}, {"t": "blonde hair, streaked hair"},
+    {"t": "inner pink hair"}, {"t": "inner blue hair"}, {"t": "inner red hair"},
+    {"t": "black and white hair"}, {"t": "silver hair, blue gradient hair"}, {"t": "blonde hair, pink gradient hair"}
+  ],
+  "eye_colors": [
+    {"t": "blue eyes"}, {"t": "red eyes"}, {"t": "green eyes"}, {"t": "yellow eyes"}, {"t": "purple eyes"},
+    {"t": "pink eyes"}, {"t": "orange eyes"}, {"t": "silver eyes"}, {"t": "heterochromia"},
+    {"t": "golden eyes"}, {"t": "black eyes"}, {"t": "brown eyes"}, {"t": "sky blue eyes"},
+    {"t": "emerald eyes"}, {"t": "amber eyes"}, {"t": "grey eyes"}, {"t": "milky eyes"},
+    {"t": "multicolored eyes"}, {"t": "glowing eyes"}
+  ],
+  "eye_shapes": [
+    {"t": ""}, {"t": "tsurime"}, {"t": "tareme"}, {"t": "jitome"}, {"t": "heart-shaped pupils"},
+    {"t": "cat eyes"}, {"t": "swirling eyes"}, {"t": "sanpaku"}, {"t": "glowing eyes"},
+    {"t": "sparkling eyes"}, {"t": "droopy eyes"}, {"t": "long eyes"}
+  ],
+  "skin_tones": [
+    {"t": ""}, {"t": "fair skin"}, {"t": "pale skin"}, {"t": "tanned skin"},
+    {"t": "sun-kissed skin"}, {"t": "brown skin"}, {"t": "dark skin"}
+  ],
+  "expressions": [
+    {"t": "gentle smile"}, {"t": "beaming smile, happy"}, {"t": "smile, cheerful"},
+    {"t": "closed eyes, smiling"}, {"t": "mischievous smile, playful gaze"},
+    {"t": "smug, confident smile"}, {"t": "smirk, confident"}
+  ],
+  "eye_gazes": [
+    {"t": "looking at viewer"}, {"t": "not looking at camera"},
+    {"t": "looking away"}, {"t": "head turned away"},
+    {"t": "looking at another"}, {"t": "looking at side"},
+    {"t": "looking up, from side"}, {"t": "looking down, from side"},
+    {"t": "looking up"}, {"t": "looking down"},
+    {"t": "downcast eyes"}, {"t": "looking back"},
+    {"t": "profile"}, {"t": "from behind"},
+    {"t": "gazing into distance"}, {"t": "looking up, from below"},
+    {"t": "glaring at viewer"}, {"t": "seductive look"},
+    {"t": "winking"}, {"t": "closed eyes"},
+    {"t": "half-closed eyes"}, {"t": "void eyes"},
+    {"t": "no highlights"}, {"t": "watery eyes"},
+    {"t": "heart-shaped pupils"}, {"t": "dilated pupils"},
+    {"t": "crossed eyes"}
+  ]
+}

@@ -1,0 +1,107 @@
+import { useTranslation } from 'react-i18next'
+import { cn } from '@/shared/lib/cn'
+import { useTagStore } from '@/features/tags/store/tagStore'
+import { useUIStore } from '@/features/tags/store/uiStore'
+import { useGenreData } from '@/features/tags/hooks/useGenreData'
+import { Slider } from '@/shared/ui/components/slider'
+import { ScrollArea } from '@/shared/ui/components/scroll-area'
+import { Button } from '@/shared/ui/components/button'
+
+export function GenreSidebar() {
+  const { genres } = useGenreData()
+  const { selectedGenre, selectGenre, specialMode, setSpecialMode, genreWeight, setGenreWeight } = useTagStore()
+  const { language, setLanguage } = useUIStore()
+  const { t } = useTranslation()
+
+  const specialModes = [
+    { id: 'none', label: t('sidebar.none') },
+    { id: 'r15', label: t('sidebar.r15') },
+    { id: 'r18', label: t('sidebar.r18') },
+    { id: 'tentacle', label: t('sidebar.tentacle') },
+  ]
+
+  return (
+    <div className="h-full flex flex-col p-3">
+      <h2 className="text-xs font-semibold text-zinc-500 uppercase tracking-wider mb-3 px-2">{t('sidebar.genres')}</h2>
+      
+      <ScrollArea className="flex-1 -mx-2">
+        <div className="space-y-1 px-2">
+          {genres.map((genre) => {
+            const isSelected = selectedGenre === genre.id
+            return (
+              <button
+                key={genre.id}
+                onClick={() => selectGenre(genre.id)}
+                className={cn(
+                  'w-full text-left px-3 py-2 rounded-md transition-all duration-200',
+                  'flex items-center gap-3 relative',
+                  isSelected
+                    ? 'bg-accent/10 text-accent-foreground'
+                    : 'hover:bg-muted/50 text-muted-foreground hover:text-foreground',
+                )}
+                style={{
+                  '--genre-accent': genre.accent,
+                  borderLeftWidth: '3px',
+                  borderLeftColor: isSelected ? genre.accent : 'transparent',
+                } as React.CSSProperties}
+              >
+                <div 
+                  className="w-2 h-2 rounded-full flex-shrink-0"
+                  style={{ backgroundColor: genre.accent }}
+                />
+                <span className="text-sm font-medium truncate">
+                  {language === 'ja' ? genre.nameJa : genre.name}
+                </span>
+              </button>
+            )
+          })}
+        </div>
+      </ScrollArea>
+
+      <div className="mt-4 space-y-4">
+        <div className="space-y-2">
+          <div className="flex items-center justify-between">
+            <label className="text-xs font-medium text-muted-foreground">{t('sidebar.genreWeight', { defaultValue: 'Genre Weight' })}</label>
+            <span className="text-xs text-muted-foreground">{genreWeight.toFixed(1)}</span>
+          </div>
+          <Slider
+            value={[genreWeight]}
+            onValueChange={([value]) => setGenreWeight(value)}
+            min={0.5}
+            max={2.0}
+            step={0.1}
+            className="w-full"
+          />
+        </div>
+
+        <div className="space-y-2">
+          <label className="text-xs font-medium text-muted-foreground">{t('sidebar.specialMode')}</label>
+          <div className="grid grid-cols-2 gap-1">
+            {specialModes.map((mode) => (
+              <Button
+                key={mode.id}
+                variant={specialMode === mode.id ? 'default' : 'outline'}
+                size="sm"
+                onClick={() => setSpecialMode(mode.id)}
+                className="text-xs h-7"
+              >
+                {mode.label}
+              </Button>
+            ))}
+          </div>
+        </div>
+
+        <div className="pt-2 border-t border-border">
+          <Button
+            variant="outline"
+            size="sm"
+            onClick={() => setLanguage(language === 'ja' ? 'en' : 'ja')}
+            className="w-full text-xs"
+          >
+            {language === 'ja' ? t('common.langEn', { defaultValue: 'English' }) : t('common.langJa', { defaultValue: '日本語' })}
+          </Button>
+        </div>
+      </div>
+    </div>
+  )
+}

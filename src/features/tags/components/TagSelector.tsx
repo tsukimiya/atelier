@@ -1,0 +1,233 @@
+import { useState, useEffect } from 'react'
+import { useTranslation } from 'react-i18next'
+import { Tabs, TabsContent, TabsList, TabsTrigger } from '@/shared/ui/components/tabs'
+import { Input } from '@/shared/ui/components/input'
+import { Toggle } from '@/shared/ui/components/toggle'
+import { ScrollArea } from '@/shared/ui/components/scroll-area'
+import { Badge } from '@/shared/ui/components/badge'
+import { useTagSelection } from '../hooks/useTagSelection'
+import { TagChip } from './TagChip'
+import type { GenreData, OutfitCategories, TagItem } from '@/shared/types/tags'
+
+export function TagSelector() {
+  const {
+    selectedGenre,
+    selectedTags,
+    tagWeights,
+    toggleTag,
+    setTagWeight,
+    searchFilter,
+    setSearchFilter,
+    showSelectedOnly,
+    setShowSelectedOnly,
+  } = useTagSelection()
+
+  const { t } = useTranslation()
+
+  const categoryLabels: Record<string, string> = {
+    tops: t('category.tops', { defaultValue: 'Tops' }),
+    inners: t('category.inners', { defaultValue: 'Inners' }),
+    outers: t('category.outers', { defaultValue: 'Outers' }),
+    bottoms: t('category.bottoms', { defaultValue: 'Bottoms' }),
+    socks: t('category.socks', { defaultValue: 'Socks' }),
+    shoes: t('category.shoes', { defaultValue: 'Shoes' }),
+    acc: t('category.acc', { defaultValue: 'Accessories' }),
+  }
+
+  const characterCategories = [
+    { key: 'hairstyles', label: t('category.hairstyles', { defaultValue: 'Hairstyles' }) },
+    { key: 'hair_colors', label: t('category.hairColors', { defaultValue: 'Hair Colors' }) },
+    { key: 'eye_colors', label: t('category.eyeColors', { defaultValue: 'Eye Colors' }) },
+    { key: 'eye_shapes', label: t('category.eyeShapes', { defaultValue: 'Eye Shapes' }) },
+    { key: 'skin_tones', label: t('category.skinTones', { defaultValue: 'Skin Tones' }) },
+    { key: 'expressions', label: t('category.expressions', { defaultValue: 'Expressions' }) },
+    { key: 'eye_gazes', label: t('category.eyeGazes', { defaultValue: 'Eye Gazes' }) },
+  ]
+
+  const [genreData, setGenreData] = useState<GenreData | null>(null)
+  const [commonData, setCommonData] = useState<Record<string, TagItem[]>>({})
+  const [activeTab, setActiveTab] = useState('tops')
+
+  // Load genre data when selectedGenre changes
+  useEffect(() => {
+    if (!selectedGenre) {
+      return
+    }
+
+    const loadGenreData = async () => {
+      try {
+        const module = await import(`@/data/genres/${selectedGenre}.json`)
+        setGenreData(module.default)
+      } catch (error) {
+        console.error(`Failed to load genre data for ${selectedGenre}:`, error)
+        setGenreData(null)
+      }
+    }
+
+    loadGenreData()
+  }, [selectedGenre])
+
+  // Load common data
+  useEffect(() => {
+    const loadCommonData = async () => {
+      try {
+        const characterModule = await import(`@/data/common/character.json`)
+        setCommonData(characterModule.default)
+      } catch (error) {
+        console.error('Failed to load common data:', error)
+      }
+    }
+
+    loadCommonData()
+  }, [])
+
+  // Filter tags based on search and showSelectedOnly
+  const filterTags = (tags: TagItem[], category: string) => {
+    let filtered = tags
+
+    // Apply search filter
+    if (searchFilter) {
+      const searchLower = searchFilter.toLowerCase()
+      filtered = filtered.filter(tag => tag.t.toLowerCase().includes(searchLower))
+    }
+
+    // Apply showSelectedOnly filter
+    if (showSelectedOnly) {
+      const selectedInCategory = selectedTags[category] || []
+      filtered = filtered.filter(tag => selectedInCategory.includes(tag.t))
+    }
+
+    return filtered
+  }
+
+  // Get selected count for a category
+  const getSelectedCount = (category: string) => {
+    return selectedTags[category]?.length || 0
+  }
+
+  if (!selectedGenre) {
+    return (
+      <div className="h-full flex items-center justify-center p-4">
+        <p className="text-sm text-zinc-500">{t('app.selectGenre')}</p>
+      </div>
+    )
+  }
+
+  const outfitCategories = genreData?.tags || ({} as OutfitCategories)
+
+  return (
+    <div className="h-full flex flex-col">
+      {/* Top bar: search input + show-selected toggle */}
+      <div className="p-3 border-b">
+        <div className="flex items-center gap-2">
+          <Input
+            placeholder={t('tag.searchTags', { defaultValue: 'Search tags…' })}
+            value={searchFilter}
+            onChange={(e) => setSearchFilter(e.target.value)}
+            className="flex-1"
+          />
+          <Toggle
+            pressed={showSelectedOnly}
+            onPressedChange={setShowSelectedOnly}
+            variant="outline"
+            size="sm"
+          >
+            {t('tag.selected', { defaultValue: 'Selected' })}
+          </Toggle>
+        </div>
+      </div>
+
+      {/* Category tabs */}
+      <Tabs value={activeTab} onValueChange={setActiveTab} className="flex-1 flex flex-col">
+        <div className="px-3 pt-2">
+          <ScrollArea className="w-full">
+            <TabsList className="h-auto flex-wrap gap-1 bg-transparent p-0">
+              {/* Outfit categories */}
+              {Object.keys(categoryLabels).map((category) => {
+                const count = getSelectedCount(category)
+                return (
+                  <TabsTrigger
+                    key={category}
+                    value={category}
+                    className="relative px-3 py-1.5 text-sm"
+                  >
+                    {categoryLabels[category]}
+                    {count > 0 && (
+                      <Badge
+                        variant="secondary"
+                        className="ml-1 h-4 min-w-4 px-1 text-xs"
+                      >
+                        {count}
+                      </Badge>
+                    )}
+                  </TabsTrigger>
+                )
+              })}
+              
+              {/* Character categories */}
+              {characterCategories.map(({ key, label }) => {
+                const count = getSelectedCount(key)
+                return (
+                  <TabsTrigger
+                    key={key}
+                    value={key}
+                    className="relative px-3 py-1.5 text-sm"
+                  >
+                    {label}
+                    {count > 0 && (
+                      <Badge
+                        variant="secondary"
+                        className="ml-1 h-4 min-w-4 px-1 text-xs"
+                      >
+                        {count}
+                      </Badge>
+                    )}
+                  </TabsTrigger>
+                )
+              })}
+            </TabsList>
+          </ScrollArea>
+        </div>
+
+        {/* Tag grid */}
+        <div className="flex-1 overflow-auto p-3">
+          {/* Outfit category tabs */}
+          {Object.keys(categoryLabels).map((category) => (
+            <TabsContent key={category} value={category} className="mt-0">
+              <div className="flex flex-wrap gap-2">
+                {filterTags((outfitCategories as unknown as Record<string, TagItem[]>)[category] || [], category).map((tag) => (
+                  <TagChip
+                    key={tag.t}
+                    tag={tag}
+                    selected={selectedTags[category]?.includes(tag.t) || false}
+                    weight={tagWeights[`${category}:${tag.t}`] || 1.0}
+                    onToggle={() => toggleTag(category, tag.t)}
+                    onWeightChange={(w) => setTagWeight(category, tag.t, w)}
+                  />
+                ))}
+              </div>
+            </TabsContent>
+          ))}
+
+          {/* Character category tabs */}
+          {characterCategories.map(({ key }) => (
+            <TabsContent key={key} value={key} className="mt-0">
+              <div className="flex flex-wrap gap-2">
+                {filterTags(commonData[key] || [], key).map((tag) => (
+                  <TagChip
+                    key={tag.t}
+                    tag={tag}
+                    selected={selectedTags[key]?.includes(tag.t) || false}
+                    weight={tagWeights[`${key}:${tag.t}`] || 1.0}
+                    onToggle={() => toggleTag(key, tag.t)}
+                    onWeightChange={(w) => setTagWeight(key, tag.t, w)}
+                  />
+                ))}
+              </div>
+            </TabsContent>
+          ))}
+        </div>
+      </Tabs>
+    </div>
+  )
+}

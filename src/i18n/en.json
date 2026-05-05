@@ -1,0 +1,288 @@
+{
+  "app": {
+    "title": "Atelier",
+    "description": "SD Prompt Builder & Image Generation",
+    "selectGenre": "Select a genre to start building prompts"
+  },
+  "sidebar": {
+    "genres": "Genres",
+    "weight": "Weight",
+    "genreWeight": "Genre Weight",
+    "specialMode": "Special Mode",
+    "none": "None",
+    "r15": "R15",
+    "r18": "R18",
+    "tentacle": "Tentacle"
+  },
+  "connection": {
+    "title": "Connection",
+    "serverUrl": "Server URL",
+    "testConnection": "Test Connection",
+    "testing": "Testing…",
+    "savedConnections": "Saved Connections",
+    "remove": "Remove {{url}}",
+    "connected": "Connected",
+    "disconnected": "Disconnected",
+    "corsError": "CORS blocked — add `--cors-allow-origins=http://localhost:5173` to your SD WebUI launch command",
+    "networkError": "Cannot connect to server — ensure SD WebUI is running",
+    "authError": "Authentication required — check `--api-auth` settings"
+  },
+  "prompt": {
+    "quality": "Quality",
+    "character": "Character",
+    "outfit": "Outfit",
+    "environment": "Environment",
+    "pose": "Pose",
+    "r18": "R18",
+    "negative": "Negative Prompt",
+    "fullPrompt": "Full Prompt",
+    "copy": "Copy",
+    "copyFull": "Copy Full Prompt",
+    "normalize": "Normalize",
+    "dedupe": "Dedupe",
+    "autoSync": "Auto Sync",
+    "builder": "Prompt Builder",
+    "noContent": "No prompt content yet",
+    "placeholder": "Enter negative prompt tags...",
+    "chars": "{{count}} chars"
+  },
+  "generation": {
+    "title": "Generation Settings",
+    "generate": "Generate",
+    "interrupt": "Interrupt",
+    "sampler": "Sampler",
+    "scheduler": "Scheduler",
+    "steps": "Steps",
+    "cfgScale": "CFG Scale",
+    "seed": "Seed",
+    "random": "Random",
+    "batchCount": "Batch Count",
+    "batchSize": "Batch Size",
+    "width": "Width",
+    "height": "Height",
+    "hiresFix": "Hires. Fix",
+    "enable": "Enable",
+    "upscale": "Upscale",
+    "denoising": "Denoising Strength",
+    "selectSampler": "Select sampler",
+    "selectScheduler": "Select scheduler",
+    "hrSampler": "HR Sampler",
+    "sameAsSampler": "Same as sampler",
+    "hrSteps": "HR Steps",
+    "hrUpscaler": "HR Upscaler",
+    "selectUpscaler": "Select upscaler",
+    "applySettings": "Apply Settings",
+    "stepProgress": "Step {{current}}/{{total}}",
+    "generating": "Generating image...",
+    "noPreview": "Generate an image to see preview",
+    "seedValue": "Seed: {{seed}}"
+  },
+  "models": {
+    "title": "Models",
+    "loading": "Loading models…",
+    "loadError": "Failed to load models",
+    "noModels": "No models available",
+    "selectPlaceholder": "Select a model…",
+    "refreshLabel": "Refresh models",
+    "apply": "Apply",
+    "applyError": "Failed to apply model:",
+    "addToPrompt": "Add to Prompt",
+    "weight": "Weight",
+    "loraTitle": "LoRA",
+    "loraLoading": "Loading LoRAs…",
+    "loraLoadError": "Failed to load LoRAs",
+    "noLoras": "No LoRAs available",
+    "weightValue": "Weight: {{weight}}",
+    "weightFor": "Weight for {{name}}"
+  },
+  "history": {
+    "title": "Generation History",
+    "reapply": "Reapply Settings",
+    "clear": "Clear",
+    "clearAll": "Clear All",
+    "deleteTitle": "Delete Image",
+    "deleteDescription": "Are you sure you want to delete this image from your history? This action cannot be undone.",
+    "noHistory": "No history yet"
+  },
+  "presets": {
+    "title": "Presets",
+    "save": "Save",
+    "load": "Load",
+    "delete": "Delete",
+    "export": "Export",
+    "import": "Import",
+    "searchPlaceholder": "Search presets...",
+    "noPresetsSaved": "No presets saved yet.",
+    "noMatch": "No presets match your search."
+  },
+  "gacha": {
+    "character": "Character Shuffle",
+    "shuffleAll": "Shuffle All",
+    "forceShuffle": "Force Shuffle",
+    "lockOutfit": "Lock Outfit",
+    "lockAppearance": "Lock Appearance",
+    "lockShot": "Lock Shot",
+    "locks": "Locks:",
+    "toggleOutfitLock": "Toggle outfit lock",
+    "toggleAppearanceLock": "Toggle appearance lock",
+    "toggleShotLock": "Toggle shot lock",
+    "lastResult": "Last Shuffle:",
+    "typeCharacter": "Character",
+    "typeShuffleAll": "All",
+    "typeForceShuffle": "Force",
+    "collapsePreview": "Collapse preview",
+    "expandPreview": "Expand preview",
+    "categoriesChanged": "{{count}} categories changed",
+    "cleared": "cleared"
+  },
+  "finetune": {
+    "title": "Fine Tune",
+    "reset": "Reset",
+    "slider": {
+      "luxury": {
+        "label": "Luxury",
+        "left": "Simple",
+        "right": "Luxury"
+      },
+      "exposure": {
+        "label": "Exposure",
+        "left": "Modest",
+        "right": "High Exposure"
+      },
+      "sexy": {
+        "label": "Sexy",
+        "left": "Innocent",
+        "right": "Sexy"
+      },
+      "age": {
+        "label": "Age",
+        "left": "Young",
+        "right": "Mature"
+      },
+      "breast": {
+        "label": "Breast",
+        "left": "Modest",
+        "right": "Voluptuous"
+      },
+      "body": {
+        "label": "Body",
+        "left": "Slender",
+        "right": "Glamorous"
+      },
+      "detail": {
+        "label": "Detail",
+        "left": "Simple",
+        "right": "Detailed"
+      },
+      "soft": {
+        "label": "Soft",
+        "left": "Sharp",
+        "right": "Soft"
+      },
+      "contrast": {
+        "label": "Contrast",
+        "left": "Weak",
+        "right": "Strong"
+      },
+      "color": {
+        "label": "Color",
+        "left": "Calm",
+        "right": "Vivid"
+      },
+      "motion": {
+        "label": "Motion",
+        "left": "Static",
+        "right": "Dynamic"
+      },
+      "fabric": {
+        "label": "Fabric",
+        "left": "Plain",
+        "right": "Elaborate"
+      },
+      "accessory": {
+        "label": "Accessory",
+        "left": "Minimal",
+        "right": "Flashy"
+      },
+      "hairVolume": {
+        "label": "Hair Volume",
+        "left": "Straight",
+        "right": "Voluminous"
+      },
+      "eyes": {
+        "label": "Eyes",
+        "left": "Modest",
+        "right": "Sparkly"
+      },
+      "shadow": {
+        "label": "Shadow",
+        "left": "Flat",
+        "right": "Dramatic"
+      }
+    }
+  },
+  "autocomplete": {
+    "searchPlaceholder": "Search Danbooru tags...",
+    "noTagsFound": "No tags found",
+    "addToSection": "Add to {{section}}",
+    "category": {
+      "all": "All",
+      "general": "General",
+      "character": "Character",
+      "copyright": "Copyright",
+      "meta": "Meta",
+      "artist": "Artist"
+    },
+    "section": {
+      "quality": "Quality",
+      "character": "Char",
+      "outfit": "Outfit",
+      "environment": "BG",
+      "pose": "Pose"
+    }
+  },
+  "tag": {
+    "searchTags": "Search tags...",
+    "selected": "Selected"
+  },
+  "category": {
+    "tops": "Tops",
+    "inners": "Inners",
+    "outers": "Outers",
+    "bottoms": "Bottoms",
+    "socks": "Socks",
+    "shoes": "Shoes",
+    "acc": "Accessories",
+    "hairstyles": "Hairstyles",
+    "hairColors": "Hair Colors",
+    "eyeColors": "Eye Colors",
+    "eyeShapes": "Eye Shapes",
+    "skinTones": "Skin Tones",
+    "expressions": "Expressions",
+    "eyeGazes": "Eye Gazes"
+  },
+  "gallery": {
+    "generatedImageAlt": "Generated image",
+    "generatedImageFullAlt": "Generated image full size",
+    "generatedImageIdAlt": "Generated image {{id}}"
+  },
+  "common": {
+    "language": "Language",
+    "cancel": "Cancel",
+    "confirm": "Confirm",
+    "close": "Close",
+    "clear": "Clear",
+    "retry": "Retry",
+    "unknownError": "Unknown error",
+    "add": "Add",
+    "remove": "Remove",
+    "download": "Download",
+    "delete": "Delete",
+    "justNow": "just now",
+    "minAgo": "{{count}} min ago",
+    "hourAgo": "{{count}} hour ago",
+    "dayAgo": "{{count}} day ago",
+    "langEn": "English",
+    "langJa": "日本語"
+  }
+}

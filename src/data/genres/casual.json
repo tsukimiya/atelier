@@ -1,0 +1,94 @@
+{
+  "id": "casual",
+  "name": "Casual",
+  "nameJa": "カジュアル",
+  "accent": "#1677FF",
+  "tags": {
+    "tops": [
+      {"t": "t-shirt"},
+      {"t": "hoodie"},
+      {"t": "turtleneck sweater"},
+      {"t": "off-shoulder sweater"},
+      {"t": "tank top"},
+      {"t": "flannel shirt"},
+      {"t": "v-neck shirt"},
+      {"t": "polo shirt"},
+      {"t": "blouse"},
+      {"t": "sweatshirt"}
+    ],
+    "inners": [
+      {"t": "none"},
+      {"t": "camisole"},
+      {"t": "tube top"},
+      {"t": "bra top"},
+      {"t": "tank top"},
+      {"t": "visible bra"},
+      {"t": "sports bra"},
+      {"t": "lace inner"},
+      {"t": "bodysuit"},
+      {"t": "petticoat"}
+    ],
+    "outers": [
+      {"t": "denim jacket"},
+      {"t": "trench coat"},
+      {"t": "cardigan"},
+      {"t": "leather jacket"},
+      {"t": "puffer jacket"},
+      {"t": "varsity jacket"},
+      {"t": "tailored jacket"},
+      {"t": "bomber jacket"},
+      {"t": "duffle coat"},
+      {"t": "poncho"}
+    ],
+    "bottoms": [
+      {"t": "jeans"},
+      {"t": "shorts"},
+      {"t": "long skirt"},
+      {"t": "skinny pants"},
+      {"t": "miniskirt"},
+      {"t": "overalls"},
+      {"t": "wide-leg pants"},
+      {"t": "chino pants"},
+      {"t": "flared skirt"},
+      {"t": "tight skirt"}
+    ],
+    "socks": [
+      {"t": "socks"},
+      {"t": "pantyhose"},
+      {"t": "knee highs"},
+      {"t": "ankle socks"},
+      {"t": "fishnet pantyhose"},
+      {"t": "leg warmers"},
+      {"t": "loose socks"},
+      {"t": "stockings"},
+      {"t": "patterned pantyhose"},
+      {"t": "none"}
+    ],
+    "shoes": [
+      {"t": "sneakers"},
+      {"t": "pumps"},
+      {"t": "sandals"},
+      {"t": "flat shoes"},
+      {"t": "high heels"},
+      {"t": "boots"},
+      {"t": "loafers"},
+      {"t": "mules"},
+      {"t": "slip-ons"},
+      {"t": "platform shoes"}
+    ],
+    "acc": [
+      {"t": "beret"},
+      {"t": "glasses"},
+      {"t": "tote bag"},
+      {"t": "scarf"},
+      {"t": "necklace"},
+      {"t": "backpack"},
+      {"t": "wristwatch"},
+      {"t": "earrings"},
+      {"t": "hair band"},
+      {"t": "belt"}
+    ],
+    "bra": [],
+    "pants": []
+  }
+}

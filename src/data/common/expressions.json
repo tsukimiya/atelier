@@ -1,0 +1,33 @@
+{
+  "smile": [
+    {"t": "gentle smile"}, {"t": "beaming smile, happy"}, {"t": "smile, cheerful"},
+    {"t": "closed eyes, smiling"}, {"t": "mischievous smile, playful gaze"},
+    {"t": "smug, confident smile"}, {"t": "smirk, confident"}
+  ],
+  "shy": [
+    {"t": "embarrassed, shy smile"}, {"t": "blush, embarrassed"}, {"t": "deep blush, flustered"},
+    {"t": "bashful smile, blushing"}, {"t": "shy, timid expression"}, {"t": "embarrassed, troubled smile"},
+    {"t": "teary eyes, embarrassed"}
+  ],
+  "cool": [
+    {"t": "serious face"}, {"t": "cool gaze, stoic"}, {"t": "expressionless"},
+    {"t": "jitome, half-closed eyes"}, {"t": "cold gaze, sharp eyes"},
+    {"t": "focused expression"}, {"t": "sleepy, half-closed eyes"}
+  ],
+  "negative": [
+    {"t": "angry, frowning"}, {"t": "glaring, sharp eyes"}, {"t": "furious, shouting"},
+    {"t": "sad, downcast eyes"}, {"t": "crying, tears"}, {"t": "scared, wide eyes"},
+    {"t": "worried, troubled expression"}, {"t": "surprised, wide eyes"}
+  ],
+  "seductive": [
+    {"t": "seductive smile, bedroom eyes"}, {"t": "looking up, inviting gaze"},
+    {"t": "biting lip, seductive gaze"}, {"t": "tongue out, playful"},
+    {"t": "bedroom eyes, flushed"}, {"t": "teasing expression, smirk"},
+    {"t": "parted lips, breathless"}
+  ],
+  "special": [
+    {"t": "sparkling eyes, excited"}, {"t": "heart-shaped pupils, lovestruck"},
+    {"t": "empty eyes, dull eyes"}, {"t": "teary eyes"}, {"t": "wink"},
+    {"t": "yawning, sleepy"}, {"t": "open mouth"}
+  ]
+}

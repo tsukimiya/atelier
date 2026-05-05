@@ -1,0 +1,110 @@
+import { useState } from 'react'
+import { cn } from '@/shared/lib/cn'
+import { GenreSidebar } from '@/features/tags/components/GenreSidebar'
+import { TagSelector } from '@/features/tags/components/TagSelector'
+import { PromptBuilder } from '@/features/prompt/components/PromptBuilder'
+import { GachaPanel } from '@/features/gacha/components/GachaPanel'
+import { SettingsPanel } from '@/features/generation/components/SettingsPanel'
+import { ConnectionSetup } from '@/features/connection/components/ConnectionSetup'
+import { ImagePreview } from '@/features/gallery/components/ImagePreview'
+import { ImageHistory } from '@/features/gallery/components/ImageHistory'
+import type { HistoryEntry } from '@/features/gallery/store/historyStore'
+
+export function AppLayout() {
+  const [sidebarOpen, setSidebarOpen] = useState(true)
+  const [settingsOpen, setSettingsOpen] = useState(true)
+  const [showBuilder, setShowBuilder] = useState(false)
+  const [showConnection, setShowConnection] = useState(false)
+  const [currentImage, setCurrentImage] = useState<string | null>(null)
+  const [isGenerating, setIsGenerating] = useState(false)
+  const [currentSeed, setCurrentSeed] = useState<number | undefined>(undefined)
+
+  const handleSelectImage = (entry: HistoryEntry) => {
+    setCurrentImage(entry.imageBase64)
+    setCurrentSeed(entry.seed)
+  }
+
+  const handleDownload = () => {
+    if (currentImage) {
+      const link = document.createElement('a')
+      link.href = `data:image/png;base64,${currentImage}`
+      link.download = `atelier-${Date.now()}.png`
+      document.body.appendChild(link)
+      link.click()
+      document.body.removeChild(link)
+    }
+  }
+
+  const handleGenerationStart = () => {
+    setIsGenerating(true)
+  }
+
+  const handleGenerationEnd = () => {
+    setIsGenerating(false)
+  }
+
+  const handleImageGenerated = (imageBase64: string, seed: number) => {
+    setCurrentImage(imageBase64)
+    setCurrentSeed(seed)
+  }
+
+  return (
+    <div className="h-screen w-screen flex bg-zinc-950 text-zinc-100 overflow-hidden">
+      {/* Genre Sidebar - left, 240px, collapsible */}
+      <aside className={cn(sidebarOpen ? 'w-60' : 'w-0', 'shrink-0 border-r border-zinc-800 transition-all duration-200 overflow-hidden')}>
+        <GenreSidebar />
+      </aside>
+      
+      {/* Builder Center - fills remaining space */}
+      <main className="flex-1 flex flex-col min-w-0">
+        <header className="h-12 shrink-0 border-b border-zinc-800 flex items-center px-4 gap-2">
+          <button onClick={() => setSidebarOpen(!sidebarOpen)} className="text-zinc-400 hover:text-zinc-200">☰</button>
+          <h1 className="text-sm font-medium">Atelier</h1>
+          <div className="flex-1" />
+          <button
+            onClick={() => setShowConnection(!showConnection)}
+            className="text-xs text-zinc-400 hover:text-zinc-200 px-2 py-1 rounded border border-zinc-700"
+          >
+            🔌
+          </button>
+          <button
+            onClick={() => setShowBuilder(!showBuilder)}
+            className="text-xs text-zinc-400 hover:text-zinc-200 px-2 py-1 rounded border border-zinc-700"
+          >
+            {showBuilder ? 'Tags' : 'Builder'}
+          </button>
+          <button onClick={() => setSettingsOpen(!settingsOpen)} className="text-zinc-400 hover:text-zinc-200">⚙</button>
+        </header>
+        <div className="flex-1 overflow-hidden flex flex-col">
+          <div className="shrink-0 border-b border-zinc-800 overflow-y-auto">
+            <GachaPanel />
+          </div>
+          {showConnection && (
+            <div className="shrink-0 border-b border-zinc-800 p-3">
+              <ConnectionSetup />
+            </div>
+          )}
+          <div className="flex-1 overflow-hidden">
+            {showBuilder ? <PromptBuilder /> : <TagSelector />}
+          </div>
+          <div className="border-t border-zinc-800 p-4">
+            <ImagePreview 
+              imageBase64={currentImage} 
+              onDownload={handleDownload}
+              isGenerating={isGenerating}
+              seed={currentSeed}
+            />
+          </div>
+        </div>
+      </main>
+      
+      {/* Settings Panel - right, 420px, collapsible */}
+      <aside className={cn(settingsOpen ? 'w-[420px]' : 'w-0', 'shrink-0 border-l border-zinc-800 transition-all duration-200 overflow-hidden flex flex-col')}>
+        <SettingsPanel onGenerationStart={handleGenerationStart} onGenerationEnd={handleGenerationEnd} onImageGenerated={handleImageGenerated} />
+        <div className="flex-1 overflow-hidden border-t border-zinc-800">
+          <ImageHistory onSelectImage={handleSelectImage} />
+        </div>
+      </aside>
+    </div>
+  )
+}

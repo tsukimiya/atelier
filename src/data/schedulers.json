@@ -1,0 +1,18 @@
+[
+  {"name": "automatic", "label": "Automatic"},
+  {"name": "karras", "label": "Karras"},
+  {"name": "exponential", "label": "Exponential"},
+  {"name": "polyexponential", "label": "Polyexponential"},
+  {"name": "sgm_uniform", "label": "SGM Uniform"},
+  {"name": "simple", "label": "Simple"},
+  {"name": "ddim_uniform", "label": "DDIM Uniform"},
+  {"name": "lcm", "label": "LCM"},
+  {"name": "turbo", "label": "Turbo"},
+  {"name": "align_your_steps", "label": "Align Your Steps"},
+  {"name": "tcd", "label": "TCD"},
+  {"name": "edm", "label": "EDM"},
+  {"name": "deis", "label": "DEIS"},
+  {"name": "beta", "label": "Beta"},
+  {"name": "normal", "label": "Normal"},
+  {"name": "restart", "label": "Restart"}
+]

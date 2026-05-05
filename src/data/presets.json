@@ -1,0 +1,9 @@
+{
+  "sampler": "DPM++ 2M Karras",
+  "steps": 28,
+  "cfg_scale": 7.0,
+  "seed": -1,
+  "batch_size": 1,
+  "width": 832,
+  "height": 1216
+}

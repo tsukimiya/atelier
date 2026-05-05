@@ -23,3 +23,23 @@ dist-ssr
 *.sln
 *.sw?
 .env
+
+# Temporary screenshots and snapshots
+screenshot-*.png
+after-*.yml
+current*.yml
+atelier-*.yml
+final-*.yml
+reload-*.yml
+scheduler-*.yml
+connection-page.yml
+
+# But keep GitHub Actions workflows
+!.github/workflows/*.yml
+
+# Agent working directories
+.sisyphus/
+.playwright-cli/
+
+# Internal work reports (do not distribute)
+docs/outputs/

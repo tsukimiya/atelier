@@ -1,0 +1,67 @@
+import { useSettingsStore } from '@/features/generation/store/settingsStore'
+import { useTagStore } from '@/features/tags/store/tagStore'
+import type { PresetEntry } from '../store/presetStore'
+
+export function captureCurrentState(): Omit<PresetEntry, 'id' | 'timestamp'> {
+  const settings = useSettingsStore.getState()
+  const tags = useTagStore.getState()
+
+  return {
+    name: `Preset ${new Date().toLocaleTimeString()}`,
+    settings: {
+      samplerName: settings.samplerName,
+      scheduler: settings.scheduler,
+      steps: settings.steps,
+      cfgScale: settings.cfgScale,
+      seed: settings.seed,
+      batchSize: settings.batchSize,
+      nIter: settings.nIter,
+      width: settings.width,
+      height: settings.height,
+      clipSkip: settings.clipSkip,
+      savePngInfo: settings.savePngInfo,
+      enableHr: settings.enableHr,
+      hrSamplerName: settings.hrSamplerName,
+      hrScale: settings.hrScale,
+      hrUpscaler: settings.hrUpscaler,
+      hrSecondPassSteps: settings.hrSecondPassSteps,
+      denoisingStrength: settings.denoisingStrength,
+    },
+    tags: tags.selectedTags,
+    tagWeights: tags.tagWeights,
+    prompt: '',
+    negativePrompt: '',
+  }
+}
+
+export function applyPreset(preset: PresetEntry): void {
+  // Apply generation settings
+  useSettingsStore.getState().updateSettings(preset.settings as Record<string, unknown>)
+
+  // Apply tag state
+  const tagStore = useTagStore.getState()
+
+  // Clear existing selections
+  tagStore.clearAll()
+
+  // Restore tags from preset
+  if (preset.tags) {
+    for (const [category, tagNames] of Object.entries(preset.tags)) {
+      for (const tagName of tagNames) {
+        tagStore.toggleTag(category, tagName)
+      }
+    }
+  }
+
+  // Restore tag weights
+  if (preset.tagWeights) {
+    for (const [key, weight] of Object.entries(preset.tagWeights)) {
+      const colonIndex = key.indexOf(':')
+      if (colonIndex !== -1) {
+        const category = key.slice(0, colonIndex)
+        const tag = key.slice(colonIndex + 1)
+        tagStore.setTagWeight(category, tag, weight)
+      }
+    }
+  }
+}

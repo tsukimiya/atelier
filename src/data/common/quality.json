@@ -1,0 +1,37 @@
+{
+  "quality_tags": [
+    {"t": "masterpiece"}, {"t": "best quality"}, {"t": "ultra-detailed"},
+    {"t": "highres"}, {"t": "aesthetic"}, {"t": "extremely detailed anime style"},
+    {"t": "sharp focus"}, {"t": "8k wallpaper"}, {"t": "hyper detailed"},
+    {"t": "studio quality"}, {"t": "exquisite detail"}, {"t": "photorealistic"},
+    {"t": "raw photo"}
+  ],
+  "style_groups": {
+    "漫画・線画": [
+      {"t": "manga style"}, {"t": "monochrome manga"}, {"t": "line art"},
+      {"t": "clean lineart"}, {"t": "inked illustration"}, {"t": "comic style"},
+      {"t": "webtoon style"}, {"t": "sketch"}
+    ],
+    "ゲーム・CG": [
+      {"t": "game cg"}, {"t": "visual novel cg"}, {"t": "mobile game illustration"},
+      {"t": "trading card illustration"}, {"t": "3d anime render"}, {"t": "unreal engine 5"}
+    ],
+    "アニメ・塗り": [
+      {"t": "anime style"}, {"t": "cel shading"}, {"t": "90s anime style"},
+      {"t": "anime screencap"}, {"t": "painterly anime"}, {"t": "key visual"}
+    ],
+    "絵画・アート": [
+      {"t": "concept art"}, {"t": "oil painting"}, {"t": "watercolor painting"},
+      {"t": "ukiyo-e"}, {"t": "fantasy illustration"}, {"t": "dark fantasy art"},
+      {"t": "romance illustration"}, {"t": "pixel art"}
+    ],
+    "光・演出": [
+      {"t": "cinematic lighting"}, {"t": "luminous"}, {"t": "vibrant colors"},
+      {"t": "soft lighting"}, {"t": "backlighting"}, {"t": "rim light"},
+      {"t": "ray tracing"}, {"t": "depth of field"}
+    ],
+    "世界観": [
+      {"t": "cyberpunk style"}, {"t": "steampunk"}
+    ]
+  }
+}

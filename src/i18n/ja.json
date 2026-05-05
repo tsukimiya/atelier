@@ -1,0 +1,288 @@
+{
+  "app": {
+    "title": "Atelier",
+    "description": "SDプロンプトビルダー & 画像生成",
+    "selectGenre": "ジャンルを選択してプロンプト構築を開始"
+  },
+  "sidebar": {
+    "genres": "ジャンル",
+    "weight": "重み",
+    "genreWeight": "ジャンルの重み",
+    "specialMode": "スペシャルモード",
+    "none": "なし",
+    "r15": "R15",
+    "r18": "R18",
+    "tentacle": "触手"
+  },
+  "connection": {
+    "title": "接続",
+    "serverUrl": "サーバーURL",
+    "testConnection": "接続テスト",
+    "testing": "テスト中…",
+    "savedConnections": "保存済み接続",
+    "remove": "{{url}}を削除",
+    "connected": "接続済み",
+    "disconnected": "未接続",
+    "corsError": "CORSブロック — SD WebUI起動コマンドに `--cors-allow-origins=http://localhost:5173` を追加",
+    "networkError": "サーバーに接続できません — SD WebUIが起動しているか確認",
+    "authError": "認証が必要 — `--api-auth` の設定を確認"
+  },
+  "prompt": {
+    "quality": "品質",
+    "character": "キャラクター",
+    "outfit": "衣装",
+    "environment": "環境",
+    "pose": "ポーズ",
+    "r18": "R18",
+    "negative": "ネガティブプロンプト",
+    "fullPrompt": "プロンプト全文",
+    "copy": "コピー",
+    "copyFull": "プロンプト全文コピー",
+    "normalize": "正規化",
+    "dedupe": "重複削除",
+    "autoSync": "自動同期",
+    "builder": "プロンプトビルダー",
+    "noContent": "プロンプト内容がまだありません",
+    "placeholder": "ネガティブプロンプトタグを入力...",
+    "chars": "{{count}}文字"
+  },
+  "generation": {
+    "title": "生成設定",
+    "generate": "生成",
+    "interrupt": "中断",
+    "sampler": "サンプラー",
+    "scheduler": "スケジューラ",
+    "steps": "ステップ数",
+    "cfgScale": "CFGスケール",
+    "seed": "シード",
+    "random": "ランダム",
+    "batchCount": "バッチ数",
+    "batchSize": "バッチサイズ",
+    "width": "幅",
+    "height": "高さ",
+    "hiresFix": "Hires.fix",
+    "enable": "有効",
+    "upscale": "アップスケール",
+    "denoising": "ノイズ除去強度",
+    "selectSampler": "サンプラーを選択",
+    "selectScheduler": "スケジューラを選択",
+    "hrSampler": "HRサンプラー",
+    "sameAsSampler": "サンプラーと同じ",
+    "hrSteps": "HRステップ数",
+    "hrUpscaler": "HRアップスケーラ",
+    "selectUpscaler": "アップスケーラを選択",
+    "applySettings": "設定を適用",
+    "stepProgress": "ステップ {{current}}/{{total}}",
+    "generating": "画像生成中...",
+    "noPreview": "画像を生成してプレビューを表示",
+    "seedValue": "シード: {{seed}}"
+  },
+  "models": {
+    "title": "モデル",
+    "loading": "モデル読み込み中…",
+    "loadError": "モデルの読み込みに失敗しました",
+    "noModels": "利用可能なモデルがありません",
+    "selectPlaceholder": "モデルを選択…",
+    "refreshLabel": "モデルを更新",
+    "apply": "適用",
+    "applyError": "モデルの適用に失敗しました:",
+    "addToPrompt": "プロンプトに追加",
+    "weight": "重み",
+    "loraTitle": "LoRA",
+    "loraLoading": "LoRA読み込み中…",
+    "loraLoadError": "LoRAの読み込みに失敗しました",
+    "noLoras": "利用可能なLoRAがありません",
+    "weightValue": "重み: {{weight}}",
+    "weightFor": "{{name}}の重み"
+  },
+  "history": {
+    "title": "生成履歴",
+    "reapply": "設定を再適用",
+    "clear": "消去",
+    "clearAll": "すべて消去",
+    "deleteTitle": "画像を削除",
+    "deleteDescription": "この画像を履歴から削除してもよろしいですか？この操作は元に戻せません。",
+    "noHistory": "履歴がありません"
+  },
+  "presets": {
+    "title": "プリセット",
+    "save": "保存",
+    "load": "読み込み",
+    "delete": "削除",
+    "export": "エクスポート",
+    "import": "インポート",
+    "searchPlaceholder": "プリセットを検索...",
+    "noPresetsSaved": "保存されたプリセットはまだありません",
+    "noMatch": "検索条件に一致するプリセットがありません"
+  },
+  "gacha": {
+    "character": "キャラクター抽選",
+    "shuffleAll": "一括抽選",
+    "forceShuffle": "強制再抽選",
+    "lockOutfit": "衣装固定",
+    "lockAppearance": "見た目固定",
+    "lockShot": "ショット固定",
+    "locks": "ロック:",
+    "toggleOutfitLock": "衣装ロックの切り替え",
+    "toggleAppearanceLock": "見た目ロックの切り替え",
+    "toggleShotLock": "ショットロックの切り替え",
+    "lastResult": "直前の抽選:",
+    "typeCharacter": "キャラクター",
+    "typeShuffleAll": "一括",
+    "typeForceShuffle": "強制",
+    "collapsePreview": "プレビューを折りたたむ",
+    "expandPreview": "プレビューを展開",
+    "categoriesChanged": "{{count}}カテゴリ変更",
+    "cleared": "クリア"
+  },
+  "finetune": {
+    "title": "微調整",
+    "reset": "リセット",
+    "slider": {
+      "luxury": {
+        "label": "ラグジュアリー",
+        "left": "シンプル",
+        "right": "ラグジュアリー"
+      },
+      "exposure": {
+        "label": "露出度",
+        "left": "控えめ",
+        "right": "露出高"
+      },
+      "sexy": {
+        "label": "セクシー",
+        "left": "イノセント",
+        "right": "セクシー"
+      },
+      "age": {
+        "label": "年齢",
+        "left": "若い",
+        "right": "大人"
+      },
+      "breast": {
+        "label": "胸",
+        "left": "控えめ",
+        "right": "豊満"
+      },
+      "body": {
+        "label": "体型",
+        "left": "スレンダー",
+        "right": "グラマラス"
+      },
+      "detail": {
+        "label": "ディテール",
+        "left": "シンプル",
+        "right": "緻密"
+      },
+      "soft": {
+        "label": "ソフト",
+        "left": "シャープ",
+        "right": "ソフト"
+      },
+      "contrast": {
+        "label": "コントラスト",
+        "left": "弱",
+        "right": "強"
+      },
+      "color": {
+        "label": "色彩",
+        "left": "落ち着き",
+        "right": "鮮やか"
+      },
+      "motion": {
+        "label": "動き",
+        "left": "静的",
+        "right": "動的"
+      },
+      "fabric": {
+        "label": "布地",
+        "left": "プレーン",
+        "right": "凝った"
+      },
+      "accessory": {
+        "label": "アクセサリー",
+        "left": "ミニマル",
+        "right": "華やか"
+      },
+      "hairVolume": {
+        "label": "髪ボリューム",
+        "left": "ストレート",
+        "right": "ボリューム"
+      },
+      "eyes": {
+        "label": "目",
+        "left": "控えめ",
+        "right": "キラキラ"
+      },
+      "shadow": {
+        "label": "影",
+        "left": "フラット",
+        "right": "ドラマチック"
+      }
+    }
+  },
+  "autocomplete": {
+    "searchPlaceholder": "Danbooruタグを検索...",
+    "noTagsFound": "タグが見つかりません",
+    "addToSection": "{{section}}に追加",
+    "category": {
+      "all": "すべて",
+      "general": "一般",
+      "character": "キャラクター",
+      "copyright": "著作権",
+      "meta": "メタ",
+      "artist": "作者"
+    },
+    "section": {
+      "quality": "品質",
+      "character": "キャラ",
+      "outfit": "衣装",
+      "environment": "背景",
+      "pose": "ポーズ"
+    }
+  },
+  "tag": {
+    "searchTags": "タグを検索...",
+    "selected": "選択中"
+  },
+  "category": {
+    "tops": "トップス",
+    "inners": "インナー",
+    "outers": "アウター",
+    "bottoms": "ボトム",
+    "socks": "ソックス",
+    "shoes": "シューズ",
+    "acc": "アクセ",
+    "hairstyles": "髪型",
+    "hairColors": "髪色",
+    "eyeColors": "目色",
+    "eyeShapes": "目形状",
+    "skinTones": "肌色",
+    "expressions": "表情",
+    "eyeGazes": "視線"
+  },
+  "gallery": {
+    "generatedImageAlt": "生成画像",
+    "generatedImageFullAlt": "生成画像（フルサイズ）",
+    "generatedImageIdAlt": "生成画像 {{id}}"
+  },
+  "common": {
+    "language": "言語",
+    "cancel": "キャンセル",
+    "confirm": "確認",
+    "close": "閉じる",
+    "clear": "クリア",
+    "retry": "再試行",
+    "unknownError": "不明なエラー",
+    "add": "追加",
+    "remove": "削除",
+    "download": "ダウンロード",
+    "delete": "削除",
+    "justNow": "たった今",
+    "minAgo": "{{count}}分前",
+    "hourAgo": "{{count}}時間前",
+    "dayAgo": "{{count}}日前",
+    "langEn": "English",
+    "langJa": "日本語"
+  }
+}

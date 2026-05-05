@@ -1,0 +1,98 @@
+{
+  "standing": [
+    {"t": "standing"}, {"t": "natural standing pose"}, {"t": "standing, facing viewer"},
+    {"t": "standing, three-quarter view"}, {"t": "standing, profile"},
+    {"t": "contrapposto, standing"}, {"t": "standing on one leg"},
+    {"t": "standing with legs together"}, {"t": "standing with legs apart"},
+    {"t": "pigeon-toed, standing"}, {"t": "tip-toe, standing"},
+    {"t": "stretching, tip-toe"}, {"t": "fashion pose, standing"},
+    {"t": "hands on hips"}, {"t": "crossed arms"}, {"t": "arms behind back"},
+    {"t": "one hand on hip"}, {"t": "one arm up"}, {"t": "arms up"},
+    {"t": "arms outstretched"}
+  ],
+  "upper": [
+    {"t": "tilted head"}, {"t": "chin tuck"}, {"t": "close to viewer, leaning in"},
+    {"t": "over shoulder, looking at viewer"}, {"t": "looking back, looking at viewer"},
+    {"t": "looking away"}, {"t": "looking up"}, {"t": "looking down"},
+    {"t": "wink"}, {"t": "tongue out"}, {"t": "embarrassed, hands on face"},
+    {"t": "seductive, bedroom eyes"}, {"t": "head rest, hand on cheek"},
+    {"t": "brushing hair back"}, {"t": "chest out, confident pose"}, {"t": "shrugging"}
+  ],
+  "hand": [
+    {"t": "v sign, peace sign"}, {"t": "double v sign"}, {"t": "finger heart"},
+    {"t": "heart gesture, hands on chest"}, {"t": "heart hands"},
+    {"t": "pointing at viewer"}, {"t": "pointing to the side"}, {"t": "pointing up"},
+    {"t": "shushing, finger on lips"}, {"t": "ok sign"}, {"t": "thumbs up"},
+    {"t": "salute"}, {"t": "cat pose, paw pose"}, {"t": "fox gesture"},
+    {"t": "open hands"}, {"t": "clenched hands"}, {"t": "beckoning"},
+    {"t": "middle finger"}, {"t": "prayer, hands joined"}, {"t": "fist pump"},
+    {"t": "waving hands"}, {"t": "offering hand"}, {"t": "hand on own chest"},
+    {"t": "hand on forehead"}, {"t": "hands together"}
+  ],
+  "sitting": [
+    {"t": "sitting"}, {"t": "sitting on chair"}, {"t": "sitting on floor"},
+    {"t": "knees to chest"}, {"t": "cross-legged sitting"},
+    {"t": "crossed legs, sitting"}, {"t": "one knee up, sitting"},
+    {"t": "kneeling"}, {"t": "seiza"}, {"t": "w-sitting"},
+    {"t": "sitting with legs apart"}, {"t": "sitting with legs together"},
+    {"t": "side sitting"}, {"t": "sitting on edge of chair"},
+    {"t": "sitting with legs stretched out"}, {"t": "squatting"},
+    {"t": "crouching"}, {"t": "one knee, kneeling"},
+    {"t": "high kick, leg up"}, {"t": "crossed legs, standing"},
+    {"t": "m_leg_open, spread legs"}
+  ],
+  "lying": [
+    {"t": "lying"}, {"t": "lying on back"}, {"t": "lying on stomach"},
+    {"t": "lying on side"}, {"t": "lying, propped up on elbows"},
+    {"t": "lying on bed"}, {"t": "lying on sofa"}, {"t": "lying on floor"},
+    {"t": "curled up, lying"}, {"t": "stretching, lying"},
+    {"t": "all fours, crawling"}, {"t": "crawling"}
+  ],
+  "hold": [
+    {"t": "holding smartphone"}, {"t": "looking at phone, holding smartphone"},
+    {"t": "holding book"}, {"t": "reading book"}, {"t": "holding drink"},
+    {"t": "drinking through straw"}, {"t": "holding food"}, {"t": "holding umbrella"},
+    {"t": "holding bag"}, {"t": "holding shopping bag"}, {"t": "holding sword"},
+    {"t": "holding gun"}, {"t": "holding staff"}, {"t": "holding microphone"},
+    {"t": "holding plushie"}, {"t": "holding gift"}, {"t": "holding letter"},
+    {"t": "holding bouquet"}, {"t": "holding camera"}, {"t": "holding instrument"}
+  ],
+  "action": [
+    {"t": "walking"}, {"t": "running"}, {"t": "jumping"}, {"t": "landing"},
+    {"t": "dancing"}, {"t": "singing"}, {"t": "swimming"}, {"t": "throwing"},
+    {"t": "kicking"}, {"t": "punching"}, {"t": "falling"}, {"t": "floating"},
+    {"t": "walking, looking back"}, {"t": "hair flowing, dynamic pose"},
+    {"t": "spinning"}, {"t": "reaching out"}, {"t": "recoiling, surprised"}, {"t": "balancing"}
+  ],
+  "contact": [
+    {"t": "holding hands"}, {"t": "touching self"}, {"t": "touching hair"},
+    {"t": "hand on cheek"}, {"t": "hand on chin"}, {"t": "hand over mouth"},
+    {"t": "hand on neck"}, {"t": "hand on shoulder"}, {"t": "arm around shoulder"},
+    {"t": "hugging, clinging"}, {"t": "holding arm"}, {"t": "headpat, hand on head"},
+    {"t": "hand on face"}, {"t": "hand on waist"}, {"t": "hand on thigh"},
+    {"t": "hand on hip"}, {"t": "covering face with hands"}, {"t": "covering ears"}
+  ],
+  "cloth": [
+    {"t": "holding skirt"}, {"t": "lifting skirt"}, {"t": "pinching clothes, holding hem"},
+    {"t": "taking off shirt"}, {"t": "lifting shirt"}, {"t": "putting on jacket"},
+    {"t": "taking off jacket"}, {"t": "undressing"}, {"t": "adjusting clothes"},
+    {"t": "adjusting collar"}, {"t": "adjusting ribbon"}, {"t": "loosening tie"},
+    {"t": "rolling up sleeves"}, {"t": "taking off shoes"}, {"t": "tying shoelaces"},
+    {"t": "putting on gloves"}, {"t": "holding hat"}, {"t": "hand bra"}, {"t": "arm bra"}
+  ],
+  "position": [
+    {"t": "leaning forward"}, {"t": "bent over"}, {"t": "arching back"},
+    {"t": "presenting ass, arching back"}, {"t": "from front, facing viewer"},
+    {"t": "from behind, back view"}, {"t": "from side, profile"},
+    {"t": "three-quarter view"}, {"t": "from below"}, {"t": "from above"},
+    {"t": "leaning against wall"}, {"t": "hand on wall"}, {"t": "leaning on table"},
+    {"t": "pressed against"}, {"t": "looking at mirror"}, {"t": "leaning against door"},
+    {"t": "reaching towards viewer"}, {"t": "looking off to the side"}
+  ],
+  "mood": [
+    {"t": "relaxed pose"}, {"t": "tense posture"}, {"t": "confident pose"},
+    {"t": "shy pose"}, {"t": "energetic pose"}, {"t": "elegant pose"},
+    {"t": "cool pose"}, {"t": "sleepy pose"}, {"t": "thinking pose"},
+    {"t": "surprised pose"}, {"t": "bashful pose"}, {"t": "tearful pose"}
+  ]
+}

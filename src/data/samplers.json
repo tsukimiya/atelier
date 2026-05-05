@@ -1,0 +1,21 @@
+[
+  {"name": "Euler a", "aliases": ["euler_ancestral"], "options": {}},
+  {"name": "Euler", "aliases": [], "options": {}},
+  {"name": "LMS", "aliases": [], "options": {}},
+  {"name": "Heun", "aliases": [], "options": {}},
+  {"name": "DPM2", "aliases": [], "options": {}},
+  {"name": "DPM2 a", "aliases": ["dpm2_ancestral"], "options": {}},
+  {"name": "DPM++ 2S a", "aliases": ["dpmpp_2s_ancestral"], "options": {}},
+  {"name": "DPM++ 2M", "aliases": [], "options": {}},
+  {"name": "DPM++ SDE", "aliases": [], "options": {}},
+  {"name": "DPM++ 2M Karras", "aliases": ["dpmpp_2m_karras"], "options": {"scheduler": "karras"}},
+  {"name": "DPM++ SDE Karras", "aliases": [], "options": {"scheduler": "karras"}},
+  {"name": "DPM++ 2M SDE", "aliases": [], "options": {}},
+  {"name": "DPM++ 2M SDE Karras", "aliases": [], "options": {"scheduler": "karras"}},
+  {"name": "DPM++ 3M SDE", "aliases": [], "options": {}},
+  {"name": "DPM++ 3M SDE Karras", "aliases": [], "options": {"scheduler": "karras"}},
+  {"name": "DDIM", "aliases": [], "options": {}},
+  {"name": "PLMS", "aliases": [], "options": {}},
+  {"name": "UniPC", "aliases": [], "options": {}},
+  {"name": "LCM", "aliases": [], "options": {}}
+]

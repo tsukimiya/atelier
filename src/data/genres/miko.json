@@ -1,0 +1,94 @@
+{
+  "id": "miko",
+  "name": "Miko",
+  "nameJa": "巫女",
+  "accent": "#E74C3C",
+  "tags": {
+    "tops": [
+      {"t": "miko clothing, white kosode"},
+      {"t": "short miko"},
+      {"t": "sleeveless miko"},
+      {"t": "off-shoulder miko"},
+      {"t": "see-through miko clothing"},
+      {"t": "modernized miko clothing"},
+      {"t": "chihaya shirt"},
+      {"t": "japanese style bra top"},
+      {"t": "miko vestments"},
+      {"t": "hakui"}
+    ],
+    "inners": [
+      {"t": "sarashi"},
+      {"t": "japanese bra"},
+      {"t": "none"},
+      {"t": "red bra"},
+      {"t": "white bra"},
+      {"t": "camisole"},
+      {"t": "tank top"},
+      {"t": "lace inner"},
+      {"t": "bodysuit"},
+      {"t": "japanese inner"}
+    ],
+    "outers": [
+      {"t": "chihaya"},
+      {"t": "haori"},
+      {"t": "kitsune no yomeiri"},
+      {"t": "japanese cape"},
+      {"t": "kannushi robes"},
+      {"t": "japanese gown"},
+      {"t": "thin haori"},
+      {"t": "mantle"},
+      {"t": "stole"},
+      {"t": "none"}
+    ],
+    "bottoms": [
+      {"t": "hibakama"},
+      {"t": "short hakama"},
+      {"t": "slit hakama"},
+      {"t": "micro hakama"},
+      {"t": "andon hakama"},
+      {"t": "japanese style miniskirt"},
+      {"t": "skirt-like hakama"},
+      {"t": "japanese style shorts"},
+      {"t": "pleated hakama skirt"},
+      {"t": "none"}
+    ],
+    "socks": [
+      {"t": "tabi"},
+      {"t": "white thighhighs"},
+      {"t": "garter tabi"},
+      {"t": "red and white thighhighs"},
+      {"t": "white pantyhose"},
+      {"t": "black thighhighs"},
+      {"t": "fishnet pantyhose"},
+      {"t": "japanese style socks"},
+      {"t": "loose socks"},
+      {"t": "none"}
+    ],
+    "shoes": [
+      {"t": "zori"},
+      {"t": "geta"},
+      {"t": "red high heels"},
+      {"t": "black boots"},
+      {"t": "pumps"},
+      {"t": "sneakers"},
+      {"t": "platform geta"},
+      {"t": "japanese style heels"},
+      {"t": "flat shoes"},
+      {"t": "none"}
+    ],
+    "acc": [
+      {"t": "kitsune mask"},
+      {"t": "gohei"},
+      {"t": "kagura suzu"},
+      {"t": "ofuda"},
+      {"t": "shimenawa"},
+      {"t": "hamaya"},
+      {"t": "omamori"},
+      {"t": "japanese style earrings"},
+      {"t": "folding fan"},
+      {"t": "hair ornament"}
+    ],
+    "bra": [],
+    "pants": []
+  }
+}
