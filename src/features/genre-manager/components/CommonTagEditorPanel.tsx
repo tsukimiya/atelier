@@ -103,21 +103,23 @@ export function CommonTagEditorPanel() {
 
       <Tabs value={activeCategory} onValueChange={setActiveCategory} className="flex-1 flex flex-col">
         <div className="px-4 pt-4">
-          <TabsList className="grid grid-cols-4 w-full">
-            {COMMON_CATEGORIES.map((cat) => (
-              <TabsTrigger key={cat.key} value={cat.key}>
-                {t(`common.${cat.key}`, cat.labelJa)}
-              </TabsTrigger>
-            ))}
-          </TabsList>
+          <ScrollArea className="w-full">
+            <TabsList className="grid grid-cols-4 w-full">
+              {COMMON_CATEGORIES.map((cat) => (
+                <TabsTrigger key={cat.key} value={cat.key}>
+                  {t(`mgmt.category.${cat.key}`, cat.labelJa)}
+                </TabsTrigger>
+              ))}
+            </TabsList>
+          </ScrollArea>
         </div>
 
         {COMMON_CATEGORIES.map((cat) => (
           <TabsContent key={cat.key} value={cat.key} className="flex-1 flex flex-col m-0">
             <div className="flex items-center justify-between p-4 border-b">
-              <h3 className="font-medium">{t(`common.${cat.key}`, cat.labelJa)}</h3>
+              <h3 className="font-medium">{t(`mgmt.category.${cat.key}`, cat.labelJa)}</h3>
               <Button variant="outline" size="sm" onClick={handleResetCategory}>
-                {t('common.resetToDefault')}
+                {t('mgmt.resetGenre')}
               </Button>
             </div>
 
@@ -126,17 +128,17 @@ export function CommonTagEditorPanel() {
                 <Input
                   value={newTagText}
                   onChange={(e: React.ChangeEvent<HTMLInputElement>) => setNewTagText(e.target.value)}
-                  placeholder={t('common.addTagPlaceholder')}
+                  placeholder={t('mgmt.tagText')}
                   onKeyDown={(e: React.KeyboardEvent<HTMLInputElement>) => e.key === 'Enter' && handleAddTag()}
                 />
-                <Button onClick={handleAddTag}>{t('common.add')}</Button>
+                <Button onClick={handleAddTag}>{t('mgmt.addTag')}</Button>
               </div>
             </div>
 
             <ScrollArea className="flex-1 p-4">
               {currentTags.length === 0 ? (
                 <div className="text-center text-muted-foreground py-8">
-                  {t('common.noTags')}
+                  {t('mgmt.noTags')}
                 </div>
               ) : (
                 <div className="flex flex-wrap gap-2">
@@ -173,13 +175,13 @@ export function CommonTagEditorPanel() {
             <Input
               value={editForm.t}
               onChange={(e: React.ChangeEvent<HTMLInputElement>) => setEditForm({ ...editForm, t: e.target.value })}
-              placeholder={t('common.tagText')}
+              placeholder={t('mgmt.tagText')}
             />
             <div className="flex justify-end gap-2">
               <Button variant="outline" onClick={() => setEditDialogOpen(false)}>
                 {t('common.cancel')}
               </Button>
-              <Button onClick={handleEditTag}>{t('common.save')}</Button>
+              <Button onClick={handleEditTag}>{t('mgmt.editTag')}</Button>
             </div>
           </div>
         </DialogContent>
@@ -189,12 +191,12 @@ export function CommonTagEditorPanel() {
       <AlertDialog open={deleteDialogOpen} onOpenChange={setDeleteDialogOpen}>
         <AlertDialogContent>
           <AlertDialogHeader>
-            <AlertDialogTitle>{t('common.confirmDelete')}</AlertDialogTitle>
+            <AlertDialogTitle>{t('mgmt.confirmDelete')}</AlertDialogTitle>
           </AlertDialogHeader>
           <AlertDialogFooter>
             <AlertDialogCancel>{t('common.cancel')}</AlertDialogCancel>
             <AlertDialogAction onClick={handleDeleteTag}>
-              {t('common.delete')}
+              {t('mgmt.deleteTag')}
             </AlertDialogAction>
           </AlertDialogFooter>
         </AlertDialogContent>

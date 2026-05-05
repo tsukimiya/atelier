@@ -340,7 +340,7 @@ export function GenreListPanel() {
             className="space-y-4"
           >
             <div className="space-y-2">
-              <label className="text-sm font-medium">{t('mgmt.genreId')}</label>
+              <label className="text-sm font-medium text-zinc-200">{t('mgmt.genreId')}</label>
               <Input
                 value={formId}
                 onChange={(e: React.ChangeEvent<HTMLInputElement>) => setFormId(e.target.value)}
@@ -349,7 +349,7 @@ export function GenreListPanel() {
               />
             </div>
             <div className="space-y-2">
-              <label className="text-sm font-medium">{t('mgmt.genreName')}</label>
+              <label className="text-sm font-medium text-zinc-200">{t('mgmt.genreName')}</label>
               <Input
                 value={formName}
                 onChange={(e: React.ChangeEvent<HTMLInputElement>) => setFormName(e.target.value)}
@@ -357,7 +357,7 @@ export function GenreListPanel() {
               />
             </div>
             <div className="space-y-2">
-              <label className="text-sm font-medium">{t('mgmt.genreNameJa')}</label>
+              <label className="text-sm font-medium text-zinc-200">{t('mgmt.genreNameJa')}</label>
               <Input
                 value={formNameJa}
                 onChange={(e: React.ChangeEvent<HTMLInputElement>) => setFormNameJa(e.target.value)}
@@ -365,7 +365,7 @@ export function GenreListPanel() {
               />
             </div>
             <div className="space-y-2">
-              <label className="text-sm font-medium">{t('mgmt.accentColor')}</label>
+              <label className="text-sm font-medium text-zinc-200">{t('mgmt.accentColor')}</label>
               <div className="flex items-center gap-2">
                 <input
                   type="color"
