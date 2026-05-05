@@ -1,6 +1,6 @@
 import { create } from 'zustand'
 import { persist } from 'zustand/middleware'
-import type { GenreData } from '@/shared/types/tags'
+import type { GenreData, TagItem } from '@/shared/types/tags'
 import type { GenreManagerState } from '../types'
 import { importDataSchema, OUTFIT_CATEGORIES } from '../schemas'
 import { useTagStore } from '@/features/tags/store/tagStore'
@@ -331,9 +331,16 @@ export const useGenreManagerStore = create<GenreManagerState>()(
           if (!result.success) {
             console.error(
               '[genre-manager] importCustomData: バリデーション失敗',
-              result.error.flatten(),
+              result.error,
             )
             return
+          }
+          const data = result.data as {
+            version: number
+            customGenres: Record<string, GenreData>
+            deletedStaticGenreIds: string[]
+            customCommonTags: Record<string, TagItem[]>
+            deletedCommonCategories: string[]
           }
           const {
             version,
@@ -341,7 +348,7 @@ export const useGenreManagerStore = create<GenreManagerState>()(
             deletedStaticGenreIds,
             customCommonTags,
             deletedCommonCategories,
-          } = result.data
+          } = data
           const newState = {
             version,
             customGenres,

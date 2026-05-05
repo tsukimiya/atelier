@@ -7,6 +7,8 @@ import { ScrollArea } from '@/shared/ui/components/scroll-area'
 import { Badge } from '@/shared/ui/components/badge'
 import { useTagSelection } from '../hooks/useTagSelection'
 import { TagChip } from './TagChip'
+import { useGenreManagerStore } from '@/features/genre-manager/store/genreManagerStore'
+import { getMergedCommonTags } from '@/features/genre-manager/lib/mergeGenreData'
 import type { GenreData, OutfitCategories, TagItem } from '@/shared/types/tags'
 
 export function TagSelector() {
@@ -46,7 +48,11 @@ export function TagSelector() {
 
   const [genreData, setGenreData] = useState<GenreData | null>(null)
   const [commonData, setCommonData] = useState<Record<string, TagItem[]>>({})
+  const [staticCommonData, setStaticCommonData] = useState<Record<string, TagItem[]>>({})
   const [activeTab, setActiveTab] = useState('tops')
+
+  const customCommonTags = useGenreManagerStore(s => s.customCommonTags)
+  const deletedCommonCategories = useGenreManagerStore(s => s.deletedCommonCategories)
 
   // Load genre data when selectedGenre changes
   useEffect(() => {
@@ -72,7 +78,7 @@ export function TagSelector() {
     const loadCommonData = async () => {
       try {
         const characterModule = await import(`@/data/common/character.json`)
-        setCommonData(characterModule.default)
+        setStaticCommonData(characterModule.default)
       } catch (error) {
         console.error('Failed to load common data:', error)
       }
@@ -80,6 +86,13 @@ export function TagSelector() {
 
     loadCommonData()
   }, [])
+
+  // Re-merge common data when custom data or deleted categories change
+  useEffect(() => {
+    if (Object.keys(staticCommonData).length === 0) return
+    const merged = getMergedCommonTags(staticCommonData, customCommonTags, deletedCommonCategories)
+    setCommonData(merged)
+  }, [staticCommonData, customCommonTags, deletedCommonCategories])
 
   // Filter tags based on search and showSelectedOnly
   const filterTags = (tags: TagItem[], category: string) => {

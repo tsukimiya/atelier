@@ -1,4 +1,6 @@
 import { type GenreData } from '@/shared/types/tags'
+import { useGenreManagerStore } from '@/features/genre-manager/store/genreManagerStore'
+import { getMergedGenres, isGenreCustom } from '@/features/genre-manager/lib/mergeGenreData'
 
 import casualData from '@/data/genres/casual.json'
 import chinaData from '@/data/genres/china.json'
@@ -47,5 +49,11 @@ const GENRE_LIST: GenreData[] = [
 ]
 
 export function useGenreData() {
-  return { genres: GENRE_LIST }
+  const customGenres = useGenreManagerStore(s => s.customGenres)
+  const deletedIds = useGenreManagerStore(s => s.deletedStaticGenreIds)
+  const merged = getMergedGenres(GENRE_LIST, customGenres, deletedIds)
+  return {
+    genres: merged,
+    isCustom: (id: string) => isGenreCustom(id, customGenres)
+  }
 }
