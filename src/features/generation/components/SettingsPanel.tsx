@@ -3,6 +3,7 @@ import { SettingsForm } from './SettingsForm'
 import { GenerateButton } from './GenerateButton'
 import { Tabs, TabsList, TabsTrigger, TabsContent } from '@/shared/ui/components/tabs'
 import { LoraBrowser } from '@/features/models/components/LoraBrowser'
+import { PresetManager } from '@/features/presets/components/PresetManager'
 
 interface SettingsPanelProps {
   onGenerationStart?: () => void
@@ -31,6 +32,9 @@ export function SettingsPanel({ onGenerationStart, onGenerationEnd, onImageGener
           </div>
         </TabsContent>
         <TabsContent value="presets" className="flex-1 overflow-auto mt-0">
+          <div className="px-1 py-2">
+            <PresetManager />
+          </div>
         </TabsContent>
       </Tabs>
       <div className="mt-4">
