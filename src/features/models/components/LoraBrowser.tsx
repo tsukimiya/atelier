@@ -21,6 +21,17 @@ export function LoraBrowser() {
   } = useLoraStore()
 
   const [searchQuery, setSearchQuery] = useState('')
+  const loraList = loras.data ?? []
+
+  const filteredLoras = useMemo(() => {
+    if (!searchQuery.trim()) return loraList
+    const q = searchQuery.toLowerCase()
+    return loraList.filter((l) => {
+      const name = l.name.toLowerCase()
+      const alias = (l.alias || '').toLowerCase()
+      return name.includes(q) || alias.includes(q)
+    })
+  }, [loraList, searchQuery])
 
   const handleToggleLora = useCallback(
     (name: string) => {
@@ -53,18 +64,6 @@ export function LoraBrowser() {
       </div>
     )
   }
-
-  const loraList = loras.data ?? []
-
-  const filteredLoras = useMemo(() => {
-    if (!searchQuery.trim()) return loraList
-    const q = searchQuery.toLowerCase()
-    return loraList.filter((l) => {
-      const name = l.name.toLowerCase()
-      const alias = (l.alias || '').toLowerCase()
-      return name.includes(q) || alias.includes(q)
-    })
-  }, [loraList, searchQuery])
 
   if (loraList.length === 0) {
     return (
