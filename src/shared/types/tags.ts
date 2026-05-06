@@ -63,5 +63,5 @@ export interface SelectionState {
   selectedGenre: string | null;
   selectedTags: Record<string, TagItem[]>;
   tagWeights: Record<string, number>;
-  specialMode: string;
+  contentRating: string;
 }

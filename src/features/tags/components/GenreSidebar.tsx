@@ -14,7 +14,7 @@ export function GenreSidebar() {
   const { language, setLanguage } = useUIStore()
   const { t } = useTranslation()
 
-  const specialModes = [
+  const contentRatingLevels = [
     { id: 'general', label: t('sidebar.none') },
     { id: 'r15', label: t('sidebar.r15') },
     { id: 'r18', label: t('sidebar.r18') },
@@ -76,9 +76,9 @@ export function GenreSidebar() {
         </div>
 
         <div className="space-y-2">
-          <label className="text-xs font-medium text-muted-foreground">{t('sidebar.specialMode')}</label>
+          <label className="text-xs font-medium text-muted-foreground">{t('sidebar.contentRating')}</label>
           <div className="grid grid-cols-2 gap-1">
-            {specialModes.map((mode) => (
+            {contentRatingLevels.map((mode) => (
               <Button
                 key={mode.id}
                 variant={contentRating === mode.id ? 'default' : 'outline'}
