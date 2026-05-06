@@ -260,7 +260,9 @@
   },
   "tag": {
     "searchTags": "Search tags...",
-    "selected": "Selected"
+    "selected": "Selected",
+    "showSelectedOnly": "Selected only",
+    "clearAll": "Clear all selected tags"
   },
   "category": {
     "tops": "Tops",

@@ -5,6 +5,8 @@ import { Input } from '@/shared/ui/components/input'
 import { Toggle } from '@/shared/ui/components/toggle'
 import { ScrollArea } from '@/shared/ui/components/scroll-area'
 import { Badge } from '@/shared/ui/components/badge'
+import { Button } from '@/shared/ui/components/button'
+import { Filter, Trash2 } from 'lucide-react'
 import { useTagSelection } from '../hooks/useTagSelection'
 import { TagChip } from './TagChip'
 import { useGenreManagerStore } from '@/features/genre-manager/store/genreManagerStore'
@@ -27,6 +29,7 @@ export function TagSelector() {
     setSearchFilter,
     showSelectedOnly,
     setShowSelectedOnly,
+    clearAll,
   } = useTagSelection()
 
   const { t } = useTranslation()
@@ -115,6 +118,12 @@ export function TagSelector() {
   )
 
   // Filter tags based on search and showSelectedOnly
+  // 選択中のタグ総数（全カテゴリ合計）
+  const totalSelectedCount = useMemo(
+    () => Object.values(selectedTags).reduce((sum, tags) => sum + tags.length, 0),
+    [selectedTags],
+  )
+
   const filterTags = (tags: TagItem[], category: string) => {
     let filtered = tags
 
@@ -164,9 +173,35 @@ export function TagSelector() {
             onPressedChange={setShowSelectedOnly}
             variant="outline"
             size="sm"
+            aria-label={t('tag.showSelectedOnly', { defaultValue: 'Show selected tags only' })}
+            className={`gap-1.5 shrink-0 ${
+              showSelectedOnly
+                ? 'border-primary bg-primary/15 text-primary hover:bg-primary/20'
+                : ''
+            }`}
           >
-            {t('tag.selected', { defaultValue: 'Selected' })}
+            <Filter className="size-3.5" />
+            <span>{t('tag.showSelectedOnly', { defaultValue: 'Selected only' })}</span>
+            {totalSelectedCount > 0 && (
+              <Badge
+                variant={showSelectedOnly ? 'default' : 'secondary'}
+                className="ml-0.5 h-4 min-w-4 px-1 text-xs"
+              >
+                {totalSelectedCount}
+              </Badge>
+            )}
           </Toggle>
+          {totalSelectedCount > 0 && (
+            <Button
+              variant="ghost"
+              size="icon"
+              className="size-8 shrink-0 text-muted-foreground hover:text-destructive"
+              onClick={clearAll}
+              aria-label={t('tag.clearAll', { defaultValue: 'Clear all selected tags' })}
+            >
+              <Trash2 className="size-4" />
+            </Button>
+          )}
         </div>
       </div>
 

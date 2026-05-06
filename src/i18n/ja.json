@@ -260,7 +260,9 @@
   },
   "tag": {
     "searchTags": "タグを検索...",
-    "selected": "選択中"
+    "selected": "選択中",
+    "showSelectedOnly": "選択済のみ",
+    "clearAll": "全ての選択をクリア"
   },
   "category": {
     "tops": "トップス",
