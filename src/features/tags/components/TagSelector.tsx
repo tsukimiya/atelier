@@ -11,6 +11,10 @@ import { useGenreManagerStore } from '@/features/genre-manager/store/genreManage
 import { getMergedCommonTags } from '@/features/genre-manager/lib/mergeGenreData'
 import type { GenreData, OutfitCategories, TagItem } from '@/shared/types/tags'
 import staticCommonData from '@/data/common/character.json'
+import characterCountData from '@/data/common/character-count.json'
+import lightingData from '@/data/common/lighting.json'
+import backgroundsData from '@/data/common/backgrounds.json'
+import compositionsData from '@/data/common/compositions.json'
 
 export function TagSelector() {
   const {
@@ -47,6 +51,29 @@ export function TagSelector() {
     { key: 'eye_gazes', label: t('category.eyeGazes', { defaultValue: 'Eye Gazes' }) },
   ]
 
+  const cameraCategories = [
+    { key: 'character_count', label: t('category.characterCount', { defaultValue: '人数' }) },
+    { key: 'angles', label: t('category.angles', { defaultValue: 'Angles' }) },
+    { key: 'compositions', label: t('category.compositions', { defaultValue: 'Compositions' }) },
+    { key: 'shots', label: t('category.shots', { defaultValue: 'Shots' }) },
+    { key: 'natural', label: t('category.natural', { defaultValue: 'Natural Light' }) },
+    { key: 'studio', label: t('category.studio', { defaultValue: 'Studio' }) },
+    { key: 'effect', label: t('category.effect', { defaultValue: 'Effect' }) },
+    { key: 'color', label: t('category.color', { defaultValue: 'Color' }) },
+    { key: 'fantasy', label: t('category.fantasy', { defaultValue: 'Fantasy' }) },
+    { key: 'shadow', label: t('category.shadow', { defaultValue: 'Shadow' }) },
+    { key: 'simple', label: t('category.simple', { defaultValue: 'Simple BG' }) },
+    { key: 'cute', label: t('category.cute', { defaultValue: 'Cute BG' }) },
+    { key: 'school', label: t('category.school', { defaultValue: 'School' }) },
+    { key: 'city', label: t('category.city', { defaultValue: 'City' }) },
+    { key: 'indoor', label: t('category.indoor', { defaultValue: 'Indoor' }) },
+    { key: 'nature', label: t('category.nature', { defaultValue: 'Nature' }) },
+    { key: 'stage', label: t('category.stage', { defaultValue: 'Stage' }) },
+    { key: 'fantasy_bg', label: t('category.fantasyBg', { defaultValue: 'Fantasy BG' }) },
+    { key: 'contact', label: t('category.contact', { defaultValue: 'Contact' }) },
+    { key: 'mood', label: t('category.mood', { defaultValue: 'Mood' }) },
+  ]
+
   const [genreData, setGenreData] = useState<GenreData | null>(null)
   const [activeTab, setActiveTab] = useState('tops')
 
@@ -72,11 +99,19 @@ export function TagSelector() {
     loadGenreData()
   }, [selectedGenre])
 
+  const allStaticData = useMemo(() => ({
+    ...staticCommonData as Record<string, TagItem[]>,
+    ...characterCountData as Record<string, TagItem[]>,
+    ...lightingData as Record<string, TagItem[]>,
+    ...backgroundsData as Record<string, TagItem[]>,
+    ...compositionsData as Record<string, TagItem[]>,
+  }), [])
+
   const commonData = useMemo(() =>
-    Object.keys(staticCommonData).length > 0
-      ? getMergedCommonTags(staticCommonData as Record<string, TagItem[]>, customCommonTags, deletedCommonCategories)
+    Object.keys(allStaticData).length > 0
+      ? getMergedCommonTags(allStaticData, customCommonTags, deletedCommonCategories)
       : {} as Record<string, TagItem[]>,
-    [customCommonTags, deletedCommonCategories]
+    [allStaticData, customCommonTags, deletedCommonCategories]
   )
 
   // Filter tags based on search and showSelectedOnly
@@ -183,6 +218,28 @@ export function TagSelector() {
                   </TabsTrigger>
                 )
               })}
+
+              {/* Camera & Environment categories */}
+              {cameraCategories.map(({ key, label }) => {
+                const count = getSelectedCount(key)
+                return (
+                  <TabsTrigger
+                    key={key}
+                    value={key}
+                    className="relative px-3 py-1.5 text-sm"
+                  >
+                    {label}
+                    {count > 0 && (
+                      <Badge
+                        variant="secondary"
+                        className="ml-1 h-4 min-w-4 px-1 text-xs"
+                      >
+                        {count}
+                      </Badge>
+                    )}
+                  </TabsTrigger>
+                )
+              })}
             </TabsList>
           </ScrollArea>
         </div>
@@ -209,6 +266,24 @@ export function TagSelector() {
 
           {/* Character category tabs */}
           {characterCategories.map(({ key }) => (
+            <TabsContent key={key} value={key} className="mt-0">
+              <div className="flex flex-wrap gap-2">
+                {filterTags(commonData[key] || [], key).map((tag) => (
+                  <TagChip
+                    key={tag.t}
+                    tag={tag}
+                    selected={selectedTags[key]?.includes(tag.t) || false}
+                    weight={tagWeights[`${key}:${tag.t}`] || 1.0}
+                    onToggle={() => toggleTag(key, tag.t)}
+                    onWeightChange={(w) => setTagWeight(key, tag.t, w)}
+                  />
+                ))}
+              </div>
+            </TabsContent>
+          ))}
+
+          {/* Camera & Environment category tabs */}
+          {cameraCategories.map(({ key }) => (
             <TabsContent key={key} value={key} className="mt-0">
               <div className="flex flex-wrap gap-2">
                 {filterTags(commonData[key] || [], key).map((tag) => (
