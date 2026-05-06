@@ -346,5 +346,14 @@
       "expressions": "Expressions",
       "eye_gazes": "Eye Gazes"
     }
+  },
+  "contentRating": {
+    "general": "General",
+    "r15": "R15",
+    "r18": "R18",
+    "tentacle": "Tentacle",
+    "selectRating": "Select Content Rating",
+    "currentRating": "Current Rating: {{rating}}",
+    "confirmChange": "Changing rating will clear current tag selections. Continue?"
   }
 }

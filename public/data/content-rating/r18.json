@@ -1,0 +1,44 @@
+{
+  "categories": [
+    {
+      "name": "行為",
+      "tags": [
+        { "id": "r18_act_oral", "label": "オーラル", "weight": 1.3 },
+        { "id": "r18_act_paizuri", "label": "パイズリ", "weight": 1.4 },
+        { "id": "r18_act_handjob", "label": "手コキ", "weight": 1.2 }
+      ]
+    },
+    {
+      "name": "体位",
+      "tags": [
+        { "id": "r18_pos_missionary", "label": "正常位", "weight": 1.0 },
+        { "id": "r18_pos_doggy", "label": "後背位", "weight": 1.1 },
+        { "id": "r18_pos_cowgirl", "label": "騎乗位", "weight": 1.2 }
+      ]
+    },
+    {
+      "name": "表情",
+      "tags": [
+        { "id": "r18_face_ahegao", "label": "アヘ顔", "weight": 1.4 },
+        { "id": "r18_face_blush", "label": "赤面", "weight": 1.0 },
+        { "id": "r18_face_teary", "label": "涙目", "weight": 1.1 }
+      ]
+    },
+    {
+      "name": "状況・シチュエーション",
+      "tags": [
+        { "id": "r18_situ_public", "label": "公共", "weight": 1.3 },
+        { "id": "r18_situ_bed", "label": "ベッド", "weight": 1.0 },
+        { "id": "r18_situ_bath", "label": "浴室", "weight": 1.1 }
+      ]
+    },
+    {
+      "name": "追加要素",
+      "tags": [
+        { "id": "r18_extra_bondage", "label": "拘束", "weight": 1.4 },
+        { "id": "r18_extra_toys", "label": "玩具", "weight": 1.3 },
+        { "id": "r18_extra_fluids", "label": "体液", "weight": 1.2 }
+      ]
+    }
+  ]
+}

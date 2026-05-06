@@ -1,0 +1,45 @@
+{
+  "categories": [
+    {
+      "name": "気分・雰囲気",
+      "tags": [
+        { "id": "r15_mood_sexy", "label": "セクシー", "weight": 1.2 },
+        { "id": "r15_mood_cute", "label": "キュート", "weight": 1.0 },
+        { "id": "r15_mood_cool", "label": "クール", "weight": 1.0 },
+        { "id": "r15_mood_innocent", "label": "あどけない", "weight": 0.8 }
+      ]
+    },
+    {
+      "name": "構図・ポーズ",
+      "tags": [
+        { "id": "r15_pose_laying", "label": "寝そべり", "weight": 1.1 },
+        { "id": "r15_pose_sitting", "label": "座り", "weight": 1.0 },
+        { "id": "r15_pose_kneeling", "label": "膝立ち", "weight": 1.1 }
+      ]
+    },
+    {
+      "name": "カメラ・アングル",
+      "tags": [
+        { "id": "r15_cam_low", "label": "ローアングル", "weight": 1.2 },
+        { "id": "r15_cam_high", "label": "ハイアングル", "weight": 1.0 },
+        { "id": "r15_cam_close", "label": "クロースアップ", "weight": 1.1 }
+      ]
+    },
+    {
+      "name": "ライティング",
+      "tags": [
+        { "id": "r15_light_soft", "label": "ソフトライト", "weight": 1.2 },
+        { "id": "r15_light_back", "label": "逆光", "weight": 1.1 },
+        { "id": "r15_light_rim", "label": "リムライト", "weight": 1.3 }
+      ]
+    },
+    {
+      "name": "衣装・アクセサリー",
+      "tags": [
+        { "id": "r15_outfit_swim", "label": "水着", "weight": 1.2 },
+        { "id": "r15_outfit_lingerie", "label": "ランジェリー", "weight": 1.3 },
+        { "id": "r15_outfit_bunny", "label": "バニースーツ", "weight": 1.4 }
+      ]
+    }
+  ]
+}

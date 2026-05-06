@@ -130,10 +130,22 @@ describe('tagStore', () => {
     })
   })
 
-  describe('setSpecialMode', () => {
-    it('sets special mode', () => {
-      useTagStore.getState().setSpecialMode('r18')
-      expect(useTagStore.getState().specialMode).toBe('r18')
+  describe('contentRating', () => {
+    it('has general as default contentRating', () => {
+      expect(useTagStore.getState().contentRating).toBe('general')
+    })
+
+    it('setContentRating updates rating', () => {
+      useTagStore.getState().setContentRating('r18')
+      expect(useTagStore.getState().contentRating).toBe('r18')
+    })
+
+    it('setContentRating accepts all valid levels', () => {
+      const levels = ['general', 'r15', 'r18', 'tentacle'] as const
+      for (const level of levels) {
+        useTagStore.getState().setContentRating(level)
+        expect(useTagStore.getState().contentRating).toBe(level)
+      }
     })
   })
 

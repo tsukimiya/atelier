@@ -1,16 +1,17 @@
 import { create } from 'zustand'
 import { persist } from 'zustand/middleware'
+import type { ContentRatingLevel } from '@/features/content-rating/model/types'
 
 export interface TagSelectionState {
   selectedGenre: string | null
-  specialMode: string
+  contentRating: ContentRatingLevel
   genreWeight: number
   selectedTags: Record<string, string[]>
   tagWeights: Record<string, number>
   showSelectedOnly: boolean
   searchFilter: string
   selectGenre: (genreId: string) => void
-  setSpecialMode: (mode: string) => void
+  setContentRating: (mode: ContentRatingLevel) => void
   setGenreWeight: (weight: number) => void
   toggleTag: (category: string, tag: string) => void
   setTagWeight: (category: string, tag: string, weight: number) => void
@@ -26,14 +27,14 @@ export const useTagStore = create<TagSelectionState>()(
   persist(
     (set) => ({
       selectedGenre: null,
-      specialMode: 'none',
+      contentRating: 'general',
       genreWeight: 1.0,
       selectedTags: {},
       tagWeights: {},
       showSelectedOnly: false,
       searchFilter: '',
       selectGenre: (genreId) => set({ selectedGenre: genreId }),
-      setSpecialMode: (mode) => set({ specialMode: mode }),
+      setContentRating: (mode) => set({ contentRating: mode }),
       setGenreWeight: (weight) =>
         set({ genreWeight: Math.max(0.5, Math.min(2.0, weight)) }),
       toggleTag: (category, tag) =>
