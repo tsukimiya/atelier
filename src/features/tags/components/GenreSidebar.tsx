@@ -6,15 +6,16 @@ import { useGenreData } from '@/features/tags/hooks/useGenreData'
 import { Slider } from '@/shared/ui/components/slider'
 import { ScrollArea } from '@/shared/ui/components/scroll-area'
 import { Button } from '@/shared/ui/components/button'
+import type { ContentRatingLevel } from '@/features/content-rating/model/types'
 
 export function GenreSidebar() {
   const { genres } = useGenreData()
-  const { selectedGenre, selectGenre, specialMode, setSpecialMode, genreWeight, setGenreWeight } = useTagStore()
+  const { selectedGenre, selectGenre, contentRating, setContentRating, genreWeight, setGenreWeight } = useTagStore()
   const { language, setLanguage } = useUIStore()
   const { t } = useTranslation()
 
   const specialModes = [
-    { id: 'none', label: t('sidebar.none') },
+    { id: 'general', label: t('sidebar.none') },
     { id: 'r15', label: t('sidebar.r15') },
     { id: 'r18', label: t('sidebar.r18') },
     { id: 'tentacle', label: t('sidebar.tentacle') },
@@ -80,9 +81,9 @@ export function GenreSidebar() {
             {specialModes.map((mode) => (
               <Button
                 key={mode.id}
-                variant={specialMode === mode.id ? 'default' : 'outline'}
+                variant={contentRating === mode.id ? 'default' : 'outline'}
                 size="sm"
-                onClick={() => setSpecialMode(mode.id)}
+                onClick={() => setContentRating(mode.id as ContentRatingLevel)}
                 className="text-xs h-7"
               >
                 {mode.label}
