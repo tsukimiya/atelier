@@ -1,5 +1,7 @@
+import { useCallback } from 'react'
 import { useTagStore } from '@/features/tags/store/tagStore'
 import { useQualityStore } from '../store/qualityStore'
+import { RATING_PROMPT_PREFIXES } from '@/features/content-rating/model/constants'
 import {
   weightTag,
   mergePromptText,
@@ -15,12 +17,14 @@ export interface PromptSections {
 }
 
 export function usePromptBuilder() {
-  const store = useTagStore()
-  const qualityStore = useQualityStore()
+  const selectedTags = useTagStore((s) => s.selectedTags)
+  const tagWeights = useTagStore((s) => s.tagWeights)
+  const selectedGenre = useTagStore((s) => s.selectedGenre)
+  const genreWeight = useTagStore((s) => s.genreWeight)
+  const contentRating = useTagStore((s) => s.contentRating)
+  const qualityTags = useQualityStore((s) => s.selectedTags)
 
-  const buildAutoPrompt = (): PromptSections => {
-    const { selectedTags, tagWeights, selectedGenre, genreWeight } = store
-    const { selectedTags: qualityTags } = qualityStore
+  const buildAutoPrompt = useCallback((): PromptSections => {
     const sections: PromptSections = {
       quality: qualityTags.join(', '),
       character: '',
@@ -53,19 +57,13 @@ export function usePromptBuilder() {
     }
 
     return sections
-  }
+  }, [selectedTags, tagWeights, selectedGenre, genreWeight, qualityTags])
 
-  const buildFullPrompt = (
+  const buildFullPrompt = useCallback((
     manual: PromptSections,
     auto: PromptSections,
   ): string => {
-    const contentRating = useTagStore.getState().contentRating
-    const ratingPrefixes: Record<string, string> = {
-      r15: 'best quality, soft lighting, gravure style, ',
-      r18: 'nsfw, explicit, ',
-      tentacle: 'tentacles, dark atmosphere, creature, ',
-    }
-    const ratingPrefix = ratingPrefixes[contentRating] ?? ''
+    const ratingPrefix = RATING_PROMPT_PREFIXES[contentRating] ?? ''
 
     const parts: string[] = []
     for (const key of ['quality', 'character', 'outfit', 'environment', 'pose'] as const) {
@@ -74,7 +72,7 @@ export function usePromptBuilder() {
     }
     if (manual.r18) parts.push(manual.r18)
     return ratingPrefix + parts.join(',\n\n')
-  }
+  }, [contentRating])
 
   return { buildAutoPrompt, buildFullPrompt }
 }
