@@ -145,7 +145,12 @@
     "collapsePreview": "プレビューを折りたたむ",
     "expandPreview": "プレビューを展開",
     "categoriesChanged": "{{count}}カテゴリ変更",
-    "cleared": "クリア"
+    "cleared": "クリア",
+    "dynamicPrompts": {
+      "apply": "Dynamic化",
+      "tooltip": "選択したタグを {A|B|C} 形式で出力",
+      "minSelection": "2つ以上選択してください"
+    }
   },
   "finetune": {
     "title": "微調整",

@@ -145,7 +145,12 @@
     "collapsePreview": "Collapse preview",
     "expandPreview": "Expand preview",
     "categoriesChanged": "{{count}} categories changed",
-    "cleared": "cleared"
+    "cleared": "cleared",
+    "dynamicPrompts": {
+      "apply": "Dynamic",
+      "tooltip": "Generate {A|B|C} wildcard from selected tags",
+      "minSelection": "Select at least 2 tags"
+    }
   },
   "finetune": {
     "title": "Fine Tune",
