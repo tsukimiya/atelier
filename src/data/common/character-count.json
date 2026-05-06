@@ -1,0 +1,22 @@
+{
+  "character_count": [
+    {"t": "1girl"},
+    {"t": "2girls"},
+    {"t": "3girls"},
+    {"t": "4girls"},
+    {"t": "5girls"},
+    {"t": "6+girls"},
+    {"t": "multiple girls"},
+    {"t": "1boy"},
+    {"t": "2boys"},
+    {"t": "multiple boys"},
+    {"t": "1other"},
+    {"t": "multiple others"},
+    {"t": "1girl 1boy"},
+    {"t": "2girls 1boy"},
+    {"t": "multiple girls 1boy"},
+    {"t": "solo"},
+    {"t": "couple"},
+    {"t": "group"}
+  ]
+}
