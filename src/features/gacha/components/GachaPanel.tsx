@@ -129,7 +129,7 @@ export function GachaPanel() {
           }}
           className="gap-1.5"
         >
-          {'{ }'} Dynamic
+          {t('gacha.dynamicPrompts.apply')}
         </Button>
         {selectedForDynamic.length > 0 && (
           <span className="text-xs text-muted-foreground">
