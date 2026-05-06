@@ -98,7 +98,9 @@
     "loraLoadError": "Failed to load LoRAs",
     "noLoras": "No LoRAs available",
     "weightValue": "Weight: {{weight}}",
-    "weightFor": "Weight for {{name}}"
+    "weightFor": "Weight for {{name}}",
+    "loraSearchPlaceholder": "Search LoRAs…",
+    "loraNoSearchResults": "No LoRAs match your search"
   },
   "history": {
     "title": "Generation History",
@@ -118,7 +120,12 @@
     "import": "Import",
     "searchPlaceholder": "Search presets...",
     "noPresetsSaved": "No presets saved yet.",
-    "noMatch": "No presets match your search."
+    "noMatch": "No presets match your search.",
+    "templates": {
+      "title": "Templates",
+      "apply": "Apply",
+      "select": "Select Template"
+    }
   },
   "gacha": {
     "character": "Character Shuffle",

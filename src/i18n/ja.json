@@ -98,7 +98,9 @@
     "loraLoadError": "LoRAの読み込みに失敗しました",
     "noLoras": "利用可能なLoRAがありません",
     "weightValue": "重み: {{weight}}",
-    "weightFor": "{{name}}の重み"
+    "weightFor": "{{name}}の重み",
+    "loraSearchPlaceholder": "LoRAを検索…",
+    "loraNoSearchResults": "検索結果がありません"
   },
   "history": {
     "title": "生成履歴",
@@ -118,7 +120,12 @@
     "import": "インポート",
     "searchPlaceholder": "プリセットを検索...",
     "noPresetsSaved": "保存されたプリセットはまだありません",
-    "noMatch": "検索条件に一致するプリセットがありません"
+    "noMatch": "検索条件に一致するプリセットがありません",
+    "templates": {
+      "title": "テンプレート",
+      "apply": "適用",
+      "select": "テンプレートを選択"
+    }
   },
   "gacha": {
     "character": "キャラクター抽選",
