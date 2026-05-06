@@ -1,5 +1,6 @@
 import { useSettingsStore } from '@/features/generation/store/settingsStore'
 import { useTagStore } from '@/features/tags/store/tagStore'
+import { useNegativePromptStore } from '@/features/prompt/store/negativePromptStore'
 import type { PresetEntry } from '../store/presetStore'
 
 export function captureCurrentState(): Omit<PresetEntry, 'id' | 'timestamp'> {
@@ -29,20 +30,34 @@ export function captureCurrentState(): Omit<PresetEntry, 'id' | 'timestamp'> {
     },
     tags: tags.selectedTags,
     tagWeights: tags.tagWeights,
-    prompt: '',
-    negativePrompt: '',
+    contentRating: tags.contentRating,
+    prompt: settings.fullPrompt,
+    negativePrompt: useNegativePromptStore.getState().text,
   }
 }
 
 export function applyPreset(preset: PresetEntry): void {
-  // Apply generation settings
-  useSettingsStore.getState().updateSettings(preset.settings as Record<string, unknown>)
+  // Apply generation settings (including fullPrompt)
+  useSettingsStore.getState().updateSettings({
+    ...(preset.settings as Record<string, unknown>),
+    ...(preset.prompt ? { fullPrompt: preset.prompt } : {}),
+  })
+
+  // Restore negative prompt
+  if (preset.negativePrompt) {
+    useNegativePromptStore.getState().setText(preset.negativePrompt)
+  }
 
   // Apply tag state
   const tagStore = useTagStore.getState()
 
   // Clear existing selections
   tagStore.clearAll()
+
+  // Restore content rating
+  if (preset.contentRating) {
+    tagStore.setContentRating(preset.contentRating)
+  }
 
   // Restore tags from preset
   if (preset.tags) {

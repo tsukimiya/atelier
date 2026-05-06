@@ -1,4 +1,4 @@
-import { useState, useCallback, useMemo } from 'react'
+import { useState, useCallback, useMemo, useEffect } from 'react'
 import { useTranslation } from 'react-i18next'
 import { Copy } from 'lucide-react'
 import { Button } from '@/shared/ui/components/button'
@@ -6,6 +6,7 @@ import { PromptTextarea } from './PromptTextarea'
 import { NegativePromptEditor } from './NegativePromptEditor'
 import { QualityTagSelector } from './QualityTagSelector'
 import { AutocompletePanel } from '@/features/autocomplete/components/AutocompletePanel'
+import { useSettingsStore } from '@/features/generation/store/settingsStore'
 import { usePromptBuilder, type PromptSections } from '../hooks/usePromptBuilder'
 import { mergePromptText } from '../utils/promptUtils'
 
@@ -60,6 +61,10 @@ export function PromptBuilder() {
     () => buildFullPrompt(manualSections, autoSections),
     [buildFullPrompt, manualSections, autoSections],
   )
+
+  useEffect(() => {
+    useSettingsStore.getState().updateSettings({ fullPrompt })
+  }, [fullPrompt])
 
   const handleSectionChange = useCallback(
     (key: keyof PromptSections) => (value: string) => {

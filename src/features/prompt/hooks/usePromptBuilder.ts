@@ -59,13 +59,21 @@ export function usePromptBuilder() {
     manual: PromptSections,
     auto: PromptSections,
   ): string => {
+    const contentRating = useTagStore.getState().contentRating
+    const ratingPrefixes: Record<string, string> = {
+      r15: 'best quality, soft lighting, gravure style, ',
+      r18: 'nsfw, explicit, ',
+      tentacle: 'tentacles, dark atmosphere, creature, ',
+    }
+    const ratingPrefix = ratingPrefixes[contentRating] ?? ''
+
     const parts: string[] = []
     for (const key of ['quality', 'character', 'outfit', 'environment', 'pose'] as const) {
       const combined = mergePromptText(auto[key], manual[key])
       if (combined) parts.push(combined)
     }
     if (manual.r18) parts.push(manual.r18)
-    return parts.join(',\n\n')
+    return ratingPrefix + parts.join(',\n\n')
   }
 
   return { buildAutoPrompt, buildFullPrompt }

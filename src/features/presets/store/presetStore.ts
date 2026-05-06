@@ -1,5 +1,9 @@
 import { create } from 'zustand'
 import { persist } from 'zustand/middleware'
+import { useSettingsStore } from '@/features/generation/store/settingsStore'
+import { useNegativePromptStore } from '@/features/prompt/store/negativePromptStore'
+import type { ContentRatingLevel } from '@/features/content-rating/model/types'
+import type { PromptTemplate } from '../data/promptTemplates'
 
 export interface PresetEntry {
   id: string
@@ -8,6 +12,7 @@ export interface PresetEntry {
   settings: Record<string, unknown>
   tags: Record<string, string[]>
   tagWeights: Record<string, number>
+  contentRating: ContentRatingLevel
   prompt: string
   negativePrompt: string
 }
@@ -19,6 +24,7 @@ interface PresetState {
   deletePreset: (id: string) => void
   exportAll: () => string
   importAll: (json: string) => void
+  applyTemplate: (template: PromptTemplate) => void
 }
 
 export const usePresetStore = create<PresetState>()(
@@ -43,6 +49,22 @@ export const usePresetStore = create<PresetState>()(
         } catch {
           /* invalid JSON - ignore */
         }
+      },
+      applyTemplate: (template) => {
+        const settings = useSettingsStore.getState()
+        const negStore = useNegativePromptStore.getState()
+        const currentPrompt = settings.fullPrompt
+        const currentNeg = negStore.text
+
+        const newPrompt = currentPrompt
+          ? `${currentPrompt}, ${template.prompt}`
+          : template.prompt
+        const newNeg = currentNeg
+          ? `${currentNeg}, ${template.negativePrompt}`
+          : template.negativePrompt
+
+        settings.updateSettings({ fullPrompt: newPrompt })
+        if (template.negativePrompt) negStore.setText(newNeg)
       },
     }),
     { name: 'atelier-presets' },

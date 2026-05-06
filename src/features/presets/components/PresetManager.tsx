@@ -5,6 +5,8 @@ import { Button } from '@/shared/ui/components/button'
 import { Input } from '@/shared/ui/components/input'
 import { ScrollArea } from '@/shared/ui/components/scroll-area'
 import { Download, Upload, Save, Trash2, FolderOpen } from 'lucide-react'
+import { PresetTemplateSelector } from './PresetTemplateSelector'
+import { Separator } from '@/shared/ui/components/separator'
 import { usePresetStore } from '../store/presetStore'
 import { captureCurrentState, applyPreset } from '../utils/presetSerializer'
 
@@ -71,6 +73,9 @@ export function PresetManager() {
         <CardTitle>{t('presets.title')}</CardTitle>
       </CardHeader>
       <CardContent className="space-y-4">
+        <PresetTemplateSelector />
+        <Separator />
+
         {/* Toolbar */}
         <div className="flex flex-wrap items-center gap-2">
           <Input
