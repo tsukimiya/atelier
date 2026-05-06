@@ -7,7 +7,9 @@ import type { TagItem } from '@/shared/types/tags'
 
 import characterData from '@/data/common/character.json'
 import posesData from '@/data/common/poses.json'
-import cameraData from '@/data/common/camera.json'
+import lightingData from '@/data/common/lighting.json'
+import backgroundsData from '@/data/common/backgrounds.json'
+import compositionsData from '@/data/common/compositions.json'
 
 export interface GachaChange {
   before: string[]
@@ -27,7 +29,7 @@ function getCharacterCategories(): Record<string, TagItem[]> {
 }
 
 function getShotCategories(): Record<string, TagItem[]> {
-  return { ...posesData, ...cameraData } as Record<string, TagItem[]>
+  return { ...posesData, ...compositionsData, ...lightingData, ...backgroundsData } as Record<string, TagItem[]>
 }
 
 function snapshotTags(tags: Record<string, string[]>): Record<string, string[]> {
