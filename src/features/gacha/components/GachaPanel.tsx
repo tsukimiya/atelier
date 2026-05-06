@@ -6,7 +6,9 @@ import { Button } from '@/shared/ui/components/button'
 import { cn } from '@/shared/lib/cn'
 import { Card, CardContent, CardHeader, CardTitle } from '@/shared/ui/components/card'
 import { Badge } from '@/shared/ui/components/badge'
+import { Checkbox } from '@/shared/ui/components/checkbox'
 import { useLockStore } from '../store/lockStore'
+import { useGachaStore } from '../store/gachaStore'
 import { useGacha } from '../hooks/useGacha'
 
 const categoryLabels: Record<string, string> = {
@@ -49,6 +51,7 @@ export function GachaPanel() {
   const { t } = useTranslation()
   const { lockOutfit, lockAppearance, lockShot, toggleLockOutfit, toggleLockAppearance, toggleLockShot } = useLockStore()
   const { randomizeCharacter, randomizeAll, randomizeForce, lastResult } = useGacha()
+  const { selectedForDynamic, toggleDynamicSelection } = useGachaStore()
   const [showPreview, setShowPreview] = useState(false)
 
   return (
@@ -148,9 +151,18 @@ export function GachaPanel() {
                         </p>
                       )}
                       {change.after.length > 0 && (
-                        <p className="text-emerald-400">
-                          {change.after.join(', ')}
-                        </p>
+                        <div className="flex flex-wrap gap-1">
+                          {change.after.map((tag) => (
+                            <label key={tag} className="flex items-center gap-1 text-xs cursor-pointer">
+                              <Checkbox
+                                checked={selectedForDynamic.includes(tag)}
+                                onCheckedChange={() => toggleDynamicSelection(tag)}
+                                className="size-3"
+                              />
+                              <span className="text-emerald-400">{tag}</span>
+                            </label>
+                          ))}
+                        </div>
                       )}
                       {change.before.length === 0 && change.after.length === 0 && (
                         <p className="text-zinc-600">{t('gacha.cleared', 'cleared')}</p>
