@@ -9,6 +9,8 @@ import { Badge } from '@/shared/ui/components/badge'
 import { Checkbox } from '@/shared/ui/components/checkbox'
 import { useLockStore } from '../store/lockStore'
 import { useGachaStore } from '../store/gachaStore'
+import { dynBlock } from '../lib/dynamicPrompts'
+import { useSettingsStore } from '@/features/generation/store/settingsStore'
 import { useGacha } from '../hooks/useGacha'
 
 const categoryLabels: Record<string, string> = {
@@ -51,7 +53,7 @@ export function GachaPanel() {
   const { t } = useTranslation()
   const { lockOutfit, lockAppearance, lockShot, toggleLockOutfit, toggleLockAppearance, toggleLockShot } = useLockStore()
   const { randomizeCharacter, randomizeAll, randomizeForce, lastResult } = useGacha()
-  const { selectedForDynamic, toggleDynamicSelection } = useGachaStore()
+  const { selectedForDynamic, toggleDynamicSelection, clearDynamicSelection } = useGachaStore()
   const [showPreview, setShowPreview] = useState(false)
 
   return (
@@ -108,6 +110,32 @@ export function GachaPanel() {
           <Zap className="size-3.5" />
           {t('gacha.forceShuffle')}
         </Button>
+      </div>
+
+      {/* Dynamic Prompts button */}
+      <div className="flex items-center gap-2">
+        <Button
+          variant="outline"
+          size="sm"
+          disabled={selectedForDynamic.length < 2}
+          onClick={() => {
+            const block = dynBlock(selectedForDynamic)
+            if (block) {
+              const currentPrompt = useSettingsStore.getState().fullPrompt
+              const newPrompt = currentPrompt ? `${currentPrompt}, ${block}` : block
+              useSettingsStore.getState().updateSettings({ fullPrompt: newPrompt })
+              clearDynamicSelection()
+            }
+          }}
+          className="gap-1.5"
+        >
+          {'{ }'} Dynamic
+        </Button>
+        {selectedForDynamic.length > 0 && (
+          <span className="text-xs text-muted-foreground">
+            {selectedForDynamic.length} selected
+          </span>
+        )}
       </div>
 
       {/* Result preview */}
