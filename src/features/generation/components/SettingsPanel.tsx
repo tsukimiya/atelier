@@ -23,15 +23,15 @@ export function SettingsPanel({ onGenerationStart, onGenerationEnd, onImageGener
             <TabsTrigger value="presets">{t('generation.tabs.presets')}</TabsTrigger>
           </TabsList>
         </div>
-        <TabsContent value="generation" className="flex-1 overflow-auto mt-0">
+        <TabsContent value="generation" className="flex-1 overflow-auto mt-0" forceMount>
           <SettingsForm />
         </TabsContent>
-        <TabsContent value="lora" className="flex-1 overflow-auto mt-0">
+        <TabsContent value="lora" className="flex-1 overflow-auto mt-0" forceMount>
           <div className="px-1 py-2">
             <LoraBrowser />
           </div>
         </TabsContent>
-        <TabsContent value="presets" className="flex-1 overflow-auto mt-0">
+        <TabsContent value="presets" className="flex-1 overflow-auto mt-0" forceMount>
           <div className="px-1 py-2">
             <PresetManager />
           </div>
