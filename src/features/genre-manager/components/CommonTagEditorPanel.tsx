@@ -12,6 +12,10 @@ import { Dialog, DialogContent } from '@/shared/ui/components/dialog'
 import { AlertDialog, AlertDialogAction, AlertDialogCancel, AlertDialogContent, AlertDialogFooter, AlertDialogHeader, AlertDialogTitle } from '@/shared/ui/alert-dialog'
 import type { TagItem } from '@/shared/types/tags'
 import commonDataStatic from '@/data/common/character.json'
+import characterCountData from '@/data/common/character-count.json'
+import lightingData from '@/data/common/lighting.json'
+import backgroundsData from '@/data/common/backgrounds.json'
+import compositionsData from '@/data/common/compositions.json'
 
 export function CommonTagEditorPanel() {
   const { t } = useTranslation()
@@ -27,10 +31,18 @@ export function CommonTagEditorPanel() {
   const [deleteDialogOpen, setDeleteDialogOpen] = useState(false)
   const [deleteTarget, setDeleteTarget] = useState<number | null>(null)
 
+  const allStaticData = useMemo(() => ({
+    ...commonDataStatic as Record<string, TagItem[]>,
+    ...characterCountData as Record<string, TagItem[]>,
+    ...lightingData as Record<string, TagItem[]>,
+    ...backgroundsData as Record<string, TagItem[]>,
+    ...compositionsData as Record<string, TagItem[]>,
+  }), [])
+
   const commonData = useMemo(() =>
-    getMergedCommonTags(commonDataStatic as Record<string, TagItem[]>,
+    getMergedCommonTags(allStaticData,
       customCommonTags, deletedCommonCategories),
-    [customCommonTags, deletedCommonCategories]
+    [allStaticData, customCommonTags, deletedCommonCategories]
   )
 
   const currentTags = commonData[activeCategory] || []
