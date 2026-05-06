@@ -78,7 +78,7 @@ export function GachaPanel() {
           variant="outline"
           size="sm"
           className={cn(lockAppearance && 'data-[state=on]:bg-destructive/20 data-[state=on]:text-destructive')}
-          aria-label={t('gacha.toggleAppearanceLock', 'Toggle appearance lock')}
+          aria-label={t('gacha.toggleAppearanceLock', 'Toggle character lock')}
         >
           {lockAppearance ? <Lock className="size-3.5" /> : <Unlock className="size-3.5" />}
           {t('gacha.lockAppearance')}
@@ -89,7 +89,7 @@ export function GachaPanel() {
           variant="outline"
           size="sm"
           className={cn(lockShot && 'data-[state=on]:bg-destructive/20 data-[state=on]:text-destructive')}
-          aria-label={t('gacha.toggleShotLock', 'Toggle shot lock')}
+          aria-label={t('gacha.toggleShotLock', 'Toggle composition lock')}
         >
           {lockShot ? <Lock className="size-3.5" /> : <Unlock className="size-3.5" />}
           {t('gacha.lockShot')}
