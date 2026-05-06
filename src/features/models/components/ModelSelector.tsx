@@ -1,4 +1,5 @@
-import { useState, useCallback } from 'react'
+import { useCallback } from 'react'
+import { useModelStore } from '@/features/models/store/modelStore'
 import { RefreshCw, CheckCircle2, AlertCircle, Loader2 } from 'lucide-react'
 import { useMutation, useQueryClient } from '@tanstack/react-query'
 import { useTranslation } from 'react-i18next'
@@ -16,13 +17,13 @@ import {
   SelectValue,
 } from '@/shared/ui/components/select'
 
-export function ModelSelector() {
+export function ModelSelector({ className }: { className?: string }) {
   const { t } = useTranslation()
   const isConnected = useConnectionStore((s) => s.isConnected)
   const models = useModels()
   const client = useSDApi()
   const qc = useQueryClient()
-  const [selectedModel, setSelectedModel] = useState<string>('')
+  const { selectedModel, setSelectedModel } = useModelStore()
 
   const applyModel = useMutation({
     mutationFn: (modelName: string) =>
@@ -85,7 +86,7 @@ export function ModelSelector() {
       : modelList[0].model_name
 
   return (
-    <div className="flex flex-col gap-2">
+    <div className={cn('flex flex-col gap-2', className)}>
       <div className="flex items-center gap-2">
         <Select value={selectedModel} onValueChange={setSelectedModel}>
           <SelectTrigger className="w-[260px]">

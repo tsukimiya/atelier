@@ -4,6 +4,7 @@ import { GenerateButton } from './GenerateButton'
 import { Tabs, TabsList, TabsTrigger, TabsContent } from '@/shared/ui/components/tabs'
 import { LoraBrowser } from '@/features/models/components/LoraBrowser'
 import { PresetManager } from '@/features/presets/components/PresetManager'
+import { ModelSelector } from '@/features/models/components/ModelSelector'
 
 interface SettingsPanelProps {
   onGenerationStart?: () => void
@@ -24,6 +25,7 @@ export function SettingsPanel({ onGenerationStart, onGenerationEnd, onImageGener
           </TabsList>
         </div>
         <TabsContent value="generation" className="flex-1 overflow-auto mt-0" forceMount>
+          <ModelSelector className="mb-4" />
           <SettingsForm />
         </TabsContent>
         <TabsContent value="lora" className="flex-1 overflow-auto mt-0" forceMount>
