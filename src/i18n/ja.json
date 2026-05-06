@@ -75,7 +75,12 @@
     "stepProgress": "ステップ {{current}}/{{total}}",
     "generating": "画像生成中...",
     "noPreview": "画像を生成してプレビューを表示",
-    "seedValue": "シード: {{seed}}"
+    "seedValue": "シード: {{seed}}",
+    "tabs": {
+      "generation": "生成設定",
+      "lora": "LoRA",
+      "presets": "プリセット"
+    }
   },
   "models": {
     "title": "モデル",

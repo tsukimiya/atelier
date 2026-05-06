@@ -75,7 +75,12 @@
     "stepProgress": "Step {{current}}/{{total}}",
     "generating": "Generating image...",
     "noPreview": "Generate an image to see preview",
-    "seedValue": "Seed: {{seed}}"
+    "seedValue": "Seed: {{seed}}",
+    "tabs": {
+      "generation": "Generation",
+      "lora": "LoRA",
+      "presets": "Presets"
+    }
   },
   "models": {
     "title": "Models",

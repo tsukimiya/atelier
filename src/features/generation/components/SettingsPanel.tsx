@@ -18,9 +18,9 @@ export function SettingsPanel({ onGenerationStart, onGenerationEnd, onImageGener
       <Tabs defaultValue="generation" className="h-full flex flex-col">
         <div className="flex items-center justify-between mb-4">
           <TabsList>
-            <TabsTrigger value="generation">生成設定</TabsTrigger>
-            <TabsTrigger value="lora">LoRA</TabsTrigger>
-            <TabsTrigger value="presets">プリセット</TabsTrigger>
+            <TabsTrigger value="generation">{t('generation.tabs.generation')}</TabsTrigger>
+            <TabsTrigger value="lora">{t('generation.tabs.lora')}</TabsTrigger>
+            <TabsTrigger value="presets">{t('generation.tabs.presets')}</TabsTrigger>
           </TabsList>
         </div>
         <TabsContent value="generation" className="flex-1 overflow-auto mt-0">
