@@ -1,6 +1,7 @@
 import { useTranslation } from 'react-i18next'
 import { SettingsForm } from './SettingsForm'
 import { GenerateButton } from './GenerateButton'
+import { Tabs, TabsList, TabsTrigger, TabsContent } from '@/shared/ui/components/tabs'
 
 interface SettingsPanelProps {
   onGenerationStart?: () => void
@@ -12,12 +13,22 @@ export function SettingsPanel({ onGenerationStart, onGenerationEnd, onImageGener
   const { t } = useTranslation()
   return (
     <div className="h-full flex flex-col p-4">
-      <div className="flex items-center gap-2 mb-4">
-        <h2 className="text-sm font-semibold">{t('generation.title')}</h2>
-      </div>
-      <div className="flex-1 overflow-auto">
-        <SettingsForm />
-      </div>
+      <Tabs defaultValue="generation" className="h-full flex flex-col">
+        <div className="flex items-center justify-between mb-4">
+          <TabsList>
+            <TabsTrigger value="generation">生成設定</TabsTrigger>
+            <TabsTrigger value="lora">LoRA</TabsTrigger>
+            <TabsTrigger value="presets">プリセット</TabsTrigger>
+          </TabsList>
+        </div>
+        <TabsContent value="generation" className="flex-1 overflow-auto mt-0">
+          <SettingsForm />
+        </TabsContent>
+        <TabsContent value="lora" className="flex-1 overflow-auto mt-0">
+        </TabsContent>
+        <TabsContent value="presets" className="flex-1 overflow-auto mt-0">
+        </TabsContent>
+      </Tabs>
       <div className="mt-4">
         <GenerateButton
           onGenerationStart={onGenerationStart}
