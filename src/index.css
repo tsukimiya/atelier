@@ -20,10 +20,14 @@
   --color-border: hsl(var(--border));
   --color-input: hsl(var(--input));
   --color-ring: hsl(var(--ring));
+
+  --font-sans: "Gen Interface JP", sans-serif;
+  --font-display: "Gen Interface JP Display", sans-serif;
 }
 
 *, *::before, *::after { box-sizing: border-box; }
-body { margin: 0; font-family: system-ui, sans-serif; }
+body { margin: 0; font-family: "Gen Interface JP", sans-serif; font-weight: 400; }
+h1, h2, h3, h4, h5, h6 { font-family: "Gen Interface JP Display", sans-serif; font-weight: 700; }
 
 :root {
   --background: 0 0% 100%;
