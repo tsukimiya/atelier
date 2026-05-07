@@ -8,6 +8,7 @@ import { QualityTagSelector } from './QualityTagSelector'
 import { AutocompletePanel } from '@/features/autocomplete/components/AutocompletePanel'
 import { useSettingsStore } from '@/features/generation/store/settingsStore'
 import { usePromptBuilder, type PromptSections } from '../hooks/usePromptBuilder'
+import { useManualSectionsStore } from '../store/manualSectionsStore'
 import { mergePromptText } from '../utils/promptUtils'
 
 const SECTION_KEYS: (keyof PromptSections)[] = [
@@ -19,20 +20,12 @@ const SECTION_KEYS: (keyof PromptSections)[] = [
   'r18',
 ]
 
-const EMPTY_SECTIONS: PromptSections = {
-  quality: '',
-  character: '',
-  outfit: '',
-  environment: '',
-  pose: '',
-  r18: '',
-}
-
 export function PromptBuilder() {
   const { t } = useTranslation()
   const { buildAutoPrompt, buildFullPrompt } = usePromptBuilder()
   const [autoSync, setAutoSync] = useState(true)
-  const [manualSections, setManualSections] = useState<PromptSections>(EMPTY_SECTIONS)
+  const manualSections = useManualSectionsStore((s) => s.sections)
+  const setSection = useManualSectionsStore((s) => s.setSection)
 
   const sectionLabels = useMemo<Record<keyof PromptSections, string>>(() => ({
     quality: t('prompt.quality'),
@@ -68,9 +61,9 @@ export function PromptBuilder() {
 
   const handleSectionChange = useCallback(
     (key: keyof PromptSections) => (value: string) => {
-      setManualSections((prev) => ({ ...prev, [key]: value }))
+      setSection(key, value)
     },
-    [],
+    [setSection],
   )
 
   const handleCopyFull = useCallback(() => {
@@ -79,12 +72,13 @@ export function PromptBuilder() {
 
   const handleInsertTag = useCallback(
     (section: string, tag: string) => {
-      setManualSections((prev) => ({
-        ...prev,
-        [section]: mergePromptText(prev[section as keyof PromptSections], tag),
-      }))
+      const key = section as keyof PromptSections
+      setSection(
+        key,
+        mergePromptText(manualSections[key], tag),
+      )
     },
-    [],
+    [setSection, manualSections],
   )
 
   return (
