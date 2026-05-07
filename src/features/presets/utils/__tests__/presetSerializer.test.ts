@@ -10,9 +10,12 @@ const {
   mockToggleTag,
   mockSetTagWeight,
   mockSetContentRating,
+  mockSetSections,
+  mockSetSection,
   mockSettingsGetState,
   mockNegGetState,
   mockTagGetState,
+  mockManualGetState,
 } = vi.hoisted(() => {
   const mockUpdateSettings = vi.fn()
   const mockSetText = vi.fn()
@@ -20,6 +23,8 @@ const {
   const mockToggleTag = vi.fn()
   const mockSetTagWeight = vi.fn()
   const mockSetContentRating = vi.fn()
+  const mockSetSections = vi.fn()
+  const mockSetSection = vi.fn()
 
   const mockSettingsGetState = vi.fn(() => ({
     fullPrompt: 'test prompt',
@@ -58,6 +63,12 @@ const {
     setContentRating: mockSetContentRating,
   }))
 
+  const mockManualGetState = vi.fn(() => ({
+    sections: { quality: 'manual quality', character: '', outfit: '', environment: '', pose: '', r18: '' },
+    setSections: mockSetSections,
+    setSection: mockSetSection,
+  }))
+
   return {
     mockUpdateSettings,
     mockSetText,
@@ -65,9 +76,12 @@ const {
     mockToggleTag,
     mockSetTagWeight,
     mockSetContentRating,
+    mockSetSections,
+    mockSetSection,
     mockSettingsGetState,
     mockNegGetState,
     mockTagGetState,
+    mockManualGetState,
   }
 })
 
@@ -82,6 +96,10 @@ vi.mock('@/features/prompt/store/negativePromptStore', () => ({
 
 vi.mock('@/features/tags/store/tagStore', () => ({
   useTagStore: { getState: mockTagGetState },
+}))
+
+vi.mock('@/features/prompt/store/manualSectionsStore', () => ({
+  useManualSectionsStore: { getState: mockManualGetState },
 }))
 
 // ---- reset ----
@@ -120,6 +138,11 @@ beforeEach(() => {
     toggleTag: mockToggleTag,
     setTagWeight: mockSetTagWeight,
     setContentRating: mockSetContentRating,
+  })
+  mockManualGetState.mockReturnValue({
+    sections: { quality: 'manual quality', character: '', outfit: '', environment: '', pose: '', r18: '' },
+    setSections: mockSetSections,
+    setSection: mockSetSection,
   })
 })
 
@@ -178,6 +201,18 @@ describe('captureCurrentState', () => {
     })
     const result = captureCurrentState()
     expect(result.prompt).toBe('')
+  })
+
+  it('captures manualSections from manualSectionsStore', () => {
+    const result = captureCurrentState()
+    expect(result.manualSections).toEqual({
+      quality: 'manual quality',
+      character: '',
+      outfit: '',
+      environment: '',
+      pose: '',
+      r18: '',
+    })
   })
 })
 
@@ -240,5 +275,24 @@ describe('applyPreset', () => {
     } as PresetEntry)
 
     expect(mockSetContentRating).not.toHaveBeenCalled()
+  })
+
+  it('restores manualSections via setSections when present', () => {
+    const sections = { quality: 'saved q', character: 'saved c', outfit: '', environment: '', pose: '', r18: '' }
+    applyPreset({
+      ...basePreset,
+      manualSections: sections,
+    } as PresetEntry)
+
+    expect(mockSetSections).toHaveBeenCalledWith(sections)
+  })
+
+  it('falls back to setSection quality when manualSections is missing but prompt exists', () => {
+    applyPreset({
+      ...basePreset,
+      prompt: 'legacy prompt',
+    } as PresetEntry)
+
+    expect(mockSetSection).toHaveBeenCalledWith('quality', 'legacy prompt')
   })
 })

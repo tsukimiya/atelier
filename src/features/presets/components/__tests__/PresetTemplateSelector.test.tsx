@@ -18,6 +18,17 @@ vi.mock('../../store/presetStore', () => ({
   },
 }))
 
+// Mock templateStore
+vi.mock('../../store/templateStore', () => ({
+  useTemplateStore: (selector: (s: { customTemplates: unknown[]; addTemplate: ReturnType<typeof vi.fn>; updateTemplate: ReturnType<typeof vi.fn>; deleteTemplate: ReturnType<typeof vi.fn> }) => unknown) =>
+    selector({
+      customTemplates: [],
+      addTemplate: vi.fn(),
+      updateTemplate: vi.fn(),
+      deleteTemplate: vi.fn(),
+    }),
+}))
+
 describe('PresetTemplateSelector', () => {
   it('renders without crashing', () => {
     render(<PresetTemplateSelector />)

@@ -124,7 +124,21 @@
     "templates": {
       "title": "Templates",
       "apply": "Apply",
-      "select": "Select Template"
+      "select": "Select Template",
+      "promptLabel": "Prompt",
+      "negativeLabel": "Negative Prompt",
+      "builtin": "Built-in",
+      "custom": "Custom",
+      "addTitle": "Add Template",
+      "editTitle": "Edit Template",
+      "addDescription": "Create a new prompt template.",
+      "editDescription": "Edit the template content.",
+      "nameLabel": "Name",
+      "namePlaceholder": "Template name",
+      "promptPlaceholder": "prompt tags...",
+      "negativePlaceholder": "negative tags...",
+      "cancel": "Cancel",
+      "save": "Save"
     }
   },
   "gacha": {

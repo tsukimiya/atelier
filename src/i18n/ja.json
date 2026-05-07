@@ -124,7 +124,21 @@
     "templates": {
       "title": "テンプレート",
       "apply": "適用",
-      "select": "テンプレートを選択"
+      "select": "テンプレートを選択",
+      "promptLabel": "プロンプト",
+      "negativeLabel": "ネガティブプロンプト",
+      "builtin": "ビルトイン",
+      "custom": "カスタム",
+      "addTitle": "テンプレートを追加",
+      "editTitle": "テンプレートを編集",
+      "addDescription": "新しいプロンプトテンプレートを作成します。",
+      "editDescription": "テンプレートの内容を編集します。",
+      "nameLabel": "名前",
+      "namePlaceholder": "テンプレート名",
+      "promptPlaceholder": "プロンプトタグ...",
+      "negativePlaceholder": "ネガティブタグ...",
+      "cancel": "キャンセル",
+      "save": "保存"
     }
   },
   "gacha": {

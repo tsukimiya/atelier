@@ -6,9 +6,10 @@ export interface PromptTemplate {
   negativePrompt: string
 }
 
+/** ビルトインテンプレート（固定ID） */
 export const promptTemplates: PromptTemplate[] = [
   {
-    id: crypto.randomUUID(),
+    id: 'builtin-lazy-nsfw-saigado',
     nameJa: 'Lazy NSFW / Saigado Horosuke',
     nameEn: 'Lazy NSFW / Saigado Horosuke',
     prompt:
@@ -16,7 +17,7 @@ export const promptTemplates: PromptTemplate[] = [
     negativePrompt: '',
   },
   {
-    id: crypto.randomUUID(),
+    id: 'builtin-explicit-vn-cg-horror',
     nameJa: 'Explicit VN CG / Horror Gloss',
     nameEn: 'Explicit VN CG / Horror Gloss',
     prompt:
@@ -24,7 +25,7 @@ export const promptTemplates: PromptTemplate[] = [
     negativePrompt: '',
   },
   {
-    id: crypto.randomUUID(),
+    id: 'builtin-sensitive-newest-quality',
     nameJa: 'Sensitive Newest Quality',
     nameEn: 'Sensitive Newest Quality',
     prompt:
@@ -32,7 +33,7 @@ export const promptTemplates: PromptTemplate[] = [
     negativePrompt: '',
   },
   {
-    id: crypto.randomUUID(),
+    id: 'builtin-lazypos-quality-base',
     nameJa: 'Lazypos Quality Base',
     nameEn: 'Lazypos Quality Base',
     prompt:

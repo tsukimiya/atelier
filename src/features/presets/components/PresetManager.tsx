@@ -82,7 +82,7 @@ export function PresetManager() {
             placeholder={t('presets.searchPlaceholder', 'Search presets...')}
             value={search}
             onChange={(e) => setSearch(e.target.value)}
-            className="min-w-0 flex-1"
+            className="min-w-[120px] flex-1"
           />
           <Button onClick={handleSave} size="sm">
             <Save className="size-4" />

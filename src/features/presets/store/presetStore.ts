@@ -2,7 +2,10 @@ import { create } from 'zustand'
 import { persist } from 'zustand/middleware'
 import { useSettingsStore } from '@/features/generation/store/settingsStore'
 import { useNegativePromptStore } from '@/features/prompt/store/negativePromptStore'
+import { useManualSectionsStore } from '@/features/prompt/store/manualSectionsStore'
+import { mergePromptText } from '@/features/prompt/utils/promptUtils'
 import type { ContentRatingLevel } from '@/features/content-rating/model/types'
+import type { PromptSections } from '@/features/prompt/hooks/usePromptBuilder'
 import type { PromptTemplate } from '../data/promptTemplates'
 
 export interface PresetEntry {
@@ -15,6 +18,8 @@ export interface PresetEntry {
   contentRating: ContentRatingLevel
   prompt: string
   negativePrompt: string
+  /** v2: セクション単位の手動入力状態（旧プリセットは未保存） */
+  manualSections?: PromptSections
 }
 
 interface PresetState {
@@ -51,20 +56,23 @@ export const usePresetStore = create<PresetState>()(
         }
       },
       applyTemplate: (template) => {
-        const settings = useSettingsStore.getState()
-        const negStore = useNegativePromptStore.getState()
-        const currentPrompt = settings.fullPrompt
-        const currentNeg = negStore.text
-
-        const newPrompt = currentPrompt
-          ? `${currentPrompt}, ${template.prompt}`
+        // テンプレートの prompt を manualSections.quality にマージ注入
+        const manualStore = useManualSectionsStore.getState()
+        const currentQuality = manualStore.sections.quality
+        const newQuality = currentQuality
+          ? mergePromptText(currentQuality, template.prompt)
           : template.prompt
-        const newNeg = currentNeg
-          ? `${currentNeg}, ${template.negativePrompt}`
-          : template.negativePrompt
+        manualStore.setSection('quality', newQuality)
 
-        settings.updateSettings({ fullPrompt: newPrompt })
-        if (template.negativePrompt) negStore.setText(newNeg)
+        // ネガティブプロンプトは既存ロジックを維持
+        const negStore = useNegativePromptStore.getState()
+        const currentNeg = negStore.text
+        if (template.negativePrompt) {
+          const newNeg = currentNeg
+            ? mergePromptText(currentNeg, template.negativePrompt)
+            : template.negativePrompt
+          negStore.setText(newNeg)
+        }
       },
     }),
     { name: 'atelier-presets' },

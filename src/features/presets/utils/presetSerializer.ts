@@ -1,11 +1,13 @@
 import { useSettingsStore } from '@/features/generation/store/settingsStore'
 import { useTagStore } from '@/features/tags/store/tagStore'
 import { useNegativePromptStore } from '@/features/prompt/store/negativePromptStore'
+import { useManualSectionsStore } from '@/features/prompt/store/manualSectionsStore'
 import type { PresetEntry } from '../store/presetStore'
 
 export function captureCurrentState(): Omit<PresetEntry, 'id' | 'timestamp'> {
   const settings = useSettingsStore.getState()
   const tags = useTagStore.getState()
+  const manualSections = useManualSectionsStore.getState().sections
 
   return {
     name: `Preset ${new Date().toLocaleTimeString()}`,
@@ -33,6 +35,7 @@ export function captureCurrentState(): Omit<PresetEntry, 'id' | 'timestamp'> {
     contentRating: tags.contentRating,
     prompt: settings.fullPrompt,
     negativePrompt: useNegativePromptStore.getState().text,
+    manualSections,
   }
 }
 
@@ -78,5 +81,15 @@ export function applyPreset(preset: PresetEntry): void {
         tagStore.setTagWeight(category, tag, weight)
       }
     }
+  }
+
+  // Restore manual sections
+  const manualStore = useManualSectionsStore.getState()
+  if (preset.manualSections) {
+    // v2 プリセット: セクション単位で復元
+    manualStore.setSections(preset.manualSections)
+  } else if (preset.prompt) {
+    // v1 プリセット（旧フォーマット）: プロンプト全体を quality セクションにフォールバック
+    manualStore.setSection('quality', preset.prompt)
   }
 }

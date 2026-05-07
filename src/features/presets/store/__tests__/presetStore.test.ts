@@ -1,19 +1,19 @@
 import { describe, it, expect, beforeEach, vi } from 'vitest'
 
 // ---- hoisted mocks ----
-const { mockUpdateSettings, mockSetText, mockSettingsGetState, mockNegGetState } =
+const { mockSetSection, mockSetText, mockManualGetState, mockNegGetState } =
   vi.hoisted(() => {
-    const mockUpdateSettings = vi.fn()
+    const mockSetSection = vi.fn()
     const mockSetText = vi.fn()
-    const mockSettingsGetState = vi.fn(() => ({
-      fullPrompt: '',
-      updateSettings: mockUpdateSettings,
+    const mockManualGetState = vi.fn(() => ({
+      sections: { quality: '', character: '', outfit: '', environment: '', pose: '', r18: '' },
+      setSection: mockSetSection,
     }))
     const mockNegGetState = vi.fn(() => ({
       text: '',
       setText: mockSetText,
     }))
-    return { mockUpdateSettings, mockSetText, mockSettingsGetState, mockNegGetState }
+    return { mockSetSection, mockSetText, mockManualGetState, mockNegGetState }
   })
 
 // Mock persist to be a pass-through so the store works without localStorage
@@ -21,12 +21,16 @@ vi.mock('zustand/middleware', () => ({
   persist: (config: unknown) => config,
 }))
 
-vi.mock('@/features/generation/store/settingsStore', () => ({
-  useSettingsStore: { getState: mockSettingsGetState },
+vi.mock('@/features/prompt/store/manualSectionsStore', () => ({
+  useManualSectionsStore: { getState: mockManualGetState },
 }))
 
 vi.mock('@/features/prompt/store/negativePromptStore', () => ({
   useNegativePromptStore: { getState: mockNegGetState },
+}))
+
+vi.mock('@/features/generation/store/settingsStore', () => ({
+  useSettingsStore: { getState: vi.fn(() => ({ fullPrompt: '' })) },
 }))
 
 import { usePresetStore } from '../presetStore'
@@ -45,38 +49,34 @@ describe('applyTemplate', () => {
     usePresetStore.setState({ presets: [] })
   })
 
-  it('appends template prompt to existing prompt', () => {
-    mockSettingsGetState.mockReturnValue({
-      fullPrompt: 'existing',
-      updateSettings: mockUpdateSettings,
+  it('injects template prompt into quality section when empty', () => {
+    mockManualGetState.mockReturnValue({
+      sections: { quality: '', character: '', outfit: '', environment: '', pose: '', r18: '' },
+      setSection: mockSetSection,
     })
     mockNegGetState.mockReturnValue({ text: '', setText: mockSetText })
 
     usePresetStore.getState().applyTemplate(dummyTemplate)
 
-    expect(mockUpdateSettings).toHaveBeenCalledWith({
-      fullPrompt: 'existing, template prom',
-    })
+    expect(mockSetSection).toHaveBeenCalledWith('quality', 'template prom')
   })
 
-  it('sets prompt directly when existing is empty', () => {
-    mockSettingsGetState.mockReturnValue({
-      fullPrompt: '',
-      updateSettings: mockUpdateSettings,
+  it('merges template prompt with existing quality section', () => {
+    mockManualGetState.mockReturnValue({
+      sections: { quality: 'existing', character: '', outfit: '', environment: '', pose: '', r18: '' },
+      setSection: mockSetSection,
     })
     mockNegGetState.mockReturnValue({ text: '', setText: mockSetText })
 
     usePresetStore.getState().applyTemplate(dummyTemplate)
 
-    expect(mockUpdateSettings).toHaveBeenCalledWith({
-      fullPrompt: 'template prom',
-    })
+    expect(mockSetSection).toHaveBeenCalledWith('quality', 'existing, template prom')
   })
 
   it('appends negative prompt when both non-empty', () => {
-    mockSettingsGetState.mockReturnValue({
-      fullPrompt: 'p',
-      updateSettings: mockUpdateSettings,
+    mockManualGetState.mockReturnValue({
+      sections: { quality: '', character: '', outfit: '', environment: '', pose: '', r18: '' },
+      setSection: mockSetSection,
     })
     mockNegGetState.mockReturnValue({ text: 'existing neg', setText: mockSetText })
 
@@ -86,9 +86,9 @@ describe('applyTemplate', () => {
   })
 
   it('does not call setText when template has empty negativePrompt', () => {
-    mockSettingsGetState.mockReturnValue({
-      fullPrompt: 'p',
-      updateSettings: mockUpdateSettings,
+    mockManualGetState.mockReturnValue({
+      sections: { quality: '', character: '', outfit: '', environment: '', pose: '', r18: '' },
+      setSection: mockSetSection,
     })
     mockNegGetState.mockReturnValue({ text: 'existing neg', setText: mockSetText })
 
