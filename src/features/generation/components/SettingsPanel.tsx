@@ -5,6 +5,8 @@ import { Tabs, TabsList, TabsTrigger, TabsContent } from '@/shared/ui/components
 import { LoraBrowser } from '@/features/models/components/LoraBrowser'
 import { PresetManager } from '@/features/presets/components/PresetManager'
 import { ModelSelector } from '@/features/models/components/ModelSelector'
+import { useSettingsStore } from '../store/settingsStore'
+import { useNegativePromptStore } from '@/features/prompt/store/negativePromptStore'
 
 interface SettingsPanelProps {
   onGenerationStart?: () => void
@@ -14,6 +16,8 @@ interface SettingsPanelProps {
 
 export function SettingsPanel({ onGenerationStart, onGenerationEnd, onImageGenerated }: SettingsPanelProps) {
   const { t } = useTranslation()
+  const fullPrompt = useSettingsStore((s) => s.fullPrompt)
+  const negativePrompt = useNegativePromptStore((s) => s.text)
   return (
     <div className="h-full flex flex-col p-4">
       <Tabs defaultValue="generation" className="h-full flex flex-col">
@@ -41,6 +45,8 @@ export function SettingsPanel({ onGenerationStart, onGenerationEnd, onImageGener
       </Tabs>
       <div className="mt-4">
         <GenerateButton
+          fullPrompt={fullPrompt}
+          negativePrompt={negativePrompt}
           onGenerationStart={onGenerationStart}
           onGenerationEnd={onGenerationEnd}
           onImageGenerated={onImageGenerated}

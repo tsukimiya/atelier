@@ -19,6 +19,7 @@ export interface GenerationSettings {
   hrUpscaler: string
   hrSecondPassSteps: number
   denoisingStrength: number
+  fullPrompt: string
 }
 
 export interface GenerationPreset {
@@ -44,6 +45,7 @@ const DEFAULTS: GenerationSettings = {
   hrUpscaler: 'R-ESRGAN 4x+ Anime6B',
   hrSecondPassSteps: 10,
   denoisingStrength: 0.55,
+  fullPrompt: '',
 }
 
 interface GenerationSettingsState extends GenerationSettings {
