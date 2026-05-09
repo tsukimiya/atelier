@@ -2,7 +2,8 @@ export type ContentRatingLevel = 'general' | 'r15' | 'r18' | 'r18plus'
 
 export interface RatingTag {
   id: string
-  label: string
+  /** Stable Diffusion 用の英語タグ（プロンプトにそのまま使用） */
+  tag: string
   weight: number
 }
 

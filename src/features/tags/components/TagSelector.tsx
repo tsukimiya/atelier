@@ -170,7 +170,7 @@ export function TagSelector({ onOpenPlugins }: TagSelectorProps) {
   if (isRatingGenre && ratingCategory) {
     const categoryKey = ratingCategory.name
     const ratingTags: TagItem[] = ratingCategory.tags.map((rt) => ({
-      t: rt.label,
+      t: rt.tag,
       w: rt.weight,
     }))
     const filtered = filterTags(ratingTags, categoryKey)

@@ -13,9 +13,9 @@ export const RATING_LEVELS: Array<{
 
 export const RATING_PROMPT_PREFIXES: Record<ContentRatingLevel, string> = {
   general: '',
-  r15: 'best quality, soft lighting, gravure style, ',
+  r15: 'sensitive, soft lighting, gravure style, ',
   r18: 'nsfw, explicit, ',
-  r18plus: 'tentacles, dark atmosphere, creature, ',
+  r18plus: 'nsfw, explicit, dark atmosphere,',
 }
 
 export const DATA_SOURCE_ENV_KEY = 'VITE_CONTENT_RATING_DATA_SOURCE'

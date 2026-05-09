@@ -3,41 +3,41 @@
     {
       "name": "生物設計",
       "tags": [
-        { "id": "tent_design_slimy", "label": "粘液質", "weight": 1.3 },
-        { "id": "tent_design_suckers", "label": "吸盤付き", "weight": 1.2 },
-        { "id": "tent_design_glowing", "label": "発光", "weight": 1.4 }
+        { "id": "tent_design_slimy", "tag": "slimy", "weight": 1.3 },
+        { "id": "tent_design_suckers", "tag": "suckers", "weight": 1.2 },
+        { "id": "tent_design_glowing", "tag": "glowing", "weight": 1.4 }
       ]
     },
     {
       "name": "動き・拘束",
       "tags": [
-        { "id": "tent_move_wrap", "label": "巻き付き", "weight": 1.2 },
-        { "id": "tent_move_suspend", "label": "吊り上げ", "weight": 1.3 },
-        { "id": "tent_move_penetrate", "label": "侵入", "weight": 1.4 }
+        { "id": "tent_move_wrap", "tag": "tentacle wrap", "weight": 1.2 },
+        { "id": "tent_move_suspend", "tag": "suspended", "weight": 1.3 },
+        { "id": "tent_move_penetrate", "tag": "tentacle penetration", "weight": 1.4 }
       ]
     },
     {
       "name": "環境",
       "tags": [
-        { "id": "tent_env_dark", "label": "暗闇", "weight": 1.1 },
-        { "id": "tent_env_cave", "label": "洞窟", "weight": 1.2 },
-        { "id": "tent_env_alien", "label": "異星", "weight": 1.3 }
+        { "id": "tent_env_dark", "tag": "darkness", "weight": 1.1 },
+        { "id": "tent_env_cave", "tag": "cave", "weight": 1.2 },
+        { "id": "tent_env_alien", "tag": "alien planet", "weight": 1.3 }
       ]
     },
     {
       "name": "雰囲気",
       "tags": [
-        { "id": "tent_atmo_horror", "label": "ホラー", "weight": 1.2 },
-        { "id": "tent_atmo_erotic", "label": "エロティック", "weight": 1.3 },
-        { "id": "tent_atmo_surreal", "label": "シュール", "weight": 1.1 }
+        { "id": "tent_atmo_horror", "tag": "horror", "weight": 1.2 },
+        { "id": "tent_atmo_erotic", "tag": "erotic", "weight": 1.3 },
+        { "id": "tent_atmo_surreal", "tag": "surreal", "weight": 1.1 }
       ]
     },
     {
       "name": "追加クリーチャー要素",
       "tags": [
-        { "id": "tent_extra_eggs", "label": "卵", "weight": 1.4 },
-        { "id": "tent_extra_slime", "label": "スライム", "weight": 1.2 },
-        { "id": "tent_extra_plant", "label": "植物系", "weight": 1.1 }
+        { "id": "tent_extra_eggs", "tag": "eggs", "weight": 1.4 },
+        { "id": "tent_extra_slime", "tag": "slime", "weight": 1.2 },
+        { "id": "tent_extra_plant", "tag": "plant tentacles", "weight": 1.1 }
       ]
     }
   ]

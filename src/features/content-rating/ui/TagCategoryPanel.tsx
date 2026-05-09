@@ -25,7 +25,7 @@ export function TagCategoryPanel({ category, selectedTags, onTagToggle }: Props)
                   : 'bg-muted hover:bg-muted-foreground/20'
               }`}
             >
-              {tag.label}
+              {tag.tag}
               <span className="ml-1 text-[10px] opacity-60">
                 ×{tag.weight.toFixed(1)}
               </span>

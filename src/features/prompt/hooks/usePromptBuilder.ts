@@ -51,9 +51,11 @@ export function usePromptBuilder() {
     }
     sections.outfit = outfitTags.join(', ')
 
-    if (selectedGenre && genreWeight !== 1.0) {
+    // レーティングジャンル（"rating:" prefix）はプロンプトに含めない
+    const isRatingGenre = selectedGenre?.startsWith('rating:')
+    if (selectedGenre && !isRatingGenre && genreWeight !== 1.0) {
       sections.outfit = `${weightTag(selectedGenre, genreWeight)}, ${sections.outfit}`.trim()
-    } else if (selectedGenre) {
+    } else if (selectedGenre && !isRatingGenre) {
       sections.outfit = `${selectedGenre}, ${sections.outfit}`.trim()
     }
 
