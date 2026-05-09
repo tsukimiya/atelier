@@ -22,6 +22,7 @@ export function usePromptBuilder() {
   const selectedGenre = useTagStore((s) => s.selectedGenre)
   const genreWeight = useTagStore((s) => s.genreWeight)
   const contentRating = useTagStore((s) => s.contentRating)
+  const ratingTagData = useTagStore((s) => s.ratingTagData)
   const qualityTags = useQualityStore((s) => s.selectedTags)
 
   const buildAutoPrompt = useCallback((): PromptSections => {
@@ -56,8 +57,24 @@ export function usePromptBuilder() {
       sections.outfit = `${selectedGenre}, ${sections.outfit}`.trim()
     }
 
+    // レーティングカテゴリから選択されたタグを r18 セクションに組み込む
+    if (ratingTagData && !ratingTagData.error) {
+      const ratingTags: string[] = []
+      for (const cat of ratingTagData.categories) {
+        const selected = selectedTags[cat.name]
+        if (selected) {
+          for (const tag of selected) {
+            const key = `${cat.name}:${tag}`
+            const w = tagWeights[key] ?? 1.0
+            ratingTags.push(weightTag(tag, w))
+          }
+        }
+      }
+      sections.r18 = ratingTags.join(', ')
+    }
+
     return sections
-  }, [selectedTags, tagWeights, selectedGenre, genreWeight, qualityTags])
+  }, [selectedTags, tagWeights, selectedGenre, genreWeight, qualityTags, ratingTagData])
 
   const buildFullPrompt = useCallback((
     manual: PromptSections,
@@ -70,7 +87,9 @@ export function usePromptBuilder() {
       const combined = mergePromptText(auto[key], manual[key])
       if (combined) parts.push(combined)
     }
-    if (manual.r18) parts.push(manual.r18)
+    // r18 セクションも auto/manual をマージ
+    const combinedR18 = mergePromptText(auto.r18, manual.r18)
+    if (combinedR18) parts.push(combinedR18)
     return ratingPrefix + parts.join(',\n\n')
   }, [contentRating])
 

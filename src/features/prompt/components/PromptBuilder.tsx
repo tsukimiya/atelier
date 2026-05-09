@@ -46,7 +46,7 @@ export function PromptBuilder() {
       outfit: mergePromptText(autoSections.outfit, manualSections.outfit),
       environment: mergePromptText(autoSections.environment, manualSections.environment),
       pose: mergePromptText(autoSections.pose, manualSections.pose),
-      r18: manualSections.r18,
+      r18: mergePromptText(autoSections.r18, manualSections.r18),
     }
   }, [autoSync, autoSections, manualSections])
 

@@ -19,7 +19,7 @@ export async function loadRatingData(
   }
 
   const baseUrl =
-    import.meta.env[DATA_SOURCE_ENV_KEY] ?? '/data/content-rating'
+    import.meta.env[DATA_SOURCE_ENV_KEY] ?? `${import.meta.env.BASE_URL}data/content-rating`
 
   try {
     const response = await fetch(`${baseUrl}/${rating}.json`)
