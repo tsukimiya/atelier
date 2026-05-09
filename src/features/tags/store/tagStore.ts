@@ -1,10 +1,12 @@
 import { create } from 'zustand'
 import { persist } from 'zustand/middleware'
-import type { ContentRatingLevel } from '@/features/content-rating/model/types'
+import type { ContentRatingLevel, RatingTagData } from '@/features/content-rating/model/types'
+import { loadRatingData } from '@/features/content-rating/api/loadRatingData'
 
 export interface TagSelectionState {
   selectedGenre: string | null
   contentRating: ContentRatingLevel
+  ratingTagData: RatingTagData | null
   genreWeight: number
   selectedTags: Record<string, string[]>
   tagWeights: Record<string, number>
@@ -28,13 +30,23 @@ export const useTagStore = create<TagSelectionState>()(
     (set) => ({
       selectedGenre: null,
       contentRating: 'general',
+      ratingTagData: null,
       genreWeight: 1.0,
       selectedTags: {},
       tagWeights: {},
       showSelectedOnly: false,
       searchFilter: '',
       selectGenre: (genreId) => set({ selectedGenre: genreId }),
-      setContentRating: (mode) => set({ contentRating: mode }),
+      setContentRating: (mode) => {
+        set({ contentRating: mode })
+        if (mode === 'general') {
+          set({ ratingTagData: null })
+          return
+        }
+        loadRatingData(mode).then((data) => {
+          set({ ratingTagData: data })
+        })
+      },
       setGenreWeight: (weight) =>
         set({ genreWeight: Math.max(0.5, Math.min(2.0, weight)) }),
       toggleTag: (category, tag) =>
@@ -77,6 +89,10 @@ export const useTagStore = create<TagSelectionState>()(
       setShowSelectedOnly: (show) => set({ showSelectedOnly: show }),
       setSearchFilter: (filter) => set({ searchFilter: filter }),
     }),
-    { name: 'atelier-tags' },
+    { name: 'atelier-tags', partialize: (state) => {
+      // ratingTagData は静的ファイルから再ロードするため永続化不要
+      const { ratingTagData, ...rest } = state as TagSelectionState & { ratingTagData: unknown }
+      return rest
+    } },
   ),
 )

@@ -1,6 +1,6 @@
 import { describe, it, expect, vi } from 'vitest'
 import { render, screen, waitFor } from '@testing-library/react'
-import { TentaclePanel } from '../TentaclePanel'
+import { R18PlusPanel } from '../R18PlusPanel'
 
 vi.mock('../../api/loadRatingData', () => ({
   loadRatingData: vi.fn(() =>
@@ -10,9 +10,9 @@ vi.mock('../../api/loadRatingData', () => ({
   ),
 }))
 
-describe('TentaclePanel', () => {
+describe('R18PlusPanel', () => {
   it('renders categories after load', async () => {
-    render(<TentaclePanel />)
+    render(<R18PlusPanel />)
     await waitFor(() => {
       expect(screen.getByText('Creature Test')).toBeDefined()
     })

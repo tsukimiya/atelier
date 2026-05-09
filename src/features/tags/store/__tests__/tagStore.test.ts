@@ -141,7 +141,7 @@ describe('tagStore', () => {
     })
 
     it('setContentRating accepts all valid levels', () => {
-      const levels = ['general', 'r15', 'r18', 'tentacle'] as const
+      const levels = ['general', 'r15', 'r18', 'r18plus'] as const
       for (const level of levels) {
         useTagStore.getState().setContentRating(level)
         expect(useTagStore.getState().contentRating).toBe(level)

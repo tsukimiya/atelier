@@ -12,7 +12,7 @@
     "none": "なし",
     "r15": "R15",
     "r18": "R18",
-    "tentacle": "触手"
+    "r18plus": "R18+"
   },
   "connection": {
     "title": "接続",
@@ -356,7 +356,7 @@
     "general": "一般",
     "r15": "R15",
     "r18": "R18",
-    "tentacle": "触手",
+    "r18plus": "R18+",
     "selectRating": "コンテンツレーティングを選択",
     "currentRating": "現在のレーティング: {{rating}}",
     "confirmChange": "レーティングを変更すると現在のタグ選択がクリアされます。続行しますか？"

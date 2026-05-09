@@ -1,3 +1,4 @@
+import { useEffect } from 'react'
 import { useTranslation } from 'react-i18next'
 import { cn } from '@/shared/lib/cn'
 import { useTagStore } from '@/features/tags/store/tagStore'
@@ -7,6 +8,8 @@ import { Slider } from '@/shared/ui/components/slider'
 import { ScrollArea } from '@/shared/ui/components/scroll-area'
 import { Button } from '@/shared/ui/components/button'
 import { Package } from 'lucide-react'
+import { RATING_SIDEBAR_STYLES } from '@/features/content-rating/model/constants'
+import { loadRatingData } from '@/features/content-rating/api/loadRatingData'
 import type { ContentRatingLevel } from '@/features/content-rating/model/types'
 
 interface GenreSidebarProps {
@@ -15,9 +18,18 @@ interface GenreSidebarProps {
 
 export function GenreSidebar({ onOpenPlugins }: GenreSidebarProps) {
   const { genres } = useGenreData()
-  const { selectedGenre, selectGenre, contentRating, setContentRating, genreWeight, setGenreWeight } = useTagStore()
+  const { selectedGenre, selectGenre, contentRating, setContentRating, genreWeight, setGenreWeight, ratingTagData } = useTagStore()
   const { language, setLanguage } = useUIStore()
   const { t } = useTranslation()
+
+  // 初回マウント時に永続化された contentRating のデータをロード
+  useEffect(() => {
+    if (contentRating !== 'general' && !ratingTagData) {
+      loadRatingData(contentRating).then((data) => {
+        useTagStore.setState({ ratingTagData: data })
+      })
+    }
+  }, []) // eslint-disable-line react-hooks/exhaustive-deps
 
   // ジャンルが0件の場合はガイダンスを表示
   if (genres.length === 0) {
@@ -30,7 +42,7 @@ export function GenreSidebar({ onOpenPlugins }: GenreSidebarProps) {
         {onOpenPlugins && (
           <button
             onClick={onOpenPlugins}
-            className="text-xs text-accent hover:underline"
+            className="text-xs text-accent-foreground hover:text-primary hover:underline"
           >
             プラグインを追加
           </button>
@@ -43,8 +55,20 @@ export function GenreSidebar({ onOpenPlugins }: GenreSidebarProps) {
     { id: 'general', label: t('sidebar.none') },
     { id: 'r15', label: t('sidebar.r15') },
     { id: 'r18', label: t('sidebar.r18') },
-    { id: 'tentacle', label: t('sidebar.tentacle') },
+    { id: 'r18plus', label: t('sidebar.r18plus') },
   ]
+
+  // レーティングカテゴリを仮想ジャンルとして変換
+  const ratingCategories = contentRating !== 'general' && ratingTagData && !ratingTagData.error
+    ? ratingTagData.categories.map((cat) => ({
+      id: `rating:${cat.name}`,
+      name: cat.name,
+    }))
+    : []
+
+  const ratingStyle = contentRating !== 'general'
+    ? RATING_SIDEBAR_STYLES[contentRating as Exclude<ContentRatingLevel, 'general'>]
+    : null
 
   return (
     <div className="h-full flex flex-col p-3">
@@ -81,6 +105,44 @@ export function GenreSidebar({ onOpenPlugins }: GenreSidebarProps) {
               </button>
             )
           })}
+
+          {/* レーティングカテゴリの仮想ジャンル */}
+          {ratingCategories.length > 0 && ratingStyle && (
+            <>
+              <div className="pt-3 pb-1 px-1">
+                <span className={cn('text-[10px] font-semibold uppercase tracking-wider', ratingStyle.textClass)}>
+                  {t(`contentRating.${contentRating}`, contentRating.toUpperCase())}
+                </span>
+              </div>
+              {ratingCategories.map((cat) => {
+                const isSelected = selectedGenre === cat.id
+                return (
+                  <button
+                    key={cat.id}
+                    onClick={() => selectGenre(cat.id)}
+                    className={cn(
+                      'w-full text-left px-3 py-2 rounded-md transition-all duration-200',
+                      'flex items-center gap-3 relative',
+                      ratingStyle.bgClass,
+                      isSelected ? ratingStyle.textClass : 'text-muted-foreground hover:text-foreground',
+                      isSelected && 'ring-1 ring-inset',
+                    )}
+                    style={{
+                      borderLeftWidth: '3px',
+                      borderLeftColor: isSelected ? undefined : 'transparent',
+                      // ring-1 の色は borderClass の色に合わせる
+                      ...(isSelected ? { '--tw-ring-color': 'currentColor' } as React.CSSProperties : {}),
+                    } as React.CSSProperties}
+                  >
+                    <div className={cn('w-2 h-2 rounded-full flex-shrink-0', ratingStyle.dotClass)} />
+                    <span className="text-sm font-medium truncate">
+                      {cat.name}
+                    </span>
+                  </button>
+                )
+              })}
+            </>
+          )}
         </div>
       </ScrollArea>
 

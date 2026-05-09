@@ -1,4 +1,4 @@
-export type ContentRatingLevel = 'general' | 'r15' | 'r18' | 'tentacle'
+export type ContentRatingLevel = 'general' | 'r15' | 'r18' | 'r18plus'
 
 export interface RatingTag {
   id: string

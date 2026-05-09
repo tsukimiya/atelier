@@ -29,7 +29,7 @@ describe('ContentRatingPicker', () => {
     expect(screen.getByText('contentRating.general')).toBeDefined()
     expect(screen.getByText('contentRating.r15')).toBeDefined()
     expect(screen.getByText('contentRating.r18')).toBeDefined()
-    expect(screen.getByText('contentRating.tentacle')).toBeDefined()
+    expect(screen.getByText('contentRating.r18plus')).toBeDefined()
   })
 
   it('calls setContentRating and closes on card click', () => {

@@ -53,7 +53,7 @@ describe('loadRatingData', () => {
       json: () => Promise.resolve({ invalid: true }),
     } as Response)
 
-    const data = await loadRatingData('tentacle')
+    const data = await loadRatingData('r18plus')
     expect(data.error).toBe(true)
   })
 })

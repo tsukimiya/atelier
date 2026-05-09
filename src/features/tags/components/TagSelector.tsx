@@ -9,6 +9,7 @@ import { Button } from '@/shared/ui/components/button'
 import { Filter, Trash2, Package } from 'lucide-react'
 import { useTagSelection } from '../hooks/useTagSelection'
 import { TagChip } from './TagChip'
+import { useTagStore } from '@/features/tags/store/tagStore'
 import { useGenreManagerStore } from '@/features/genre-manager/store/genreManagerStore'
 import { usePluginStore } from '@/features/plugins/store/pluginStore'
 import { getMergedCommonTags } from '@atelier/data'
@@ -79,7 +80,29 @@ export function TagSelector({ onOpenPlugins }: TagSelectorProps) {
 
   const [activeTab, setActiveTab] = useState('tops')
   const mergedGenres = usePluginStore(s => s.mergedGenres)
+  const ratingTagData = useTagStore(s => s.ratingTagData)
+  const customCommonTags = useGenreManagerStore(s => s.customCommonTags)
+  const deletedCommonCategories = useGenreManagerStore(s => s.deletedCommonCategories)
+  const mergedCommonTags = usePluginStore(s => s.mergedCommonTags)
   const genreData = selectedGenre ? mergedGenres.find(g => g.id === selectedGenre) : null
+
+  // レーティング仮想ジャンルの判定（例: "rating:行為"）
+  const isRatingGenre = selectedGenre?.startsWith('rating:')
+  const ratingCategory = isRatingGenre && ratingTagData
+    ? ratingTagData.categories.find(c => c.name === selectedGenre!.slice(7))
+    : null
+
+  // 共通タグデータのマージ（hook は全て早期 return の前に配置すること）
+  const commonData = useMemo(() =>
+    getMergedCommonTags(mergedCommonTags, customCommonTags, deletedCommonCategories),
+    [mergedCommonTags, customCommonTags, deletedCommonCategories]
+  )
+
+  // 選択中のタグ総数（全カテゴリ合計）
+  const totalSelectedCount = useMemo(
+    () => Object.values(selectedTags).reduce((sum, tags) => sum + tags.length, 0),
+    [selectedTags],
+  )
 
   // ジャンルが0件の場合はガイダンスを表示
   if (mergedGenres.length === 0) {
@@ -95,7 +118,7 @@ export function TagSelector({ onOpenPlugins }: TagSelectorProps) {
         {onOpenPlugins && (
           <button
             onClick={onOpenPlugins}
-            className="text-sm px-4 py-2 rounded-md bg-accent/10 text-accent hover:bg-accent/20 transition-colors"
+            className="text-sm px-4 py-2 rounded-md bg-accent/20 text-accent-foreground hover:bg-accent/30 transition-colors"
           >
             プラグインを追加する
           </button>
@@ -111,22 +134,6 @@ export function TagSelector({ onOpenPlugins }: TagSelectorProps) {
       </div>
     )
   }
-
-  const customCommonTags = useGenreManagerStore(s => s.customCommonTags)
-  const deletedCommonCategories = useGenreManagerStore(s => s.deletedCommonCategories)
-  const mergedCommonTags = usePluginStore(s => s.mergedCommonTags)
-
-  const commonData = useMemo(() =>
-    getMergedCommonTags(mergedCommonTags, customCommonTags, deletedCommonCategories),
-    [mergedCommonTags, customCommonTags, deletedCommonCategories]
-  )
-
-  // Filter tags based on search and showSelectedOnly
-  // 選択中のタグ総数（全カテゴリ合計）
-  const totalSelectedCount = useMemo(
-    () => Object.values(selectedTags).reduce((sum, tags) => sum + tags.length, 0),
-    [selectedTags],
-  )
 
   const filterTags = (tags: TagItem[], category: string) => {
     let filtered = tags
@@ -155,6 +162,94 @@ export function TagSelector({ onOpenPlugins }: TagSelectorProps) {
     return (
       <div className="h-full flex items-center justify-center p-4">
         <p className="text-sm text-zinc-500">{t('app.selectGenre')}</p>
+      </div>
+    )
+  }
+
+  // レーティング仮想ジャンルの場合：タグをフラット表示
+  if (isRatingGenre && ratingCategory) {
+    const categoryKey = ratingCategory.name
+    const ratingTags: TagItem[] = ratingCategory.tags.map((rt) => ({
+      t: rt.label,
+      w: rt.weight,
+    }))
+    const filtered = filterTags(ratingTags, categoryKey)
+
+    return (
+      <div className="h-full flex flex-col">
+        {/* 検索バー */}
+        <div className="p-3 border-b">
+          <div className="flex items-center gap-2">
+            <Input
+              placeholder={t('tag.searchTags', { defaultValue: 'Search tags…' })}
+              value={searchFilter}
+              onChange={(e) => setSearchFilter(e.target.value)}
+              className="flex-1"
+            />
+            <Toggle
+              pressed={showSelectedOnly}
+              onPressedChange={setShowSelectedOnly}
+              variant="outline"
+              size="sm"
+              aria-label={t('tag.showSelectedOnly', { defaultValue: 'Show selected tags only' })}
+              className={`gap-1.5 shrink-0 ${
+                showSelectedOnly
+                  ? 'border-primary bg-primary/15 text-primary hover:bg-primary/20'
+                  : ''
+              }`}
+            >
+              <Filter className="size-3.5" />
+              <span>{t('tag.showSelectedOnly', { defaultValue: 'Selected only' })}</span>
+              {totalSelectedCount > 0 && (
+                <Badge
+                  variant={showSelectedOnly ? 'default' : 'secondary'}
+                  className="ml-0.5 h-4 min-w-4 px-1 text-xs"
+                >
+                  {totalSelectedCount}
+                </Badge>
+              )}
+            </Toggle>
+            {totalSelectedCount > 0 && (
+              <Button
+                variant="ghost"
+                size="icon"
+                className="size-8 shrink-0 text-muted-foreground hover:text-destructive"
+                onClick={clearAll}
+                aria-label={t('tag.clearAll', { defaultValue: 'Clear all selected tags' })}
+              >
+                <Trash2 className="size-4" />
+              </Button>
+            )}
+          </div>
+        </div>
+
+        {/* タグ一覧（フラット表示） */}
+        <div className="flex-1 overflow-auto p-3">
+          <div className="flex flex-wrap gap-2">
+            {filtered.map((tag) => (
+              <TagChip
+                key={tag.t}
+                tag={tag}
+                selected={selectedTags[categoryKey]?.includes(tag.t) || false}
+                weight={tagWeights[`${categoryKey}:${tag.t}`] || tag.w || 1.0}
+                onToggle={() => toggleTag(categoryKey, tag.t)}
+                onWeightChange={(w) => setTagWeight(categoryKey, tag.t, w)}
+              />
+            ))}
+            {filtered.length === 0 && (
+              <p className="text-sm text-zinc-500">{t('tag.noMatches', { defaultValue: 'No matching tags' })}</p>
+            )}
+          </div>
+        </div>
+      </div>
+    )
+  }
+
+  // レーティングジャンルだがデータがまだ読み込まれていない場合
+  if (isRatingGenre && !ratingCategory) {
+    return (
+      <div className="h-full flex items-center justify-center p-4">
+        <p className="text-sm text-zinc-500">Loading...</p>
       </div>
     )
   }

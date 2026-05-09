@@ -27,13 +27,13 @@ const PANEL_CONFIG: Record<Exclude<ContentRatingLevel, 'general'>, {
     headingText: 'R18 — Adult',
     errorMessage: 'Failed to load R18 data',
   },
-  tentacle: {
-    label: 'tentacle',
+  r18plus: {
+    label: 'r18plus',
     borderClass: 'border-teal-400/30',
     bgClass: 'from-teal-900/10 to-emerald-900/10',
     headingClass: 'text-teal-300',
-    headingText: 'Tentacle — Creature',
-    errorMessage: 'Failed to load tentacle data',
+    headingText: 'R18+ — Fetish',
+    errorMessage: 'R18+データの読み込みに失敗しました',
   },
 }
 

@@ -59,8 +59,8 @@ describe('buildFullPrompt - content rating', () => {
     expect(prompt).toContain('nsfw, explicit')
   })
 
-  it('includes tentacle prefix when rating is tentacle', () => {
-    useTagStore.getState().setContentRating('tentacle')
+  it('includes r18plus prefix when rating is r18plus', () => {
+    useTagStore.getState().setContentRating('r18plus')
     const { result } = renderHook(() => usePromptBuilder())
     const prompt = result.current.buildFullPrompt(emptySections, emptySections)
     expect(prompt).toContain('tentacles, dark atmosphere, creature')

@@ -26,7 +26,7 @@
 }
 
 *, *::before, *::after { box-sizing: border-box; }
-body { margin: 0; font-family: "Gen Interface JP", sans-serif; font-weight: 400; }
+body { margin: 0; font-family: "Gen Interface JP", sans-serif; font-weight: 400; color: hsl(var(--foreground)); }
 h1, h2, h3, h4, h5, h6 { font-family: "Gen Interface JP Display", sans-serif; font-weight: 700; }
 
 :root {

@@ -12,7 +12,7 @@
     "none": "None",
     "r15": "R15",
     "r18": "R18",
-    "tentacle": "Tentacle"
+    "r18plus": "R18+"
   },
   "connection": {
     "title": "Connection",
@@ -356,7 +356,7 @@
     "general": "General",
     "r15": "R15",
     "r18": "R18",
-    "tentacle": "Tentacle",
+    "r18plus": "R18+",
     "selectRating": "Select Content Rating",
     "currentRating": "Current Rating: {{rating}}",
     "confirmChange": "Changing rating will clear current tag selections. Continue?"
