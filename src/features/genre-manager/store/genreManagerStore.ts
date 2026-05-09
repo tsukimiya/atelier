@@ -1,15 +1,15 @@
 import { create } from 'zustand'
 import { persist } from 'zustand/middleware'
-import type { GenreData, TagItem } from '@/shared/types/tags'
+import type { GenreData, TagItem } from '@atelier/data'
 import type { GenreManagerState } from '../types'
-import { importDataSchema, OUTFIT_CATEGORIES } from '../schemas'
+import { importDataSchema, OUTFIT_CATEGORIES } from '@atelier/data'
 import { useTagStore } from '@/features/tags/store/tagStore'
 
 const STORAGE_KEY = 'atelier-genre-manager'
 const STORAGE_WARN_BYTES = 4 * 1024 * 1024
 
 const EMPTY_TAGS: GenreData['tags'] = Object.fromEntries(
-  OUTFIT_CATEGORIES.map(c => [c.key, []])
+  OUTFIT_CATEGORIES.map(c => [c.id, []])
 ) as unknown as GenreData['tags']
 
 function warnIfLarge(state: unknown): void {
@@ -112,7 +112,7 @@ export const useGenreManagerStore = create<GenreManagerState>()(
           const tagStore = useTagStore.getState()
           if (tagStore.selectedGenre === id) {
             for (const cat of OUTFIT_CATEGORIES) {
-              tagStore.clearCategory(cat.key)
+              tagStore.clearCategory(cat.id)
             }
           }
 

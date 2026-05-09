@@ -20,5 +20,6 @@ it('renders 3-column layout', () => {
     </QueryClientProvider>
   )
   expect(screen.getByText('Atelier')).toBeInTheDocument()
-  expect(screen.getByText(/Select a genre/)).toBeInTheDocument()
+  // サイドバーはジャンル未選択時にガイダンスを表示（日本語または英語）
+  expect(screen.getByText(/Select a genre|ジャンルがありません/)).toBeInTheDocument()
 })

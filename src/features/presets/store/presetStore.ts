@@ -1,12 +1,11 @@
 import { create } from 'zustand'
 import { persist } from 'zustand/middleware'
-import { useSettingsStore } from '@/features/generation/store/settingsStore'
 import { useNegativePromptStore } from '@/features/prompt/store/negativePromptStore'
 import { useManualSectionsStore } from '@/features/prompt/store/manualSectionsStore'
 import { mergePromptText } from '@/features/prompt/utils/promptUtils'
 import type { ContentRatingLevel } from '@/features/content-rating/model/types'
 import type { PromptSections } from '@/features/prompt/hooks/usePromptBuilder'
-import type { PromptTemplate } from '../data/promptTemplates'
+import type { PromptTemplate } from '@atelier/data'
 
 export interface PresetEntry {
   id: string

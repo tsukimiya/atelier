@@ -1,8 +1,8 @@
 import { useState, useMemo } from 'react'
 import { useTranslation } from 'react-i18next'
 import { useGenreManagerStore } from '@/features/genre-manager/store/genreManagerStore'
-import { COMMON_CATEGORIES } from '@/features/genre-manager/schemas'
-import { getMergedCommonTags } from '@/features/genre-manager/lib/mergeGenreData'
+import { usePluginStore } from '@/features/plugins/store/pluginStore'
+import { COMMON_CATEGORIES, getMergedCommonTags } from '@atelier/data'
 import { Button } from '@/shared/ui/components/button'
 import { Badge } from '@/shared/ui/components/badge'
 import { Input } from '@/shared/ui/components/input'
@@ -11,11 +11,6 @@ import { Tabs, TabsContent, TabsList, TabsTrigger } from '@/shared/ui/components
 import { Dialog, DialogContent } from '@/shared/ui/components/dialog'
 import { AlertDialog, AlertDialogAction, AlertDialogCancel, AlertDialogContent, AlertDialogFooter, AlertDialogHeader, AlertDialogTitle } from '@/shared/ui/alert-dialog'
 import type { TagItem } from '@/shared/types/tags'
-import commonDataStatic from '@/data/common/character.json'
-import characterCountData from '@/data/common/character-count.json'
-import lightingData from '@/data/common/lighting.json'
-import backgroundsData from '@/data/common/backgrounds.json'
-import compositionsData from '@/data/common/compositions.json'
 
 export function CommonTagEditorPanel() {
   const { t } = useTranslation()
@@ -23,7 +18,7 @@ export function CommonTagEditorPanel() {
   const deletedCommonCategories = useGenreManagerStore(s => s.deletedCommonCategories)
   const { addCommonTag, updateCommonTag, deleteCommonTag, resetCommonCategory } = useGenreManagerStore()
 
-  const [activeCategory, setActiveCategory] = useState<string>(COMMON_CATEGORIES[0].key)
+  const [activeCategory, setActiveCategory] = useState<string>(COMMON_CATEGORIES[0].id)
   const [newTagText, setNewTagText] = useState('')
   const [editDialogOpen, setEditDialogOpen] = useState(false)
   const [editForm, setEditForm] = useState<TagItem>({ t: '' })
@@ -31,18 +26,11 @@ export function CommonTagEditorPanel() {
   const [deleteDialogOpen, setDeleteDialogOpen] = useState(false)
   const [deleteTarget, setDeleteTarget] = useState<number | null>(null)
 
-  const allStaticData = useMemo(() => ({
-    ...commonDataStatic as Record<string, TagItem[]>,
-    ...characterCountData as Record<string, TagItem[]>,
-    ...lightingData as Record<string, TagItem[]>,
-    ...backgroundsData as Record<string, TagItem[]>,
-    ...compositionsData as Record<string, TagItem[]>,
-  }), [])
+  const mergedCommonTags = usePluginStore(s => s.mergedCommonTags)
 
   const commonData = useMemo(() =>
-    getMergedCommonTags(allStaticData,
-      customCommonTags, deletedCommonCategories),
-    [allStaticData, customCommonTags, deletedCommonCategories]
+    getMergedCommonTags(mergedCommonTags, customCommonTags, deletedCommonCategories),
+    [mergedCommonTags, customCommonTags, deletedCommonCategories]
   )
 
   const currentTags = commonData[activeCategory] || []
@@ -94,8 +82,8 @@ export function CommonTagEditorPanel() {
           <ScrollArea className="w-full">
             <TabsList className="grid grid-cols-4 w-full">
               {COMMON_CATEGORIES.map((cat) => (
-                <TabsTrigger key={cat.key} value={cat.key}>
-                  {t(`mgmt.category.${cat.key}`, cat.labelJa)}
+                <TabsTrigger key={cat.id} value={cat.id}>
+                  {t(`mgmt.category.${cat.id}`, cat.labelJa)}
                 </TabsTrigger>
               ))}
             </TabsList>
@@ -103,9 +91,9 @@ export function CommonTagEditorPanel() {
         </div>
 
         {COMMON_CATEGORIES.map((cat) => (
-          <TabsContent key={cat.key} value={cat.key} className="flex-1 flex flex-col m-0">
+          <TabsContent key={cat.id} value={cat.id} className="flex-1 flex flex-col m-0">
             <div className="flex items-center justify-between p-4 border-b">
-              <h3 className="font-medium">{t(`mgmt.category.${cat.key}`, cat.labelJa)}</h3>
+              <h3 className="font-medium">{t(`mgmt.category.${cat.id}`, cat.labelJa)}</h3>
               <Button variant="outline" size="sm" onClick={handleResetCategory}>
                 {t('mgmt.resetGenre')}
               </Button>

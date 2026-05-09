@@ -278,22 +278,6 @@
     "showSelectedOnly": "選択済のみ",
     "clearAll": "全ての選択をクリア"
   },
-  "category": {
-    "tops": "トップス",
-    "inners": "インナー",
-    "outers": "アウター",
-    "bottoms": "ボトム",
-    "socks": "ソックス",
-    "shoes": "シューズ",
-    "acc": "アクセ",
-    "hairstyles": "髪型",
-    "hairColors": "髪色",
-    "eyeColors": "目色",
-    "eyeShapes": "目形状",
-    "skinTones": "肌色",
-    "expressions": "表情",
-    "eyeGazes": "視線"
-  },
   "gallery": {
     "generatedImageAlt": "生成画像",
     "generatedImageFullAlt": "生成画像（フルサイズ）",

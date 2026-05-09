@@ -1,5 +1,5 @@
 import { describe, it, expect } from 'vitest'
-import { getMergedGenres, getMergedCommonTags, isGenreCustom } from '../lib/mergeGenreData'
+import { getMergedGenres, getMergedCommonTags, isGenreCustom } from '@atelier/data'
 import type { GenreData, TagItem } from '@/shared/types/tags'
 
 // --- ヘルパー ---

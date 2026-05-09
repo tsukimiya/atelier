@@ -1,8 +1,7 @@
 import { useState, useCallback, useMemo } from 'react'
 import { useTranslation } from 'react-i18next'
 import { Plus, Pencil, Trash2 } from 'lucide-react'
-import { promptTemplates } from '../data/promptTemplates'
-import type { PromptTemplate } from '../data/promptTemplates'
+import type { PromptTemplate } from '@atelier/data'
 import { usePresetStore } from '../store/presetStore'
 import { useTemplateStore } from '../store/templateStore'
 import { Button } from '@/shared/ui/components/button'
@@ -39,8 +38,10 @@ export function PresetTemplateSelector() {
   const updateTemplate = useTemplateStore((s) => s.updateTemplate)
   const deleteTemplate = useTemplateStore((s) => s.deleteTemplate)
 
+  const builtinTemplates: PromptTemplate[] = []
+
   const allTemplates = useMemo(
-    () => [...promptTemplates, ...customTemplates],
+    () => [...builtinTemplates, ...customTemplates],
     [customTemplates],
   )
 
@@ -123,11 +124,17 @@ export function PresetTemplateSelector() {
           <SelectContent>
             <SelectGroup>
               <SelectLabel>{t('presets.templates.builtin', 'Built-in')}</SelectLabel>
-              {promptTemplates.map((template) => (
-                <SelectItem key={template.id} value={template.id}>
-                  {template.nameJa || template.nameEn}
+              {builtinTemplates.length === 0 ? (
+                <SelectItem value="_empty_" disabled>
+                  {t('presets.templates.empty', 'No templates available')}
                 </SelectItem>
-              ))}
+              ) : (
+                builtinTemplates.map((template) => (
+                  <SelectItem key={template.id} value={template.id}>
+                    {template.nameJa || template.nameEn}
+                  </SelectItem>
+                ))
+              )}
             </SelectGroup>
             {customTemplates.length > 0 && (
               <SelectGroup>

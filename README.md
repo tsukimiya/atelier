@@ -14,6 +14,7 @@ A modern web app for building Stable Diffusion prompts via tag selection and gen
 - Gacha randomization with lock system
 - Danbooru tag autocomplete
 - 16 bipolar fine-tune sliders
+- **Plugin system** — install custom genre/tag data via ZIP files (drag & drop)
 - Dark mode (shadcn/ui)
 - Japanese/English i18n
 
@@ -81,6 +82,33 @@ Check the SD WebUI console for errors. Ensure your model is loaded and has enoug
 - Zustand (state) + TanStack Query (API)
 - React Hook Form + Zod (forms)
 - Vitest + Testing Library + MSW (testing)
+
+## Plugin System
+
+Atelier supports a plugin system that allows you to extend genre and tag data via ZIP files.
+
+### Installing Plugins
+
+1. Open the **Plugin Management** panel in atelier
+2. Drag and drop a plugin ZIP file onto the drop zone
+3. The plugin is validated and installed automatically
+4. Toggle plugins ON/OFF from the installed list
+
+### Official Data Plugin
+
+The official genre/tag data is distributed as a plugin ZIP. Download it from the [`@atelier/data`](https://github.com/your-org/atelier-data) repository.
+
+### Creating Custom Plugins
+
+See [PLUGIN_GUIDE.md](https://github.com/your-org/atelier-data/blob/main/PLUGIN_GUIDE.md) in the `@atelier/data` repository for a guide on creating your own plugins.
+
+### Architecture
+
+For developers interested in the plugin system internals, see [docs/PLUGIN_SYSTEM.md](./docs/PLUGIN_SYSTEM.md).
+
+## Dependencies
+
+- **`@atelier/data`** — Type definitions, Zod schemas, merge functions, category constants, and i18n translations. Provides the pure data format layer consumed by the plugin system.
 
 ## License
 

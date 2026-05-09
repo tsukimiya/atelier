@@ -2,7 +2,7 @@ import { useState } from 'react'
 import { useTranslation } from 'react-i18next'
 import { useGenreData } from '@/features/tags/hooks/useGenreData'
 import { useGenreManagerStore } from '@/features/genre-manager/store/genreManagerStore'
-import { OUTFIT_CATEGORIES } from '@/features/genre-manager/schemas'
+import { OUTFIT_CATEGORIES } from '@atelier/data'
 import { Button } from '@/shared/ui/components/button'
 import { Badge } from '@/shared/ui/components/badge'
 import { Input } from '@/shared/ui/components/input'
@@ -102,8 +102,8 @@ export function TagEditorPanel({ genreId }: TagEditorPanelProps) {
             <TabsList className="h-auto flex-wrap gap-1 bg-transparent p-0">
               {OUTFIT_CATEGORIES.map(cat => (
                 <TabsTrigger
-                  key={cat.key}
-                  value={cat.key}
+                  key={cat.id}
+                  value={cat.id}
                   className="relative px-3 py-1.5 text-sm"
                 >
                   {cat.labelJa}
@@ -115,12 +115,12 @@ export function TagEditorPanel({ genreId }: TagEditorPanelProps) {
 
           <div className="flex-1 overflow-auto p-3">
           {OUTFIT_CATEGORIES.map(cat => (
-            <TabsContent key={cat.key} value={cat.key} className="mt-0">
+            <TabsContent key={cat.id} value={cat.id} className="mt-0">
               <div className="flex flex-wrap gap-2">
-                {genre.tags[cat.key as keyof typeof genre.tags]?.length === 0 && (
+                {genre.tags[cat.id as keyof typeof genre.tags]?.length === 0 && (
                   <p className="text-sm text-zinc-500">{t('mgmt.noTags')}</p>
                 )}
-                {genre.tags[cat.key as keyof typeof genre.tags]?.map((tag: TagItem, i: number) => (
+                {genre.tags[cat.id as keyof typeof genre.tags]?.map((tag: TagItem, i: number) => (
                   <div key={i} className="flex items-center gap-1 group">
                     <Badge variant="outline" className="pr-1">
                       {tag.c && (
@@ -133,13 +133,13 @@ export function TagEditorPanel({ genreId }: TagEditorPanelProps) {
                     </Badge>
                     <button
                       className="opacity-0 group-hover:opacity-100 text-xs text-zinc-400 hover:text-zinc-200"
-                      onClick={() => handleEditTag(cat.key, i, tag)}
+                      onClick={() => handleEditTag(cat.id, i, tag)}
                     >
                       ✎
                     </button>
                     <button
                       className="opacity-0 group-hover:opacity-100 text-xs text-red-400 hover:text-red-300"
-                      onClick={() => handleDeleteTag(cat.key, i)}
+                      onClick={() => handleDeleteTag(cat.id, i)}
                     >
                       ✕
                     </button>

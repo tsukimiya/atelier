@@ -1,4 +1,4 @@
-import { useState, useEffect, useMemo } from 'react'
+import { useState, useMemo } from 'react'
 import { useTranslation } from 'react-i18next'
 import { Tabs, TabsContent, TabsList, TabsTrigger } from '@/shared/ui/components/tabs'
 import { Input } from '@/shared/ui/components/input'
@@ -6,19 +6,19 @@ import { Toggle } from '@/shared/ui/components/toggle'
 import { ScrollArea } from '@/shared/ui/components/scroll-area'
 import { Badge } from '@/shared/ui/components/badge'
 import { Button } from '@/shared/ui/components/button'
-import { Filter, Trash2 } from 'lucide-react'
+import { Filter, Trash2, Package } from 'lucide-react'
 import { useTagSelection } from '../hooks/useTagSelection'
 import { TagChip } from './TagChip'
 import { useGenreManagerStore } from '@/features/genre-manager/store/genreManagerStore'
-import { getMergedCommonTags } from '@/features/genre-manager/lib/mergeGenreData'
-import type { GenreData, OutfitCategories, TagItem } from '@/shared/types/tags'
-import staticCommonData from '@/data/common/character.json'
-import characterCountData from '@/data/common/character-count.json'
-import lightingData from '@/data/common/lighting.json'
-import backgroundsData from '@/data/common/backgrounds.json'
-import compositionsData from '@/data/common/compositions.json'
+import { usePluginStore } from '@/features/plugins/store/pluginStore'
+import { getMergedCommonTags } from '@atelier/data'
+import type { OutfitCategories, TagItem } from '@atelier/data'
 
-export function TagSelector() {
+interface TagSelectorProps {
+  onOpenPlugins?: () => void
+}
+
+export function TagSelector({ onOpenPlugins }: TagSelectorProps) {
   const {
     selectedGenre,
     selectedTags,
@@ -46,16 +46,16 @@ export function TagSelector() {
 
   const characterCategories = [
     { key: 'hairstyles', label: t('category.hairstyles', { defaultValue: 'Hairstyles' }) },
-    { key: 'hair_colors', label: t('category.hairColors', { defaultValue: 'Hair Colors' }) },
-    { key: 'eye_colors', label: t('category.eyeColors', { defaultValue: 'Eye Colors' }) },
-    { key: 'eye_shapes', label: t('category.eyeShapes', { defaultValue: 'Eye Shapes' }) },
-    { key: 'skin_tones', label: t('category.skinTones', { defaultValue: 'Skin Tones' }) },
+    { key: 'hair_colors', label: t('category.hair_colors', { defaultValue: 'Hair Colors' }) },
+    { key: 'eye_colors', label: t('category.eye_colors', { defaultValue: 'Eye Colors' }) },
+    { key: 'eye_shapes', label: t('category.eye_shapes', { defaultValue: 'Eye Shapes' }) },
+    { key: 'skin_tones', label: t('category.skin_tones', { defaultValue: 'Skin Tones' }) },
     { key: 'expressions', label: t('category.expressions', { defaultValue: 'Expressions' }) },
-    { key: 'eye_gazes', label: t('category.eyeGazes', { defaultValue: 'Eye Gazes' }) },
+    { key: 'eye_gazes', label: t('category.eye_gazes', { defaultValue: 'Eye Gazes' }) },
   ]
 
   const cameraCategories = [
-    { key: 'character_count', label: t('category.characterCount', { defaultValue: '人数' }) },
+    { key: 'character_count', label: t('category.character_count', { defaultValue: 'Character Count' }) },
     { key: 'angles', label: t('category.angles', { defaultValue: 'Angles' }) },
     { key: 'compositions', label: t('category.compositions', { defaultValue: 'Compositions' }) },
     { key: 'shots', label: t('category.shots', { defaultValue: 'Shots' }) },
@@ -72,49 +72,53 @@ export function TagSelector() {
     { key: 'indoor', label: t('category.indoor', { defaultValue: 'Indoor' }) },
     { key: 'nature', label: t('category.nature', { defaultValue: 'Nature' }) },
     { key: 'stage', label: t('category.stage', { defaultValue: 'Stage' }) },
-    { key: 'fantasy_bg', label: t('category.fantasyBg', { defaultValue: 'Fantasy BG' }) },
+    { key: 'fantasy_bg', label: t('category.fantasy_bg', { defaultValue: 'Fantasy BG' }) },
     { key: 'contact', label: t('category.contact', { defaultValue: 'Contact' }) },
     { key: 'mood', label: t('category.mood', { defaultValue: 'Mood' }) },
   ]
 
-  const [genreData, setGenreData] = useState<GenreData | null>(null)
   const [activeTab, setActiveTab] = useState('tops')
+  const mergedGenres = usePluginStore(s => s.mergedGenres)
+  const genreData = selectedGenre ? mergedGenres.find(g => g.id === selectedGenre) : null
+
+  // ジャンルが0件の場合はガイダンスを表示
+  if (mergedGenres.length === 0) {
+    return (
+      <div className="flex flex-col items-center justify-center h-full gap-4 p-8">
+        <Package className="w-12 h-12 text-zinc-600" />
+        <h3 className="text-lg font-medium text-zinc-300">
+          プロンプトデータがありません
+        </h3>
+        <p className="text-sm text-zinc-500 text-center max-w-md">
+          プラグインをインストールして、ジャンルとタグデータを追加してください。
+        </p>
+        {onOpenPlugins && (
+          <button
+            onClick={onOpenPlugins}
+            className="text-sm px-4 py-2 rounded-md bg-accent/10 text-accent hover:bg-accent/20 transition-colors"
+          >
+            プラグインを追加する
+          </button>
+        )}
+        <a
+          href="https://github.com/yourname/atelier-data/releases"
+          target="_blank"
+          rel="noopener noreferrer"
+          className="text-xs text-zinc-500 hover:text-zinc-300"
+        >
+          公式プラグインをダウンロード
+        </a>
+      </div>
+    )
+  }
 
   const customCommonTags = useGenreManagerStore(s => s.customCommonTags)
   const deletedCommonCategories = useGenreManagerStore(s => s.deletedCommonCategories)
-
-  // Load genre data when selectedGenre changes
-  useEffect(() => {
-    if (!selectedGenre) {
-      return
-    }
-
-    const loadGenreData = async () => {
-      try {
-        const module = await import(`@/data/genres/${selectedGenre}.json`)
-        setGenreData(module.default)
-      } catch (error) {
-        console.error(`Failed to load genre data for ${selectedGenre}:`, error)
-        setGenreData(null)
-      }
-    }
-
-    loadGenreData()
-  }, [selectedGenre])
-
-  const allStaticData = useMemo(() => ({
-    ...staticCommonData as Record<string, TagItem[]>,
-    ...characterCountData as Record<string, TagItem[]>,
-    ...lightingData as Record<string, TagItem[]>,
-    ...backgroundsData as Record<string, TagItem[]>,
-    ...compositionsData as Record<string, TagItem[]>,
-  }), [])
+  const mergedCommonTags = usePluginStore(s => s.mergedCommonTags)
 
   const commonData = useMemo(() =>
-    Object.keys(allStaticData).length > 0
-      ? getMergedCommonTags(allStaticData, customCommonTags, deletedCommonCategories)
-      : {} as Record<string, TagItem[]>,
-    [allStaticData, customCommonTags, deletedCommonCategories]
+    getMergedCommonTags(mergedCommonTags, customCommonTags, deletedCommonCategories),
+    [mergedCommonTags, customCommonTags, deletedCommonCategories]
   )
 
   // Filter tags based on search and showSelectedOnly

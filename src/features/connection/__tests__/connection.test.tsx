@@ -49,7 +49,7 @@ describe('ConnectionSetup', () => {
     await waitFor(() => {
       expect(
         screen.getByText(
-          /CORS blocked — add `--cors-allow-origins=http:\/\/localhost:5173` to your SD WebUI launch command/,
+          /CORS blocked — add `--cors-allow-origins=http:\/\/localhost:5174` to your SD WebUI launch command/,
         ),
       ).toBeInTheDocument()
     })

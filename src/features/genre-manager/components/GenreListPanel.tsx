@@ -3,7 +3,7 @@ import { useTranslation } from 'react-i18next'
 import { cn } from '@/shared/lib/cn'
 import { useGenreData } from '@/features/tags/hooks/useGenreData'
 import { useGenreManagerStore } from '@/features/genre-manager/store/genreManagerStore'
-import { OUTFIT_CATEGORIES } from '@/features/genre-manager/schemas'
+import { OUTFIT_CATEGORIES } from '@atelier/data'
 import { Button } from '@/shared/ui/components/button'
 import { Badge } from '@/shared/ui/components/badge'
 import { ScrollArea } from '@/shared/ui/components/scroll-area'
@@ -104,7 +104,7 @@ export function GenreListPanel() {
       name: formName,
       nameJa: formNameJa,
       accent: formAccent,
-      tags: Object.fromEntries(OUTFIT_CATEGORIES.map(c => [c.key, []])) as unknown as GenreData['tags'],
+      tags: Object.fromEntries(OUTFIT_CATEGORIES.map(c => [c.id, []])) as unknown as GenreData['tags'],
     }
 
     if (dialogMode === 'add') {

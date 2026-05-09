@@ -1,4 +1,4 @@
-import type { GenreData, TagItem } from "@/shared/types/tags";
+import type { GenreData, TagItem } from "@atelier/data";
 
 export interface GenreManagerState {
   // Data

@@ -43,3 +43,6 @@ connection-page.yml
 
 # Internal work reports (do not distribute)
 docs/outputs/
+
+# Test results
+test-results/

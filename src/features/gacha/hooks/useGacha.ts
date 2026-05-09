@@ -2,14 +2,10 @@ import { useState, useCallback } from 'react'
 import { useTagStore } from '@/features/tags/store/tagStore'
 import { useGenreData } from '@/features/tags/hooks/useGenreData'
 import { useLockStore } from '../store/lockStore'
+import { usePluginStore } from '@/features/plugins/store/pluginStore'
 import { pickRandomN } from '../utils/gachaUtils'
+import { OUTFIT_CATEGORIES, COMMON_CATEGORIES } from '@atelier/data'
 import type { TagItem } from '@/shared/types/tags'
-
-import characterData from '@/data/common/character.json'
-import posesData from '@/data/common/poses.json'
-import lightingData from '@/data/common/lighting.json'
-import backgroundsData from '@/data/common/backgrounds.json'
-import compositionsData from '@/data/common/compositions.json'
 
 export interface GachaChange {
   before: string[]
@@ -22,14 +18,26 @@ export interface GachaResult {
   timestamp: number
 }
 
-const OUTFIT_CATEGORIES = ['tops', 'inners', 'outers', 'bottoms', 'socks', 'shoes', 'acc', 'bra', 'pants']
+const OUTFIT_CATEGORY_KEYS = OUTFIT_CATEGORIES.map(c => c.id)
+const CHARACTER_CATEGORY_KEYS = COMMON_CATEGORIES.slice(0, 8).map(c => c.id)
+const SHOT_CATEGORY_KEYS = COMMON_CATEGORIES.slice(8).map(c => c.id)
 
-function getCharacterCategories(): Record<string, TagItem[]> {
-  return characterData as Record<string, TagItem[]>
+function getCharacterCategories(mergedCommonTags: Record<string, TagItem[]>): Record<string, TagItem[]> {
+  const result: Record<string, TagItem[]> = {}
+  for (const key of CHARACTER_CATEGORY_KEYS) {
+    const tags = mergedCommonTags[key]
+    if (tags) result[key] = tags
+  }
+  return result
 }
 
-function getShotCategories(): Record<string, TagItem[]> {
-  return { ...posesData, ...compositionsData, ...lightingData, ...backgroundsData } as Record<string, TagItem[]>
+function getShotCategories(mergedCommonTags: Record<string, TagItem[]>): Record<string, TagItem[]> {
+  const result: Record<string, TagItem[]> = {}
+  for (const key of SHOT_CATEGORY_KEYS) {
+    const tags = mergedCommonTags[key]
+    if (tags) result[key] = tags
+  }
+  return result
 }
 
 function snapshotTags(tags: Record<string, string[]>): Record<string, string[]> {
@@ -63,11 +71,12 @@ export function useGacha() {
   const store = useTagStore()
   const { genres } = useGenreData()
   const { lockOutfit, lockAppearance, lockShot } = useLockStore()
+  const mergedCommonTags = usePluginStore(s => s.mergedCommonTags)
   const [lastResult, setLastResult] = useState<GachaResult | null>(null)
 
   const performCharacterGacha = useCallback(() => {
     const before = snapshotTags(store.selectedTags)
-    const characterCategories = getCharacterCategories()
+    const characterCategories = getCharacterCategories(mergedCommonTags)
 
     for (const [cat, items] of Object.entries(characterCategories)) {
       if (items.length === 0) continue
@@ -82,7 +91,7 @@ export function useGacha() {
       changes: computeChanges(before, after),
       timestamp: Date.now(),
     })
-  }, [store])
+  }, [store, mergedCommonTags])
 
   const performAllShuffle = useCallback(
     (ignoreLocks = false) => {
@@ -92,7 +101,7 @@ export function useGacha() {
       // Outfit
       if (!lockOutfit || ignoreLocks) {
         if (genre) {
-          for (const cat of OUTFIT_CATEGORIES) {
+          for (const cat of OUTFIT_CATEGORY_KEYS) {
             const items = genre.tags[cat as keyof typeof genre.tags]
             if (!items || items.length === 0) continue
             store.clearCategory(cat)
@@ -105,7 +114,7 @@ export function useGacha() {
 
       // Appearance
       if (!lockAppearance || ignoreLocks) {
-        const characterCategories = getCharacterCategories()
+        const characterCategories = getCharacterCategories(mergedCommonTags)
         for (const [cat, items] of Object.entries(characterCategories)) {
           if (items.length === 0) continue
           store.clearCategory(cat)
@@ -116,7 +125,7 @@ export function useGacha() {
 
       // Shot
       if (!lockShot || ignoreLocks) {
-        const shotCategories = getShotCategories()
+        const shotCategories = getShotCategories(mergedCommonTags)
         for (const [cat, items] of Object.entries(shotCategories)) {
           if (items.length === 0) continue
           store.clearCategory(cat)
@@ -133,7 +142,7 @@ export function useGacha() {
         timestamp: Date.now(),
       })
     },
-    [store, genres, lockOutfit, lockAppearance, lockShot],
+    [store, genres, lockOutfit, lockAppearance, lockShot, mergedCommonTags],
   )
 
   const randomizeCharacter = useCallback(() => {

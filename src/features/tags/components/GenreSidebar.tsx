@@ -6,13 +6,38 @@ import { useGenreData } from '@/features/tags/hooks/useGenreData'
 import { Slider } from '@/shared/ui/components/slider'
 import { ScrollArea } from '@/shared/ui/components/scroll-area'
 import { Button } from '@/shared/ui/components/button'
+import { Package } from 'lucide-react'
 import type { ContentRatingLevel } from '@/features/content-rating/model/types'
 
-export function GenreSidebar() {
+interface GenreSidebarProps {
+  onOpenPlugins?: () => void
+}
+
+export function GenreSidebar({ onOpenPlugins }: GenreSidebarProps) {
   const { genres } = useGenreData()
   const { selectedGenre, selectGenre, contentRating, setContentRating, genreWeight, setGenreWeight } = useTagStore()
   const { language, setLanguage } = useUIStore()
   const { t } = useTranslation()
+
+  // ジャンルが0件の場合はガイダンスを表示
+  if (genres.length === 0) {
+    return (
+      <div className="flex flex-col items-center justify-center h-full gap-4 px-4">
+        <Package className="w-8 h-8 text-zinc-600" />
+        <p className="text-sm text-zinc-500 text-center">
+          ジャンルがありません
+        </p>
+        {onOpenPlugins && (
+          <button
+            onClick={onOpenPlugins}
+            className="text-xs text-accent hover:underline"
+          >
+            プラグインを追加
+          </button>
+        )}
+      </div>
+    )
+  }
 
   const contentRatingLevels = [
     { id: 'general', label: t('sidebar.none') },

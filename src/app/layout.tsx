@@ -4,6 +4,7 @@ import { GenreSidebar } from '@/features/tags/components/GenreSidebar'
 import { TagSelector } from '@/features/tags/components/TagSelector'
 import { PromptBuilder } from '@/features/prompt/components/PromptBuilder'
 import { ManagementPage } from '@/features/genre-manager/components/ManagementPage'
+import { PluginPanel } from '@/features/plugins/components/PluginPanel'
 import { GachaPanel } from '@/features/gacha/components/GachaPanel'
 import { SettingsPanel } from '@/features/generation/components/SettingsPanel'
 import { ConnectionSetup } from '@/features/connection/components/ConnectionSetup'
@@ -14,12 +15,14 @@ import type { HistoryEntry } from '@/features/gallery/store/historyStore'
 export function AppLayout() {
   const [sidebarOpen, setSidebarOpen] = useState(true)
   const [settingsOpen, setSettingsOpen] = useState(true)
-  const [viewMode, setViewMode] = useState<'tags' | 'builder' | 'manage'>('tags')
+  const [viewMode, setViewMode] = useState<'tags' | 'builder' | 'manage' | 'plugins'>('tags')
   const [showConnection, setShowConnection] = useState(false)
   const [currentImage, setCurrentImage] = useState<string | null>(null)
   const [isGenerating, setIsGenerating] = useState(false)
   const [currentSeed, setCurrentSeed] = useState<number | undefined>(undefined)
   const [showPreview, setShowPreview] = useState(false)
+
+  const handleOpenPlugins = () => setViewMode('plugins')
 
   const handleSelectImage = (entry: HistoryEntry) => {
     setCurrentImage(entry.imageBase64)
@@ -55,7 +58,7 @@ export function AppLayout() {
     <div className="h-screen w-screen flex bg-zinc-950 text-zinc-100 overflow-hidden">
       {/* Genre Sidebar - left, 240px, collapsible */}
       <aside className={cn(sidebarOpen ? 'w-60' : 'w-0', 'shrink-0 border-r border-zinc-800 transition-all duration-200 overflow-hidden')}>
-        <GenreSidebar />
+        <GenreSidebar onOpenPlugins={handleOpenPlugins} />
       </aside>
       
       {/* Builder Center - fills remaining space */}
@@ -87,6 +90,17 @@ export function AppLayout() {
           >
             🛠 Manage
           </button>
+          <button
+            onClick={() => setViewMode(viewMode === 'plugins' ? 'tags' : 'plugins')}
+            className={cn(
+              'text-xs px-2 py-1 rounded border',
+              viewMode === 'plugins'
+                ? 'text-zinc-200 border-zinc-400 bg-zinc-800'
+                : 'text-zinc-400 hover:text-zinc-200 border-zinc-700'
+            )}
+          >
+            📦 Plugins
+          </button>
           <button onClick={() => setSettingsOpen(!settingsOpen)} className="text-zinc-400 hover:text-zinc-200">⚙</button>
         </header>
         <div className="flex-1 overflow-hidden flex flex-col">
@@ -99,7 +113,7 @@ export function AppLayout() {
             </div>
           )}
           <div className="flex-1 overflow-hidden">
-            {viewMode === 'manage' ? <ManagementPage /> : viewMode === 'builder' ? <PromptBuilder /> : <TagSelector />}
+            {viewMode === 'manage' ? <ManagementPage /> : viewMode === 'plugins' ? <PluginPanel /> : viewMode === 'builder' ? <PromptBuilder /> : <TagSelector onOpenPlugins={handleOpenPlugins} />}
           </div>
           {/* Image Preview — collapsible */}
           <div className="shrink-0 border-t border-zinc-800">

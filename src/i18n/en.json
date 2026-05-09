@@ -278,22 +278,6 @@
     "showSelectedOnly": "Selected only",
     "clearAll": "Clear all selected tags"
   },
-  "category": {
-    "tops": "Tops",
-    "inners": "Inners",
-    "outers": "Outers",
-    "bottoms": "Bottoms",
-    "socks": "Socks",
-    "shoes": "Shoes",
-    "acc": "Accessories",
-    "hairstyles": "Hairstyles",
-    "hairColors": "Hair Colors",
-    "eyeColors": "Eye Colors",
-    "eyeShapes": "Eye Shapes",
-    "skinTones": "Skin Tones",
-    "expressions": "Expressions",
-    "eyeGazes": "Eye Gazes"
-  },
   "gallery": {
     "generatedImageAlt": "Generated image",
     "generatedImageFullAlt": "Generated image full size",

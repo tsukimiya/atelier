@@ -1,6 +1,6 @@
 import { useState, useRef } from "react"
 import { useTranslation } from "react-i18next"
-import { importDataSchema } from "@/features/genre-manager/schemas"
+import { importDataSchema } from "@atelier/data"
 import { useGenreManagerStore } from "@/features/genre-manager/store/genreManagerStore"
 import { Button } from "@/shared/ui/components/button"
 import {

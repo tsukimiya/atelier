@@ -1,7 +1,27 @@
-import { describe, it, expect } from 'vitest'
+import { describe, it, expect, vi } from 'vitest'
 import { render, screen } from '@testing-library/react'
 import { ManagementPage } from '../components/ManagementPage'
 import { GenreListPanel } from '../components/GenreListPanel'
+
+// Mock usePluginStore so tests have default genre data
+vi.mock('@/features/plugins/store/pluginStore', () => ({
+  usePluginStore: vi.fn((selector: (s: {
+    mergedGenres: unknown[]
+    mergedCommonTags: Record<string, unknown>
+  }) => unknown) => selector({
+    mergedGenres: [{
+      id: 'casual',
+      name: 'Casual',
+      nameJa: 'カジュアル',
+      accent: '#FF6B6B',
+      tags: {
+        tops: [], inners: [], outers: [], bottoms: [],
+        socks: [], shoes: [], acc: [], bra: [], pants: [],
+      },
+    }],
+    mergedCommonTags: {},
+  })),
+}))
 
 // NOTE: zustand persist ミドルウェアが使用する localStorage API は、
 // vitest 4 + Node.js --localstorage-file フラグの干渉により

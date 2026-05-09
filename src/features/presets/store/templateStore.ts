@@ -1,6 +1,6 @@
 import { create } from 'zustand'
 import { persist } from 'zustand/middleware'
-import type { PromptTemplate } from '../data/promptTemplates'
+import type { PromptTemplate } from '@atelier/data'
 
 interface TemplateState {
   customTemplates: PromptTemplate[]
